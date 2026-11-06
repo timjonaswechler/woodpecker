@@ -16,6 +16,7 @@ fn report_snapshot_contract() {
         return;
     }
     support::rendered();
+    let headless = std::env::var("WOODPECKER_TEST_HEADLESS").as_deref() == Ok("1");
     let path = support::artifacts("rust-report-snapshot");
     let project = path.join("project");
     fs::create_dir(&project).unwrap();
@@ -57,6 +58,11 @@ fn report_snapshot_contract() {
             "--manifest-path",
         ])
         .arg(project.join("Cargo.toml"))
+        .args(if headless {
+            vec!["--no-default-features"]
+        } else {
+            vec![]
+        })
         .current_dir(&project)
         .output()
         .unwrap();
@@ -78,6 +84,9 @@ fn report_snapshot_contract() {
     config.launch.manifest_path = project.join("Cargo.toml");
     // This case deliberately changes the package version: it needs its own build.
     config.launch.executable = None;
+    // The owned package build must use the same explicit feature policy as metadata.
+    // Native remains its original default-feature build and six-field snapshot.
+    assert_eq!(config.launch.no_default_features, headless);
     let index = config
         .launch
         .arguments
@@ -141,10 +150,29 @@ fn report_snapshot_contract() {
     assert_eq!(context["woodpecker_version"], env!("CARGO_PKG_VERSION"));
     assert_eq!(context["protocol_version"], 3);
     assert_eq!(context["tick"], expected_tick);
+    use support::snapshot_fixtures::{
+        M1_METAL_HEADLESS_APPLICATION_FIELDS, M1_METAL_HEADLESS_CAPABILITIES,
+        M1_METAL_HEADLESS_GEOMETRY, NATIVE_APPLICATION_FIELDS, NATIVE_CAPABILITIES,
+    };
+    let capabilities_fixture = if headless {
+        M1_METAL_HEADLESS_CAPABILITIES
+    } else {
+        NATIVE_CAPABILITIES
+    };
     assert_eq!(
         context["capabilities"],
-        serde_json::json!({"screenshot": true, "fixed_clock": true})
+        serde_json::from_str::<serde_json::Value>(capabilities_fixture).unwrap()
     );
+    if headless {
+        assert_eq!(
+            context["application"]["headless"],
+            serde_json::from_str::<serde_json::Value>(M1_METAL_HEADLESS_GEOMETRY).unwrap()
+        );
+        assert_eq!(context["application"]["no_default_features"], true);
+    } else {
+        assert!(context["application"].get("headless").is_none());
+        assert!(context["application"].get("no_default_features").is_none());
+    }
     assert_eq!(
         context["toolchain"]
             .as_object()
@@ -199,7 +227,14 @@ fn report_snapshot_contract() {
         .into_iter()
         .collect()
     );
-    assert_eq!(context["application"].as_object().unwrap().len(), 6);
+    assert_eq!(
+        context["application"].as_object().unwrap().len(),
+        if headless {
+            M1_METAL_HEADLESS_APPLICATION_FIELDS
+        } else {
+            NATIVE_APPLICATION_FIELDS
+        }
+    );
     assert_eq!(context["commands"][0].as_object().unwrap().len(), 2);
     let pending = session
         .send(keyboard::Release {

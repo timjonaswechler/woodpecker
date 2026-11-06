@@ -1,10 +1,10 @@
 """Entity filtering and component projections stay complete, ordered and read-only."""
 import json
 import os
-import time
 import unittest
 
-from tests._support import app_binary, ROOT, start_server, load_config, write_app_config
+from tests._shared import app_session, finish_app
+from tests._support import app_binary
 
 
 class EntityQueryTest(unittest.TestCase):
@@ -19,22 +19,8 @@ class EntityQueryTest(unittest.TestCase):
                          "One reflection-opt-in Signalstation window, manual startup, no ticks/inputs. "
                          "Permission for this run is required: WOODPECKER_TEST_RENDERED=1")
         self.assertTrue(app_binary().is_file(), "Build the automation app first")
-        server = start_server(self, "entity-query")
-        config = server.artifacts / "reflection.toml"
-        configuration = load_config()
-        configuration["launch"]["arguments"][:0] = ["--woodpecker-diagnostics", "--woodpecker-reflection"]
-        write_app_config(config, configuration)
-        session_id = server.cli("session", "create", "--config", str(config))["id"]
-        deadline = time.monotonic() + 30
-        while True:
-            detail = server.cli("session", "inspect", session_id)
-            self.assertIsNone(detail["error"], detail)
-            if detail["state"] == "SessionReady":
-                break
-            self.assertEqual(detail["state"], "Starting", detail)
-            if time.monotonic() >= deadline:
-                self.fail("SessionReady deadline exceeded")
-            time.sleep(0.05)
+        server, session_id = app_session(self, "entity_query", profile="reflection")
+        detail = server.l2_group.detail
         prefix = "test_app::diagnostics::reflection::"
         marker, absent, nonreflect = (prefix + name for name in ("Marker", "AbsentComponent", "NotReflectableComponent"))
         summary = {"kind": "summary"}
@@ -112,5 +98,6 @@ class EntityQueryTest(unittest.TestCase):
         self.assertEqual(server.read_resource(session_id, "test_app::woodpecker::SimulationTicks"), {"ticks": 0})
         server.record(["observation", "entity-query"], fixture=fixture, component_names=metadata,
                       listed_order=requested, world_summary_unchanged=True)
-        server.cli("server", "stop")
-        self.assertEqual(server.process.wait(timeout=5), 0)
+        def after_join():
+            self.assertEqual(server.process.wait(timeout=5), 0)
+        finish_app(self, server, after_join)

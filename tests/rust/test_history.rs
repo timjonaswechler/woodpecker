@@ -2,12 +2,14 @@ use crate::support;
 use woodpecker::{
     command::{Command, inspect, tick::warp},
     report::{Failure, Report},
-    session::{Session, history},
+    session::history,
 };
+
+pub(super) const SHARED_ORIGINAL: fn() = history_contract;
 
 #[test]
 fn history_contract() {
-    if !support::isolated(concat!(module_path!(), "::", stringify!(history_contract))) {
+    if !support::sdk_isolated(concat!(module_path!(), "::", stringify!(history_contract))) {
         return;
     }
     assert_eq!(
@@ -16,7 +18,12 @@ fn history_contract() {
         "One manual window, 120-tick Warp at 2/s stopped early; 55 unique read-only hierarchy queries, no inputs. Fresh permission required: WOODPECKER_TEST_RENDERED=1"
     );
     let path = support::artifacts("rust-history");
-    let mut session = Session::start(support::config(&path)).unwrap();
+    let config = support::sdk_config("rust::history", support::config(&path));
+    let mut session = support::sdk_start("rust::history", config);
+    // A preceding pending_drop owns exactly Start/Warp/Stop; never clear that history.
+    // All bounded-window, eviction, Pending and exact last-50 assertions below are unchanged.
+    let prior_history = support::sdk_history_prefix();
+    assert_eq!(session.history().len(), prior_history);
     // Keep the history probe's payload bounded. Querying every loaded scene subtree
     // 55 times can outlast the slow warp and no longer tests an active evicted request.
     let windows = session
@@ -27,6 +34,7 @@ fn history_contract() {
             projection: inspect::entity::Projection::Summary {},
         })
         .unwrap();
+    support::sdk_track(&windows);
     let windows: inspect::Output = support::receive(&mut session, windows);
     let [inspect::Item::Entity { entity: window, .. }] = windows.items.as_slice() else {
         panic!("one stable window entity required");
@@ -38,6 +46,7 @@ fn history_contract() {
             pace: Some(warp::Pace::TicksPerSecond { target: 2.0 }),
         })
         .unwrap();
+    support::sdk_track(&active);
     let mut accepted = Vec::new();
     for index in 0..55 {
         // Vary a valid public argument, not a fictitious registered type path.
@@ -48,10 +57,11 @@ fn history_contract() {
             projection: inspect::entity::Projection::Hierarchy { depth: index as u8 },
         };
         let pending = session.send(query.clone()).unwrap();
+        support::sdk_track(&pending);
         let _output: inspect::Output = support::receive(&mut session, pending);
         accepted.push(Command::Inspect(query));
         let snapshot = session.history();
-        assert_eq!(snapshot.len(), 50.min(index + 3));
+        assert_eq!(snapshot.len(), 50.min(prior_history + index + 3));
         assert_eq!(snapshot.last().unwrap().command, *accepted.last().unwrap());
         assert!(matches!(
             snapshot.last().unwrap().outcome,
@@ -76,6 +86,7 @@ fn history_contract() {
         "The evicted request must still be active"
     );
     let stop = session.send(warp::Stop {}).unwrap();
+    support::sdk_track(&stop);
     assert!(support::receive(&mut session, stop).was_running);
     let result: warp::Completion = support::take_once(&mut session, &mut active);
     assert_eq!(result.requested_ticks, 120);
@@ -110,11 +121,10 @@ fn history_contract() {
             .iter()
             .all(|e| e.as_object().unwrap().len() == 2)
     );
-    session.shutdown().unwrap();
-    support::ended(&mut session);
     std::fs::write(
         path.join("history.json"),
         serde_json::to_vec_pretty(&after).unwrap(),
     )
     .unwrap();
+    support::sdk_finish("rust::history", session, &path, vec![]);
 }

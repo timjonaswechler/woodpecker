@@ -3,10 +3,10 @@ import json
 import os
 from pathlib import Path
 import subprocess
-import time
 import unittest
 
-from tests._support import app_binary, base_config, cli_binary, ROOT, start_server
+from tests._shared import app_session, finish_app
+from tests._support import app_binary, cli_binary, ROOT
 from tests.recording import read_jsonl, write_jsonl
 from tests.repl import ReplIO
 
@@ -25,18 +25,8 @@ class ReplCommandsTest(unittest.TestCase):
                          "Recording/Replay forms and an empty replay. No OS input or retries. "
                          "Permission required: WOODPECKER_TEST_RENDERED=1")
         self.assertTrue(app_binary().is_file(), "Build the automation app first")
-        server = start_server(self, "repl-commands")
-        session_id = server.cli("session", "create", "--config", str(base_config(server)))["id"]
-        deadline = time.monotonic() + 30
-        while True:
-            detail = server.cli("session", "inspect", session_id)
-            self.assertIsNone(detail["error"], detail)
-            if detail["state"] == "SessionReady":
-                break
-            self.assertEqual(detail["state"], "Starting", detail)
-            if time.monotonic() >= deadline:
-                self.fail("SessionReady deadline exceeded")
-            time.sleep(0.05)
+        server, session_id = app_session(self, "commands", profile="live")
+        detail = server.l2_group.detail
         root = Path(detail["artifact_dir"])
         self.assertEqual(server.read_resource(session_id, "test_app::woodpecker::SimulationTicks"), {"ticks": 0})
         write_jsonl(root / "recordings/empty repl.jsonl", [
@@ -178,3 +168,7 @@ class ReplCommandsTest(unittest.TestCase):
         self.assertEqual((directory / "stderr.log").read_bytes(), b"")
         self.assertEqual(server.read_resource(session_id, "test_app::woodpecker::SimulationTicks"), {"ticks": 3})
         self.assertEqual(server.cli("session", "inspect", session_id)["state"], "SessionReady")
+
+        def after_join():
+            self.assertEqual(server.process.wait(timeout=5), 0)
+        finish_app(self, server, after_join)

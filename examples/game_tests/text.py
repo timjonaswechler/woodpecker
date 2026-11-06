@@ -3,7 +3,7 @@ import json
 import math
 import time
 
-from _cli import CONFIG, LEVEL, SEED, SETTINGS, TICKS, Run, arguments
+from _cli import LEVEL, SEED, SETTINGS, TICKS, Run, arguments
 
 BUTTON = "bevy_ui_widgets::button::Button"
 TEXT_INPUT = "bevy_ui_widgets::text_input::TextInput"
@@ -68,7 +68,7 @@ def widget_center(game, session, marker, *, name=None, label=None):
 def main():
     args = arguments(__doc__)
     with Run(args, "text") as game:
-        session = game.own(game.cli("session", "create", "--config", str(CONFIG))["id"])
+        session = game.own(game.cli("session", "create", "--config", str(game.config))["id"])
         game.wait_engine(session)
         startup_ticks = game.resource(session, TICKS)["ticks"]
 
@@ -107,6 +107,8 @@ def main():
                 }
         assert game.resource(session, "bevy_input_focus::InputFocus")["current_focus"] is not None
         assert game.resource(session, SETTINGS) == seed
+        if game.headless:
+            before_image = game.capture(session, "images/notes-before.png")
         text = "Grüße 🦉\n東京"
         assert game.call(session, "input.text.input", {"text": text}) is None
         assert game.resource(session, SETTINGS) == seed, "Input must wait for an explicit tick"
@@ -120,6 +122,22 @@ def main():
             }
         assert game.resource(session, SETTINGS) == {**seed, "notes": text}
         assert game.resource(session, TICKS)["ticks"] - before == 8
+        if game.headless:
+            from PIL import Image
+            after_image = game.capture(session, "images/notes-after.png")
+            layouts = components(game, session, [TEXT_INPUT, NODE, TRANSFORM], [NODE, TRANSFORM])
+            values, = [values for selected, values in layouts if selected == entity]
+            scale = values[NODE]["inverse_scale_factor"]
+            width, height = [size * scale for size in values[NODE]["size"]]
+            cx, cy = [value * scale for value in values[TRANSFORM][4:6]]
+            box = tuple(round(value) for value in
+                        (cx - width / 2 + 3, cy - height / 2 + 3, cx + width / 2 - 3, cy + height / 2 - 3))
+            with Image.open(before_image) as a, Image.open(after_image) as b:
+                assert a.format == b.format == "PNG" and a.size == b.size == (1440, 900)
+                assert a.mode == b.mode == "RGB"
+                changed = sum(x != y for x, y in zip(a.crop(box).getdata(), b.crop(box).getdata()))
+            assert changed > 50, "Real Unicode glyphs must change the Notes field's image pixels"
+            game.note(image_effect={"box": box, "changed_pixels": changed})
         game.note(observation={"notes": text, "action_ticks": 8})
         game.stop(session)
     print("PASS: exact Unicode Settings.notes after eight action ticks; owned session ended.")

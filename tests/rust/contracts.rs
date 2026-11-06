@@ -1,4 +1,5 @@
-//! Public SDK contracts, compiled once; every case executes in its own process.
+//! Public SDK originals, compiled once. Fresh workers by default; explicit L2
+//! selection may share one direct Session among four compatible original bodies.
 mod support;
 
 #[path = "test_event_overflow.rs"]

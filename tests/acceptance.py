@@ -3,6 +3,7 @@ import argparse
 import contextlib
 from datetime import datetime, timezone
 import importlib
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -15,10 +16,12 @@ import tempfile
 import time
 import tomllib
 import unittest
+import uuid
 
-from tests._support import ROOT, force_owned_tree, use_products
+from tests._support import ROOT, app_configuration, app_profile, force_owned_tree, load_config, use_products, write_config
 from tests import _artifacts, _audits, _compiler_cache, _shared
-from tests._builds import ABORT_TARGET, app_build, commands, executables, rust_source_tests, validate_app_build
+from tests._builds import (ABORT_TARGET, app_build, commands, executables, rust_build,
+                           rust_source_tests, validate_app_build, validate_rust_build)
 
 PILOT_MODULES = (
     "tests.session.server_lifecycle", "tests.session.session_lifecycle",
@@ -40,6 +43,32 @@ NON_GRAPHICAL = frozenset({
 })
 EXTERNAL = "tests.providers.github_live"
 CONTROL = "control::3.18"
+# L2.md's 52 Python originals; Rust (10), control (1), internal (14), and L1 (13)
+# are selected separately. No discovery-by-category expansion into L3 or providers.
+L2_MODULES = frozenset("""
+    cli.command_errors cli.config_errors cli.script_pipeline cli.script_unknown cli.script_validation
+    inspect.entity_query inspect.hierarchy_handles inspect.reflection_values inspect.resource_metadata inspect.resource_value
+    recording.barriers recording.file_contract recording.io_failure
+    repl.commands repl.disconnect repl.terminal
+    replay.blocked replay.exclusivity replay.invalid_recording replay.recording_roundtrip replay.stop
+    reports.before_ready reports.caught_panic reports.invalid_marker reports.panic_abort reports.panic_exit
+    reports.process_exit reports.slow_provider reports.tracing_config reports.tracing_report
+    session.activity_gap session.disconnect session.invalid_launch_config session.invalid_session_id
+    session.launch_failure session.local_access session.protocol_faults session.request_correlation
+    session.server_lifecycle session.session_binding session.session_lifecycle session.unknown_session session.file_isolation
+    tick.application_clock tick.exact_ticks tick.set_pace tick.stop_warp tick.warp_errors
+    screenshot.before_first_tick screenshot.capture screenshot.invalid_path screenshot.overwrite
+""".split())
+L2_MODULES = frozenset("tests." + name for name in L2_MODULES)
+
+
+SDK_GROUP = ("rust::report_signature", "rust::pending_drop", "rust::history", "rust::local_provider")
+SDK_PROFILE = "sdk-l2-metal-m1"
+SDK_CAPABILITIES = {
+    "screenshot": True, "offscreen": True, "headless": {"width": 1440, "height": 900, "scale_factor": 1.0},
+    "render_profile": {"backend": "metal", "device_type": "integrated_gpu", "adapter": "Apple M1 Pro",
+                       "format": "rgba8_unorm_srgb", "width": 1440, "height": 900, "scale_factor": 1.0,
+                       "sample_count": 1, "ui": True}, "fixed_clock": True}
 
 
 def verdict(statuses, *, missing=False):
@@ -141,6 +170,9 @@ class RecordingResult(unittest.TextTestResult):
     def stopTest(self, test):
         status = "Fehlgeschlagen" if self.failures or self.errors or self.unexpectedSuccesses else (
             "Bestanden" if self.succeeded and not (self.skipped or self.expectedFailures) else "Unvollständig")
+        if status == "Bestanden" and getattr(test, "l2_join_pending", False):
+            status = "Unvollständig"
+            self.row["awaiting_join"] = True
         self.row.update(status=status, seconds=round(time.monotonic() - self.started_at, 6),
                         artifacts=getattr(test, "artifact_dirs", []))
         super().stopTest(test)
@@ -162,6 +194,97 @@ def logged(command, path, *, timeout=900, env=None):
     return code
 
 
+def run_sdk_group(rows, members, path, environment):
+    """Attribute the same original bodies only after their one worker and SDK owner join."""
+    started = time.monotonic()
+    proof_path = path.with_suffix(".sdk-group.json")
+    token = uuid.uuid4().hex
+    for owner in members:
+        rows[owner].update(status="Unvollständig", awaiting_join=True, log=str(path), artifacts=[])
+    try:
+        if (list(members) != [owner for owner in SDK_GROUP if owner in members] or len(members) < 2
+                or environment.get("WOODPECKER_TEST_HEADLESS") != "1" or proof_path.exists()):
+            raise ValueError("Invalid SDK group admission or existing proof")
+        executables = {rows[owner]["executable"] for owner in members}
+        if len(executables) != 1:
+            raise ValueError("SDK originals must share their compiled contracts binary")
+        inputs = {name: Path(environment[variable]) for name, variable in (
+            ("config_sha256", "WOODPECKER_TEST_APP_CONFIG"), ("binary_sha256", "WOODPECKER_TEST_APP"))}
+        hashes = {name: hashlib.sha256(file.read_bytes()).hexdigest() for name, file in inputs.items()}
+        entry = rows[members[0]]
+        env = {**environment, "WOODPECKER_SDK_GROUP": json.dumps(members),
+               "WOODPECKER_SDK_GROUP_RESULT": str(proof_path.resolve()), "WOODPECKER_SDK_GROUP_TOKEN": token}
+        code = logged([entry["executable"], "--exact", entry["rust_name"], "--nocapture", "--test-threads=1"],
+                      path, timeout=1800, env=env)
+        output = path.read_text()
+        receipt = json.loads(Path(str(path) + ".process.json").read_text())
+        if (code != 0 or receipt.get("returncode") != 0 or receipt.get("forced") is not False
+                or not re.search(r"^test result: ok\. 1 passed; 0 failed; 0 ignored;", output, re.M)):
+            raise ValueError("SDK group worker failed or did not join normally")
+        proof = json.loads(proof_path.read_text())
+        if (type(proof.get("schema")) is not int or proof["schema"] != 1
+                or proof.get("token") != token or proof.get("selected") != list(members)
+                or proof.get("joined") is not True or proof.get("harness_pid") != receipt.get("pid")):
+            raise ValueError("Missing, stale, partial or unjoined SDK group proof")
+        for name in ("harness_pid", "worker_pid", "app_pid", "process_group"):
+            if type(proof.get(name)) is not int or proof[name] <= 0:
+                raise ValueError(f"Invalid SDK identity: {name}")
+        if len({proof[name] for name in ("harness_pid", "worker_pid", "app_pid")}) != 3:
+            raise ValueError("SDK owner/process identities must be distinct")
+        if json.dumps(proof.get("capabilities"), sort_keys=True) != json.dumps(SDK_CAPABILITIES, sort_keys=True):
+            raise ValueError("SDK group has no exact M1/Metal capabilities acknowledgement")
+        profile = proof["profile"]
+        if (profile.get("name") != SDK_PROFILE or not isinstance(proof.get("artifact_dir"), str)
+                or not Path(proof["artifact_dir"]).is_absolute()):
+            raise ValueError("Unqualified SDK profile/workspace")
+        for name, file in inputs.items():
+            if profile.get(name) != hashes[name] or hashlib.sha256(file.read_bytes()).hexdigest() != hashes[name]:
+                raise ValueError(f"SDK group profile changed: {name}")
+        for name in ("inputs_sha256", "environment_sha256"):
+            if not isinstance(profile.get(name), str) or not re.fullmatch(r"[0-9a-f]{64}", profile[name]):
+                raise ValueError(f"Missing SDK source/assets/environment identity: {name}")
+        configuration = tomllib.loads(inputs["config_sha256"].read_text())
+        launch = dict(configuration["launch"])
+        launch.update(manifest_path=str(ROOT / launch["manifest_path"]), executable=str(inputs["binary_sha256"]),
+                      arguments=[*launch["arguments"], "--woodpecker-diagnostics", "--woodpecker-process-probe"])
+        for name, expected in {"launch": launch, **{section: configuration[section]
+                for section in ("tick", "startup", "report")}}.items():
+            if json.dumps(profile.get(name), sort_keys=True) != json.dumps(expected, sort_keys=True):
+                raise ValueError(f"SDK proof has incompatible {name} configuration")
+        results = proof["results"]
+        if not isinstance(results, list) or [result.get("owner") for result in results] != list(members):
+            raise ValueError("SDK proof must name every selected original exactly once, in execution order")
+        for result in results:
+            if (result.get("body_executed") is not True or result.get("joined") is not True
+                    or result.get("app_pid") != proof["app_pid"] or result.get("artifact_dir") != proof["artifact_dir"]
+                    or not isinstance(result.get("artifacts"), list)
+                    or not all(isinstance(item, str) for item in result["artifacts"])):
+                raise ValueError("SDK original body or final owner/process/thread join is unconfirmed")
+        # Validate the complete atomic proof before making ANY earlier body green.
+        for result in results:
+            rows[result["owner"]].update(status="Bestanden", awaiting_join=False, sdk_session=result,
+                sdk_group_proof=str(proof_path), artifacts=result["artifacts"])
+    except Exception as error:
+        for owner in members:
+            rows[owner].update(status="Fehlgeschlagen", awaiting_join=False,
+                               sdk_group_error=f"{type(error).__name__}: {error}")
+    finally:
+        for owner in members:
+            rows[owner]["seconds"] = round(time.monotonic() - started, 6)
+
+
+def dispatch_sdk_member(rows, members, key, path, environment):
+    if key not in members:
+        raise ValueError(f"Not a selected SDK original: {key}")
+    row = rows[key]
+    if key == members[0]:
+        run_sdk_group(rows, members, path, environment)
+    elif not (row.get("sdk_session", {}).get("owner") == key
+              and row["sdk_session"].get("joined") is True and row["status"] == "Bestanden"):
+        raise RuntimeError(f"SDK original has no joined proof: {key}")
+    # Subsequent rows are attributed executions, never skips or re-runs.
+
+
 def main(argv=None, *, shared_game=None, should_stop=None):
     parser = argparse.ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group()
@@ -172,6 +295,8 @@ def main(argv=None, *, shared_game=None, should_stop=None):
                        help="select an exact inventory ID or Python test module; repeatable")
     group.add_argument("--category", action="append", dest="categories", metavar="NAME",
                        help="select a Python category, rust, or internal; repeatable")
+    parser.add_argument("--headless-l2", action="store_true",
+                        help="explicit L2 originals plus internal/L1 regressions; --test/--category can narrow this scope")
     parser.add_argument("--list", action="store_true", help="planning only; no processes, builds or tests")
     parser.add_argument("--build-only", action="store_true", help="prepare products and write an executable manifest")
     parser.add_argument("--artifacts", type=Path, metavar="MANIFEST", help="reuse prepared executables; never build")
@@ -184,26 +309,42 @@ def main(argv=None, *, shared_game=None, should_stop=None):
         parser.error("--build-only and --artifacts are mutually exclusive")
     if args.compact and not args.build_only:
         parser.error("--compact requires --build-only")
-    if args.headless and args.feature_matrix:
-        parser.error("--headless is the scoped L1 run, not a full feature-matrix audit")
+    if args.headless_l2 and any((args.headless, args.non_graphical, args.pilot, args.negative_control, args.external_github)):
+        parser.error("--headless-l2 cannot be combined with another execution mode")
+    headless = args.headless or args.headless_l2
+    if headless and args.feature_matrix:
+        parser.error("Headless scopes are not a full native feature-matrix audit")
     rows, objects, _, errors = inventory()
     selection = "non-graphical" if args.non_graphical else "pilot" if args.pilot else (
         "negative-control" if args.negative_control else "external-github" if args.external_github else
-        "headless-l1" if args.headless else "tests" if args.tests else "categories" if args.categories else "full-local")
+        "headless-l2" if args.headless_l2 else "headless-l1" if args.headless else "tests" if args.tests else "categories" if args.categories else "full-local")
     def category(row):
         return row["module"].split(".")[1] if row["kind"] in ("python", "control") else row["kind"]
     for value in args.tests or []:
-        if not any(value in (key, row.get("module")) for key, row in rows.items()):
+        matches = [row for key, row in rows.items() if value in (key, row.get("module"))]
+        if not matches:
             errors.append(f"Unknown test: {value}")
+        elif args.headless_l2 and not any(not row["external"] and (row["kind"] in ("rust", "internal", "control")
+                or row.get("module") in L2_MODULES | _shared.MODULES or row.get("module", "").startswith("tests.headless."))
+                for row in matches):
+            errors.append(f"Test is outside the explicit L2 scope: {value}")
     for value in args.categories or []:
         if value not in {category(row) for row in rows.values()}:
             errors.append(f"Unknown category: {value}")
     def headless_only(row):
         return row.get("module", "").startswith("tests.headless.")
-    if not args.headless and (any(headless_only(row) and (key in (args.tests or []) or row.get("module") in (args.tests or []))
+    if not headless and (any(headless_only(row) and (key in (args.tests or []) or row.get("module") in (args.tests or []))
                                  for key, row in rows.items()) or "headless" in (args.categories or [])):
         errors.append("Headless-only owners require the explicit --headless L1 mode.")
     def selected(key, row):
+        if args.headless_l2:
+            included = (not row["external"] and (row["kind"] in ("rust", "internal", "control")
+                or row.get("module") in L2_MODULES | _shared.MODULES or headless_only(row)))
+            if args.tests:
+                return included and (key in args.tests or (row["kind"] != "control" and row.get("module") in args.tests))
+            if args.categories:
+                return included and row["kind"] != "control" and category(row) in args.categories
+            return included
         if args.headless:
             return row.get("module") in _shared.MODULES or headless_only(row)
         if headless_only(row):
@@ -223,28 +364,43 @@ def main(argv=None, *, shared_game=None, should_stop=None):
     # Keep compatible games together so the warm process ends before isolated cases.
     keys.sort(key=lambda key: (rows[key]["graphics"],
                                rows[key].get("module") not in _shared.MODULES,
+                               _shared.LEASES.get(rows[key].get("module"), ("~", ""))[0].removesuffix("-metadata"),
+                               {"zero": 0, "hierarchy": 1, "zero-to-live": 0, "live": 1}.get(
+                                   _shared.LEASES.get(rows[key].get("module"), ("", ""))[1], 0),
                                rows[key]["kind"] in ("python", "control"),
                                rows[key].get("module") == "tests.cli.command_errors", key))
+    sdk_members = [key for key in SDK_GROUP if key in keys] if args.headless_l2 else []
+    if len(sdk_members) < 2:
+        sdk_members = []
+    if sdk_members:
+        # One original entry owns the worker; the remaining selected bodies run in it.
+        first = min(keys.index(key) for key in sdk_members)
+        keys = [key for key in keys if key not in sdk_members]
+        keys[first:first] = sdk_members
     if not keys and not errors:
         errors.append("Selection contains no runnable tests; external GitHub cases require --external-github")
     feature_matrix = args.feature_matrix or selection == "full-local"
-    build_commands = [] if args.artifacts else commands([rows[key] for key in keys], feature_matrix=feature_matrix, headless=args.headless)
+    build_commands = [] if args.artifacts else commands([rows[key] for key in keys], feature_matrix=feature_matrix,
+                                                       headless=headless, headless_l2=args.headless_l2)
     if args.list:
         print(json.dumps({"action": "planning only; not acceptance", "selection": selection,
                           "selected": {key: rows[key] for key in keys}, "inventory_errors": errors,
-                          "feature_matrix": feature_matrix,
+                          "feature_matrix": feature_matrix, "sdk_session_group": sdk_members,
                           "prepared_manifest": str(args.artifacts) if args.artifacts else None,
                           "shared_application": [key for key in keys if rows[key].get("module") in _shared.MODULES],
+                          "application_leases": {key: dict(zip(("profile", "phase"), _shared.LEASES[rows[key]["module"]]))
+                              for key in keys if rows[key].get("module") in _shared.LEASES},
                           "builds": [dict(name=name, command=command) for name, command in build_commands]}, indent=2))
         return 1 if errors else 0
     started = time.monotonic()
     (ROOT / "target/test-runs").mkdir(parents=True, exist_ok=True)
     artifacts = Path(tempfile.mkdtemp(prefix="acceptance-", dir=ROOT / "target/test-runs"))
     report = dict(started_at=datetime.now(timezone.utc).isoformat(), selection=selection,
-                  scope=("L1 headless subset; not full-suite acceptance" if args.headless else
+                  scope=("L2 headless scope; not full-suite or DIRECT acceptance" if args.headless_l2 else
+                         "L1 headless subset; not full-suite acceptance" if args.headless else
                          "Native local cases plus control 3.18; headless and real GitHub separate"), artifacts=str(artifacts),
                   metadata={"python": platform.python_version()}, feature_matrix=feature_matrix, builds=[], tests=rows,
-                  preflight=[], errors=errors, selected=keys)
+                  preflight=[], errors=errors, selected=keys, sdk_session_group=sdk_members)
     preflight = report["preflight"]
     if os.name != "posix":
         preflight.append("Unix process supervision required.")
@@ -267,11 +423,15 @@ def main(argv=None, *, shared_game=None, should_stop=None):
     product_scope = contextlib.ExitStack()
     audit_scope = contextlib.ExitStack()
     owns_game = shared_game is None
-    if shared_game is not None and shared_game.headless != args.headless:
+    if shared_game is not None and shared_game.headless != headless:
         preflight.append("Shared application profile does not match the requested runner mode.")
-    shared_game = shared_game or _shared.SharedGame(headless=args.headless)
+    shared_game = shared_game or _shared.SharedGame(headless=headless)
     shared_remaining = {key for key in keys if rows[key].get("module") in _shared.MODULES}
     report["shared_application"] = []
+    lease_groups = {profile: _shared.SessionGroup(profile) for profile in
+                    {_shared.LEASES[rows[key]["module"]][0] for key in keys if rows[key].get("module") in _shared.LEASES}}
+    lease_remaining = {profile: {key for key in keys if
+        _shared.LEASES.get(rows[key].get("module"), (None,))[0] == profile} for profile in lease_groups}
     restored_for_fixture = False
     try:
         if not preflight and not errors:
@@ -287,9 +447,13 @@ def main(argv=None, *, shared_game=None, should_stop=None):
             report["metadata"]["settings_seed"] = json.loads((ROOT / "tests/settings.json").read_text())
             binaries = {}
             environment = {**os.environ, "CARGO_TARGET_DIR": str(ROOT / "target")}
+            for variable in ("WOODPECKER_TEST_HEADLESS", "WOODPECKER_TEST_APP_CONFIG", "WOODPECKER_CONTRACT_WORKER",
+                             "WOODPECKER_SDK_GROUP", "WOODPECKER_SDK_GROUP_RESULT", "WOODPECKER_SDK_GROUP_TOKEN",
+                             "WOODPECKER_SDK_GROUP_HARNESS_PID"):
+                environment.pop(variable, None)
             products = {}
             build_logs = []
-            build_inputs = _artifacts.inputs(root=ROOT) if args.build_only or args.headless or feature_matrix else None
+            build_inputs = _artifacts.inputs(root=ROOT) if args.build_only or headless or feature_matrix else None
             cached_audits = _audits.load(ROOT, build_inputs) if feature_matrix else {}
             audit_builds = {}
             audit_target = None
@@ -300,7 +464,9 @@ def main(argv=None, *, shared_game=None, should_stop=None):
                     raise ValueError(f"Prepared manifest is missing products: {sorted(missing)}")
                 manifest_data = json.loads(args.artifacts.read_text())
                 if "bin:test_app" in _artifacts.required(rows[key] for key in keys):
-                    validate_app_build(manifest_data.get("app_build"), headless=args.headless)
+                    validate_app_build(manifest_data.get("app_build"), headless=headless)
+                if args.headless_l2:
+                    validate_rust_build(manifest_data.get("rust_build"), _artifacts.required(rows[key] for key in keys))
                 if feature_matrix and not manifest_data.get("feature_matrix"):
                     raise ValueError("Prepared manifest does not prove the requested feature matrix")
                 report["products_manifest"] = str(args.artifacts.resolve())
@@ -337,20 +503,29 @@ def main(argv=None, *, shared_game=None, should_stop=None):
             if feature_matrix and not args.artifacts:
                 _audits.publish(ROOT, build_inputs, audit_builds)
             audit_scope.close()
-            if (args.build_only or args.headless) and not args.artifacts:
+            if (args.build_only or headless) and not args.artifacts:
                 manifest = artifacts / "products.json"
                 roles = _artifacts.required(rows[key] for key in keys)
-                proof = app_build(build_logs, headless=args.headless) if "bin:test_app" in roles else None
+                proof = app_build(build_logs, headless=headless) if "bin:test_app" in roles else None
+                rust_proof = rust_build(build_logs, roles) if args.headless_l2 and any(role.startswith("test:") for role in roles) else None
                 products = _artifacts.publish(build_logs, manifest, root=ROOT, feature_matrix=feature_matrix,
                                              expected_inputs=build_inputs, roles=roles)
-                if proof is not None:
+                if proof is not None or rust_proof is not None:
                     data = json.loads(manifest.read_text())
-                    data["app_build"] = proof
+                    if proof is not None:
+                        data["app_build"] = proof
+                    if rust_proof is not None:
+                        data["rust_build"] = rust_proof
                     temporary = manifest.with_suffix(".preparing")
                     temporary.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
                     temporary.replace(manifest)
                 report["products_manifest"] = str(manifest)
             product_scope.enter_context(use_products(products))
+            product_scope.enter_context(app_profile(headless=args.headless_l2))
+            if args.headless_l2:
+                sdk_config = artifacts / "sdk-headless.toml"
+                write_config(sdk_config, app_configuration(load_config()))
+                environment.update(WOODPECKER_TEST_HEADLESS="1", WOODPECKER_TEST_APP_CONFIG=str(sdk_config.resolve()))
             environment.update({key: value for key, value in os.environ.items() if key in
                                 ("WOODPECKER_TEST_APP", "WOODPECKER_TEST_ABORT_APP")})
             # Enumerate only selected test binaries; absent, unselected targets are not required.
@@ -392,6 +567,9 @@ def main(argv=None, *, shared_game=None, should_stop=None):
                                 restored_for_fixture = True
                         if row["kind"] in ("python", "control"):
                             case = objects[key]
+                            lease_profile = _shared.LEASES.get(row.get("module"), (None,))[0]
+                            if lease_profile is not None:
+                                case.l2_group = lease_groups[lease_profile]
                             if key in shared_remaining:
                                 case.shared_game = shared_game
                             def make_result(*arguments):
@@ -411,6 +589,13 @@ def main(argv=None, *, shared_game=None, should_stop=None):
                                 shared_remaining.remove(key)
                                 if not shared_remaining and owns_game:
                                     shared_game.close()
+                            if lease_profile is not None:
+                                lease_remaining[lease_profile].remove(key)
+                                if not lease_remaining[lease_profile]:
+                                    try:
+                                        lease_groups[lease_profile].close()
+                                    finally:
+                                        _shared.finish_rows(rows, objects)
                             if key == CONTROL:
                                 from tests.inspect.resource_value import ExpectationControlFailure
                                 confirmed = (result.testsRun == 1 and len(result.failures) == 1 and
@@ -418,6 +603,8 @@ def main(argv=None, *, shared_game=None, should_stop=None):
                                     and result.failure_types == [ExpectationControlFailure])
                                 row["typed_control_confirmed"] = confirmed
                                 row["status"] = "Bestanden" if confirmed else "Fehlgeschlagen"
+                        elif key in sdk_members:
+                            dispatch_sdk_member(rows, sdk_members, key, artifacts / f"rust-{index:02}.log", environment)
                         else:
                             path = artifacts / f"rust-{index:02}.log"
                             begin = time.monotonic()
@@ -427,10 +614,14 @@ def main(argv=None, *, shared_game=None, should_stop=None):
                             row.update(status="Bestanden" if code == 0 and "1 passed; 0 failed; 0 ignored" in text else "Fehlgeschlagen",
                                        seconds=round(time.monotonic() - begin, 6), log=str(path),
                                        artifacts=re.findall(r"Artefakte: (.+)", text))
-                        if row["kind"] in ("python", "control") and result.shouldStop and row["status"] == "Bestanden":
+                        if (row["kind"] in ("python", "control") and result.shouldStop
+                                and (row["status"] == "Bestanden" or row.get("awaiting_join"))):
                             preflight.append("Interrupted after active test cleanup.")
                             break
-                        if row["status"] != "Bestanden":
+                        awaiting_join = (row["kind"] in ("python", "control") and row.get("awaiting_join")
+                                         and getattr(objects[key], "l2_join_pending", False)
+                                         and not (result.errors or result.failures or result.skipped or result.expectedFailures))
+                        if row["status"] != "Bestanden" and not awaiting_join:
                             if row.get("module") in _shared.MODULES:
                                 shared_game.failed = True
                             break  # Never start another game after failure/unsafe cleanup/skip.
@@ -449,6 +640,12 @@ def main(argv=None, *, shared_game=None, should_stop=None):
                 except BaseException as error:
                     rows[key]["status"] = "Fehlgeschlagen"
                     errors.append(f"Cleanup {key}: {error}")
+    for profile, lease_group in lease_groups.items():
+        try:
+            lease_group.close()
+        except BaseException as error:
+            errors.append(f"App lease {profile} cleanup: {type(error).__name__}: {error}")
+    _shared.finish_rows(rows, objects)
     if owns_game:
         try:
             shared_game.close()
@@ -476,14 +673,14 @@ def main(argv=None, *, shared_game=None, should_stop=None):
                     raise RuntimeError(f"Idle target exceeds 5 GB: {kib * 1024 / 1e9:.3f} GB")
         except Exception as error:
             errors.append(f"Compiler checkpoint: {type(error).__name__}: {error}")
-    local_keys = [key for key, row in rows.items() if not row["external"] and (args.headless or not headless_only(row))]
+    local_keys = [key for key, row in rows.items() if not row["external"] and (headless or not headless_only(row))]
     local = [rows[key]["status"] for key in local_keys]
     report["selection_status"] = verdict(rows[key]["status"] for key in keys)
     report["external_github"] = verdict(row["status"] for row in rows.values() if row["external"])
     report["status"] = verdict([*local, *[row["status"] for row in report["builds"]],
                                  *(["Fehlgeschlagen"] if errors else [])],
-                                missing=bool(preflight or args.build_only or args.headless or not report["builds"]))
-    report["headless_status"] = report["selection_status"] if args.headless else "Unvollständig"
+                                missing=bool(preflight or args.build_only or headless or not report["builds"]))
+    report["headless_status"] = report["selection_status"] if headless else "Unvollständig"
     report["all_features_status"] = verdict([report["status"], report["external_github"], report["headless_status"]])
     # An external-only failure still exits 1, even with unexecuted local cases.
     report["exit_status"] = verdict([report["status"], report["selection_status"]])

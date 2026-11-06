@@ -29,7 +29,8 @@ def inputs(root=ROOT):
             relative = path.relative_to(root)
             if ((path.suffix == ".rs" and relative.parts[0] in ("src", "crates", "test_app", "test_zoo", "tests"))
                     or name in ("Cargo.toml", "Cargo.lock", "build.rs")
-                    or str(relative) in ("tests/_builds.py", "tests/_artifacts.py", "tests/_audits.py")
+                    or str(relative) in ("tests/_builds.py", "tests/_artifacts.py", "tests/_audits.py",
+                                         "examples/headless_contract.json")
                     or relative.parts[:2] == ("test_app", "asset") or relative.parts[0] == ".cargo"):
                 result[str(relative)] = digest(path)
     configs = [Path.home() / ".cargo/config", Path.home() / ".cargo/config.toml"]

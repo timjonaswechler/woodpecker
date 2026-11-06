@@ -3,17 +3,16 @@ use std::{
     fs,
     sync::{Arc, Barrier},
 };
-use woodpecker::{
-    report::{
-        self, Failure, Report,
-        provider::{Outcome, Reference, local},
-    },
-    session::Session,
+use woodpecker::report::{
+    self, Failure, Report,
+    provider::{Outcome, Reference, local},
 };
+
+pub(super) const SHARED_ORIGINAL: fn() = local_provider_contract;
 
 #[test]
 fn local_provider_contract() {
-    if !support::isolated(concat!(
+    if !support::sdk_isolated(concat!(
         module_path!(),
         "::",
         stringify!(local_provider_contract)
@@ -22,7 +21,7 @@ fn local_provider_contract() {
     }
     support::rendered();
     let path = support::artifacts("rust-local-provider");
-    let config = support::config(&path);
+    let config = support::sdk_config("rust::local_provider", support::config(&path));
     let root = config.artifact_dir.clone();
     for output in [
         "",
@@ -35,7 +34,7 @@ fn local_provider_contract() {
         invalid.report.output = output.into();
         assert_eq!(invalid.validate().unwrap_err().code(), "invalid_config");
     }
-    let mut session = Session::start(config).unwrap();
+    let mut session = support::sdk_start("rust::local_provider", config);
     let report = Report::create(
         Failure::panic(Some("local provider acceptance".into()), None, None),
         &session,
@@ -143,9 +142,46 @@ fn local_provider_contract() {
             reference: Reference::File(_)
         }
     ));
-    fs::write(
-        path.join("outcomes.json"),
-        serde_json::to_vec_pretty(&outcomes).unwrap(),
-    )
-    .unwrap();
+    let outcome_bytes = serde_json::to_vec_pretty(&outcomes).unwrap();
+    fs::write(path.join("outcomes.json"), &outcome_bytes).unwrap();
+    support::sdk_finish("rust::local_provider", session, &path, vec![]);
+    // These are final owner assertions, after the genuine SDK Drop/Join in
+    // both single and grouped execution, not just after the submitter threads.
+    let names = |directory: &std::path::Path| {
+        let mut names: Vec<_> = fs::read_dir(directory)
+            .unwrap()
+            .map(|entry| entry.unwrap().file_name())
+            .collect();
+        names.sort();
+        names
+    };
+    let file_name = relative.file_name().unwrap();
+    for directory in ["reports", "archived-reports"] {
+        assert!(fs::symlink_metadata(root.join(directory)).unwrap().is_dir());
+        assert_eq!(
+            names(&root.join(directory)),
+            vec![file_name.to_owned()],
+            "post-join report file set: {directory}"
+        );
+    }
+    assert_eq!(
+        names(&outside),
+        vec![std::ffi::OsString::from("sentinel")],
+        "post-join outside file set"
+    );
+    let archived = root.join("archived-reports").join(file_name);
+    assert!(fs::symlink_metadata(&archived).unwrap().is_file());
+    assert_eq!(
+        fs::read(&archived).unwrap(),
+        format!("{marker} suffix\n").as_bytes()
+    );
+    assert!(
+        fs::symlink_metadata(root.join(&relative))
+            .unwrap()
+            .is_symlink()
+    );
+    assert_eq!(fs::read_link(root.join(&relative)).unwrap(), sentinel);
+    assert!(fs::symlink_metadata(&sentinel).unwrap().is_file());
+    assert_eq!(fs::read(&sentinel).unwrap(), b"owned sentinel");
+    assert_eq!(fs::read(path.join("outcomes.json")).unwrap(), outcome_bytes);
 }

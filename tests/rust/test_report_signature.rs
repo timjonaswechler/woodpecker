@@ -1,12 +1,11 @@
 use crate::support;
-use woodpecker::{
-    report::{Failure, Location, Report},
-    session::Session,
-};
+use woodpecker::report::{Failure, Location, Report};
+
+pub(super) const SHARED_ORIGINAL: fn() = report_signature_contract;
 
 #[test]
 fn report_signature_contract() {
-    if !support::isolated(concat!(
+    if !support::sdk_isolated(concat!(
         module_path!(),
         "::",
         stringify!(report_signature_contract)
@@ -15,7 +14,7 @@ fn report_signature_contract() {
     }
     support::rendered();
     let path = support::artifacts("rust-report-signature");
-    let config = support::config(&path);
+    let config = support::sdk_config("rust::report_signature", support::config(&path));
     let project = config
         .launch
         .manifest_path
@@ -23,7 +22,11 @@ fn report_signature_contract() {
         .unwrap()
         .canonicalize()
         .unwrap();
-    let mut session = Session::start(config).unwrap();
+    let session = support::sdk_start("rust::report_signature", config);
+    assert!(
+        session.history().is_empty(),
+        "Signature requires genuinely empty history"
+    );
     let panic = |message: Option<&str>| {
         Report::create(
             Failure::panic(message.map(str::to_string), None, None),
@@ -175,7 +178,11 @@ fn report_signature_contract() {
         format!("{}...", "🦉".repeat(117))
     );
     assert_eq!(panic(None).title(), "panic");
-    std::fs::write(path.join("report.md"), markdown).unwrap();
-    session.shutdown().unwrap();
-    support::ended(&mut session);
+    std::fs::write(path.join("report.md"), &markdown).unwrap();
+    support::sdk_finish(
+        "rust::report_signature",
+        session,
+        &path,
+        vec![(path.join("report.md"), markdown.into_bytes())],
+    );
 }

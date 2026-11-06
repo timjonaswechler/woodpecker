@@ -2,6 +2,7 @@
 from collections import OrderedDict
 import contextlib
 import copy
+from contextvars import ContextVar
 import json
 import os
 from pathlib import Path
@@ -15,6 +16,18 @@ import tomllib
 ROOT = Path(__file__).resolve().parents[1]
 CLI = ROOT / "target/debug/woodpecker"
 PRODUCTS = {}
+_HEADLESS_APP = ContextVar("headless_app", default=False)
+HEADLESS_GEOMETRY = {"width": 1440, "height": 900, "scale_factor": 1.0}
+
+
+@contextlib.contextmanager
+def app_profile(*, headless=False):
+    """Explicit runner-local policy; never alter a peer/abort or the base TOML."""
+    token = _HEADLESS_APP.set(headless)
+    try:
+        yield
+    finally:
+        _HEADLESS_APP.reset(token)
 
 
 def product_binary(name):
@@ -103,8 +116,8 @@ def write_config(path, configuration):
     Path(path).write_text(text, encoding="utf-8")
 
 
-def write_app_config(path, configuration):
-    """Select the prepared app only for the standard fixture, preserving custom launches."""
+def app_configuration(configuration, *, prebuilt=True):
+    """Adapt only the original standard app fixture, preserving all owner variants."""
     configuration = copy.deepcopy(configuration)
     launch = configuration.get("launch", {})
     manifest = launch.get("manifest_path") if isinstance(launch, dict) else None
@@ -112,14 +125,29 @@ def write_app_config(path, configuration):
                          and ROOT / manifest == ROOT / "test_app/Cargo.toml")
     if (standard_manifest
             and launch.get("package") == "test_app" and launch.get("target") == {"kind": "binary", "name": "test_app"}
-            and launch.get("features") == ["automation"] and "executable" not in launch):
-        launch["executable"] = str(app_binary().resolve())
-    write_config(path, configuration)
+            and launch.get("features") == ["automation"]
+            and ("executable" not in launch or launch["executable"] == str(app_binary().resolve()))):
+        if prebuilt:
+            launch["executable"] = str(app_binary().resolve())
+        if _HEADLESS_APP.get():
+            if ("headless" in launch and json.dumps(launch["headless"], sort_keys=True)
+                    != json.dumps(HEADLESS_GEOMETRY, sort_keys=True)):
+                raise ValueError("App fixture has an incompatible headless geometry")
+            if "no_default_features" in launch and launch["no_default_features"] is not True:
+                raise ValueError("App fixture explicitly requests incompatible native features")
+            launch["no_default_features"] = True
+            launch["headless"] = dict(HEADLESS_GEOMETRY)
+    return configuration
+
+
+def write_app_config(path, configuration):
+    """Select the prepared app only for the standard fixture, preserving custom launches."""
+    write_config(path, app_configuration(configuration))
 
 
 def base_config(server, *, prebuilt=True):
     path = server.artifacts / "app.toml"
-    (write_app_config if prebuilt else write_config)(path, load_config())
+    write_config(path, app_configuration(load_config(), prebuilt=prebuilt))
     return path
 
 
@@ -369,6 +397,10 @@ def start_server(test, label, *, expected_exit_code=0, env=None, activity_bytes=
         command.extend(["--activity-bytes", str(activity_bytes)])
     command = [*map(str, command_prefix), *command]
     environment = None if env is None else {**os.environ, **env}
+    if _HEADLESS_APP.get():
+        # Owner-directed Cargo launches (the file-limit restore launcher) also
+        # stay out of the native/app/contract targets; prepared launches do not build.
+        environment = {**os.environ, **(env or {}), "CARGO_TARGET_DIR": str(ROOT / "target/headless-app")}
     process = subprocess.Popen(command, cwd=ROOT, stdin=subprocess.DEVNULL,
                                stdout=stdout, stderr=stderr, start_new_session=True,
                                env=environment)
@@ -401,7 +433,26 @@ def owned_process(server, root):
     Query only. The returned identity is never a license to signal a reused PID.
     Registered identities are also checked after server cleanup on assertion failure.
     """
-    pid = json.loads((Path(root) / "process-probe.json").read_text())["pid"]
+    if root is None:
+        # Read-only fixture ownership when the original profile has no diagnostic
+        # probe. Never enable ReportProbe just to obtain a PID.
+        snapshot = _process_snapshot()
+        candidates = []
+        for candidate, (_, _, command) in snapshot.items():
+            if "/test_app " not in command + " ":
+                continue
+            ancestor, seen = candidate, set()
+            while ancestor in snapshot and ancestor not in seen:
+                seen.add(ancestor)
+                ancestor = snapshot[ancestor][0]
+                if ancestor == server.process.pid:
+                    candidates.append(candidate)
+                    break
+        if len(candidates) != 1:
+            raise AssertionError(f"Expected one owned app, found {candidates}")
+        pid = candidates[0]
+    else:
+        pid = json.loads((Path(root) / "process-probe.json").read_text())["pid"]
     if type(pid) is not int or pid <= 0 or server.process.poll() is not None:
         raise AssertionError("Invalid game probe or server already exited")
     current = pid

@@ -73,6 +73,8 @@ class ProtocolFaultsTest(unittest.TestCase):
             ("missing-engine-startup", "invalid_config"),
             ("missing-headless", "invalid_config"), ("wrong-headless", "invalid_config"),
             ("unrequested-headless", "invalid_config"), ("headless-no-offscreen", "invalid_config"),
+            ("headless-no-profile", "invalid_config"), ("headless-wrong-profile", "invalid_config"),
+            ("unrequested-profile", "invalid_config"),
             ("malformed-known", None), ("wrong-name", None), ("bad-output", None),
             ("malformed-unassigned", None), ("unknown-id", None), ("duplicate", None),
         ):
@@ -87,7 +89,8 @@ class ProtocolFaultsTest(unittest.TestCase):
                 manifest_path=str(manifest), package="woodpecker-protocol-fixture",
                 target={"kind": "binary", "name": "protocol-peer"}, features=[], arguments=[mode],
             )
-            if mode in ("missing-headless", "wrong-headless", "headless-no-offscreen"):
+            if mode in ("missing-headless", "wrong-headless", "headless-no-offscreen",
+                        "headless-no-profile", "headless-wrong-profile"):
                 configuration["launch"]["headless"] = {"width": 1440, "height": 900, "scale_factor": 1.0}
                 configuration["launch"]["no_default_features"] = True
             if prebuilt_case:

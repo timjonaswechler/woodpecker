@@ -5,8 +5,12 @@ from pathlib import Path
 import time
 import unittest
 
-from tests._support import app_binary, base_config, ROOT, start_server
+from tests._support import app_binary, base_config, load_config, ROOT, start_server
 from tests.screenshot import snapshot_tree
+
+# Explicit mode fixtures, not a permissive list of acceptable failures.
+NATIVE_BEFORE_TICK = ("rejected", "screenshot_window_unavailable")
+IMAGE_BEFORE_TICK = ("failed", "render_initial_tick_required")
 
 
 class ScreenshotBeforeFirstTickTest(unittest.TestCase):
@@ -17,7 +21,9 @@ class ScreenshotBeforeFirstTickTest(unittest.TestCase):
                          "No bootstrap, retries or OS input. Permission required: WOODPECKER_TEST_RENDERED=1")
         self.assertTrue(app_binary().is_file(), "Build the automation app first")
         server = start_server(self, "screenshot-before-first-tick")
-        session_id = server.cli("session", "create", "--config", str(base_config(server)))["id"]
+        config = base_config(server)
+        headless = load_config(config)["launch"].get("headless") is not None
+        session_id = server.cli("session", "create", "--config", str(config))["id"]
         deadline = time.monotonic() + 30
         while True:
             detail = server.cli("session", "inspect", session_id)
@@ -46,8 +52,9 @@ class ScreenshotBeforeFirstTickTest(unittest.TestCase):
             "command": "screenshot.capture", "arguments": {"path": "screenshots/before-first.png"},
         }))
         outcome = server.result(session_id, pending, timeout=10)
-        self.assertEqual(outcome["kind"], "rejected", outcome)
-        self.assertEqual(outcome["error"]["code"], "screenshot_window_unavailable")
+        expected_kind, expected_code = IMAGE_BEFORE_TICK if headless else NATIVE_BEFORE_TICK
+        self.assertEqual(outcome["kind"], expected_kind, outcome)
+        self.assertEqual(outcome["error"]["code"], expected_code)
         self.assertEqual(snapshot_tree(shots), before_files)
         self.assertEqual(server.read_resource(session_id, ticks_type), before_ticks)
         self.assertEqual(server.read_resource(session_id, time_type), before_time)

@@ -1,13 +1,13 @@
 """Observe x, move one tick at a time to x + 0.2, release and check stillness."""
 import time
 
-from _cli import CONFIG, LEVEL, PLAYER, Run, arguments
+from _cli import LEVEL, PLAYER, Run, arguments
 
 
 def main():
     args = arguments(__doc__)
     with Run(args, "feedback") as game:
-        session = game.own(game.cli("session", "create", "--config", str(CONFIG))["id"])
+        session = game.own(game.cli("session", "create", "--config", str(game.config))["id"])
         game.wait_engine(session)
 
         # Preparation is explicit, separate from the movement budget.
