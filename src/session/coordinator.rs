@@ -315,7 +315,11 @@ pub(super) fn run(
                                     return;
                                 }
                                 if capabilities.headless != config.launch.headless
-                                    || (capabilities.headless.is_some() && !capabilities.offscreen)
+                                    || match &config.launch.headless {
+                                        Some(requested) => !capabilities.offscreen
+                                            || !capabilities.render_profile.as_ref().is_some_and(|profile| profile.acknowledges(requested)),
+                                        None => capabilities.render_profile.is_some(),
+                                    }
                                 {
                                     let _ = ready.send(Err(Error::new("unsupported_feature", "application did not acknowledge the requested headless viewport")));
                                     return;

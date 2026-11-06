@@ -30,6 +30,18 @@ pub(super) fn available(world: &World) -> bool {
     }
 }
 
+pub(super) fn pending_any(world: &World) -> bool {
+    #[cfg(feature = "screenshot")]
+    return world
+        .get_resource::<capture::Service>()
+        .is_some_and(|s| s.pending_any());
+    #[cfg(not(feature = "screenshot"))]
+    {
+        let _ = world;
+        false
+    }
+}
+
 pub(super) fn pending(world: &World, id: u64) -> bool {
     #[cfg(feature = "screenshot")]
     return world

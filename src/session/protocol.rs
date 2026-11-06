@@ -15,6 +15,36 @@ pub struct Headless {
     pub scale_factor: f32,
 }
 
+/// Actual headless device and final image descriptor. This is admission
+/// metadata, not a promise that future frames or the physical device are healthy.
+/// Strings keep the host/CLI codec independent of renderer and window backends.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RenderProfile {
+    pub backend: String,
+    pub device_type: String,
+    pub adapter: String,
+    pub format: String,
+    pub width: u32,
+    pub height: u32,
+    pub scale_factor: f32,
+    pub sample_count: u32,
+    pub ui: bool,
+}
+
+impl RenderProfile {
+    pub(crate) fn acknowledges(&self, requested: &Headless) -> bool {
+        self.backend == "metal"
+            && matches!(self.device_type.as_str(), "integrated_gpu" | "discrete_gpu")
+            && !self.adapter.is_empty()
+            && self.format == "rgba8_unorm_srgb"
+            && self.width == requested.width
+            && self.height == requested.height
+            && self.scale_factor == requested.scale_factor
+            && self.sample_count == 1
+    }
+}
+
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Capabilities {
@@ -25,6 +55,9 @@ pub struct Capabilities {
     /// Confirmed logical viewport; absent for native and image-capture-only apps.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub headless: Option<Headless>,
+    /// Actual device/target admission metadata, only for explicit headless mode.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub render_profile: Option<Box<RenderProfile>>,
     /// The bridge accepted this session's requested fixed Bevy clock.
     /// Omitted for application time, preserving the existing Ready envelope.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]

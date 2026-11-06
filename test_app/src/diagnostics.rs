@@ -4,6 +4,7 @@ use bevy::prelude::*;
 mod clock;
 mod fixture;
 mod reflection;
+mod render;
 mod reports;
 mod startup;
 
@@ -15,6 +16,9 @@ pub(crate) fn install(app: &mut App) {
     }
     if std::env::args().any(|argument| argument == "--woodpecker-clock-snapshot") {
         clock::install_snapshot(app);
+    }
+    if std::env::args().any(|argument| argument == "--woodpecker-render-loss-gate") {
+        render::install_gate(app);
     }
     if std::env::args().any(|argument| argument == "--woodpecker-render-loss") {
         app.add_systems(

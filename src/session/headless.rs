@@ -92,6 +92,37 @@ impl bevy::app::Plugin for Plugin {
     }
 }
 
+pub(super) fn profile(world: &World) -> Option<super::protocol::RenderProfile> {
+    use bevy::render::renderer::RenderAdapterInfo;
+    let viewport = world.get_resource::<Viewport>()?;
+    let info = world.get_resource::<RenderAdapterInfo>()?;
+    let image = world
+        .get_resource::<Assets<Image>>()?
+        .get(&viewport.image)?;
+    let descriptor = &image.texture_descriptor;
+    Some(super::protocol::RenderProfile {
+        backend: format!("{:?}", info.backend).to_lowercase(),
+        device_type: match info.device_type {
+            wgpu::DeviceType::IntegratedGpu => "integrated_gpu",
+            wgpu::DeviceType::DiscreteGpu => "discrete_gpu",
+            wgpu::DeviceType::VirtualGpu => "virtual_gpu",
+            wgpu::DeviceType::Cpu => "cpu",
+            wgpu::DeviceType::Other => "other",
+        }
+        .into(),
+        adapter: info.name.clone(),
+        format: match descriptor.format {
+            TextureFormat::Rgba8UnormSrgb => "rgba8_unorm_srgb".into(),
+            other => format!("{other:?}"),
+        },
+        width: descriptor.size.width,
+        height: descriptor.size.height,
+        scale_factor: viewport.scale_factor,
+        sample_count: descriptor.sample_count,
+        ui: cfg!(feature = "ui"),
+    })
+}
+
 fn route_cameras(viewport: Res<Viewport>, mut cameras: Query<&mut RenderTarget, With<Camera>>) {
     for mut target in &mut cameras {
         if matches!(*target, RenderTarget::Window(WindowRef::Primary)) {

@@ -25,6 +25,7 @@ fn failed_or_expired_readbacks_never_write_or_complete_a_new_request() {
         sender,
         receiver: Mutex::new(receiver),
     });
+    assert!(!crate::session::Plugin::capture_pending(&world));
     for (id, surface, expired, code) in [
         (10, Some(false), false, "screenshot_window_unavailable"),
         (11, None, false, "screenshot_failed"),
@@ -54,6 +55,7 @@ fn failed_or_expired_readbacks_never_write_or_complete_a_new_request() {
             writing: false,
             surface: flag,
         });
+        assert!(crate::session::Plugin::capture_pending(&world));
         // A readback is already queued: the deadline/surface check must win.
         images.send((entity, Image::default())).unwrap();
         let responses = poll(&mut world);
@@ -71,6 +73,7 @@ fn failed_or_expired_readbacks_never_write_or_complete_a_new_request() {
             other => panic!("{other:?}"),
         }
         assert!(!world.resource::<Service>().pending(id));
+        assert!(!crate::session::Plugin::capture_pending(&world));
         assert_eq!(
             std::fs::read(path.join(&filename)).unwrap(),
             b"owned old bytes"

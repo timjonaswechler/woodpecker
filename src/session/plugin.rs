@@ -42,6 +42,12 @@ pub struct WarpProgress {
 }
 
 impl Plugin {
+    /// Read-only observation of accepted capture work, including file writing.
+    /// Does not wait, execute schedules, advance clocks or submit a capture.
+    pub fn capture_pending(world: &World) -> bool {
+        super::screenshot::pending_any(world)
+    }
+
     /// Observe an active Warp without executing schedules, consuming input or advancing time.
     /// Call between application ticks (for example, during render extraction): the
     /// bridge is temporarily scoped out of the World while a tick is executing.
@@ -209,6 +215,16 @@ fn ready(world: &World) {
                         world
                             .get_resource::<super::headless::Viewport>()
                             .map(|viewport| viewport.configuration())
+                    }
+                    #[cfg(not(feature = "offscreen"))]
+                    {
+                        None
+                    }
+                },
+                render_profile: {
+                    #[cfg(feature = "offscreen")]
+                    {
+                        super::headless::profile(world).map(Box::new)
                     }
                     #[cfg(not(feature = "offscreen"))]
                     {

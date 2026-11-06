@@ -56,6 +56,10 @@ pub(super) struct Service {
 }
 
 impl Service {
+    pub(super) fn pending_any(&self) -> bool {
+        self.active.is_some() || !self.queue.is_empty()
+    }
+
     pub(super) fn pending(&self, id: u64) -> bool {
         self.active.as_ref().is_some_and(|a| a.job.id == id)
             || self.queue.iter().any(|job| job.id == id)
