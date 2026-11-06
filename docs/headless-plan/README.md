@@ -7,6 +7,7 @@ Lieferpaket abschließen, dann erst das nächste anfangen**.
 | Dokument | Zweck |
 | --- | --- |
 | **[STATUS.md](STATUS.md)** | Vollständige Lieferpakete L1–L5 mit Abschlusskriterien, maximal ein aktives Paket; ehrlicher W00–W12-/G01–G12-Bestandsabgleich und Quellbelege. |
+| **[L2.md](L2.md)** | Abgeschlossenes L2: vor Produktänderungen festgelegte Originalowner-/Profilmatrix; 90/90 headless, 99/99 native, direkte Einstiege und finale Evidenzprüfung APPROVE; nur lokale Commits. |
 | [SLICE.md](SLICE.md) | Verbindlicher Umfang und Betriebsvertrag des implementierten 2D-/Basis-3D-Metal-Captureadapters; Nachweise und Grenzen. |
 | [PLAN.md](PLAN.md) | Historischer Gesamtplan R05: Architektur, Paket-/Proof-IDs und ursprüngliche Abnahmeanforderungen. Keine aktuelle Erledigt/offen-Liste. |
 | [COVERAGE.json](COVERAGE.json) | Unveränderter historischer R05-Owner-/Proofdatensatz. Seine `planning-only`-/`planned-not-executed`-Felder sind kein heutiger Ausführungsstand. |
@@ -21,7 +22,10 @@ Signalstation mit Image-EngineReady, Keyboard/Pointer/Text/UI und Capture auf
 Metal lokal nachgewiesen. Alle zehn ursprünglichen Inputowner und die vollständige
 native lokale Qualifikationsbasis bestehen; Belegstand und gesperrter späterer
 Native-Nachlauf sind in L1 getrennt dokumentiert. Native bleibt Standard. L1 ist
-nach zwei unabhängigen APPROVE-Reviews abgeschlossen; L2–L5 bleiben unbegonnen.
+nach zwei unabhängigen APPROVE-Reviews abgeschlossen. Der separate Folgeauftrag
+hat ausschließlich [L2](L2.md) abgeschlossen: 90/90 headless, 99/99 native,
+finale Abnahme APPROVE nach drei Sol-Runden. L3–L5 bleiben unbegonnen; L2 wird
+nur lokal committet, nicht gepusht. Die konkrete L2-Ausführungsfreigabe war erteilt.
 
 Das abgeschlossene Lieferpaket L1 ist der **Signalstation-Basisbetrieb auf
 Metal**: Start/Assets/Image-Ready, Capture, der vereinbarte vollständige
@@ -32,8 +36,10 @@ Der Ablauf **Start → Ready → realer UI-Klick → Zustand und PNG → Shutdow
 ein früher Integrationscheck, aber kein Paketabschluss. Notwendige Fehlerpfade,
 Regressionen, Anleitung und Cleanup werden nicht auf später verschoben. Erst
 wenn die [L1-Abschlusskriterien](STATUS.md#abschlusskriterien-von-l1--alle-erforderlich)
-erfüllt sind, darf L2 mit eigenem Auftrag beginnen; es wurde nicht automatisch gestartet. „Teilweise“ bleibt lediglich der ehrliche Status des
-historischen Bestands, kein künftiger Liefermodus. Kein Scope-Verkleinern oder
+erfüllt sind, darf L2 mit eigenem Auftrag beginnen. Dieser liegt jetzt für
+L2-Implementation und lokale Commits vor; nicht für Push, CI, echte Provider oder
+weitere Pakete. „Teilweise“ bleibt der ehrliche Status des historischen Bestands,
+kein künftiger Liefermodus. Kein Scope-Verkleinern oder
 Testlockern zum Grünmachen und keine erneute Render-Machbarkeitsrunde.
 
 Der öffentliche `pre_extract`-Hook ist im gepinnten Bevy nutzbar; der frühere

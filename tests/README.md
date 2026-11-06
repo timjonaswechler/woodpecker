@@ -157,6 +157,78 @@ Quellen-, Asset-, Toolchain- und Programm-Hashprüfungen gelten unverändert.
 Andere Auswahlflags, interaktiver Host und Feature-Matrix sind nicht Teil dieses
 begrenzten L1-Modus. Der Liefervertrag steht in [L1.md](../docs/headless-plan/L1.md).
 
+### L2: Persistenz und lokale Einstiegspunkte
+
+Der ausdrückliche Modus `--headless-l2` wählt **90 Einträge**: 63 ursprüngliche
+Persistenz-/Client-/Kontrollowner, 14 interne Owner und alle 13 L1-Fälle. Kein
+externer Provider und keine Gesamtabnahme. GPUrechte müssen vorher für diesen
+Umfang erteilt sein; Native bleibt Default.
+
+```sh
+python3 -m tests.acceptance --headless-l2 --list
+CARGO_NET_OFFLINE=true python3 -m tests.acceptance --headless-l2 --build-only
+# MANIFEST auf den ausgegebenen absoluten products.json-Pfad setzen.
+WOODPECKER_TEST_RENDERED=1 CARGO_NET_OFFLINE=true python3 -m tests.acceptance \
+  --headless-l2 --rendered --artifacts "$MANIFEST"
+```
+
+Vorbereitung und bestandener Teilumfang enden mit **Exit 2**. Quellen/Assets,
+Toolchain, isolierter Automation-Build und Programmbytes müssen zum Manifest
+passen; es gibt keinen stillen Build- oder Nativefallback. `--test ID` begrenzt
+den L2-Umfang auf ursprüngliche Owner. Einzelläufe bleiben eigenständig.
+Kompatible Gruppen führen dieselben Funktionen aus; Ergebnisse werden erst nach
+wirklichem Join final. Die vier SDKowner teilen Signature → Pending-Drop → History
+→ Local-Provider, nicht Shutdown-/Eventlimit-/Snapshot-/Fake-gh-Sonderprofile.
+Nulltick-, Live- und Terminalphasen sowie abweichende Serverlimits bleiben getrennt.
+Kontamination sperrt Wiederverwendung statt Reset-/Reparaturticks oder Ersatzapp.
+
+Die vier eigenständigen Beispiele samt eigenem Server und finalen Dateihashes:
+
+```sh
+WOODPECKER_TEST_RENDERED=1 CARGO_NET_OFFLINE=true python3 -m tests.headless.examples \
+  --products "$MANIFEST" --output "$PWD/target/test-runs/l2-examples-01" --rendered
+```
+
+Die Ausgabe darf noch nicht existieren. [Direkte Messung](../docs/performance.md#headless-metal-direkt-messen)
+verwendet denselben Buildnachweis, benötigt aber keinen Server. Zusätzliche,
+ausdrücklich nicht als neue Originalfälle gezählte Lebensdauerbeweise:
+
+```sh
+# APP auf products["bin:test_app"]["path"] aus MANIFEST setzen.
+for phase in warp capture pause; do
+  WOODPECKER_TEST_RENDERED=1 python3 -m tests.headless.direct_faults \
+    --binary "$APP" --products "$MANIFEST" --phase "$phase" --rendered \
+    --output "$PWD/target/test-runs/l2-fault-$phase-01"
+done
+for mode in order queued-input owned-input; do
+  WOODPECKER_TEST_RENDERED=1 python3 -m tests.headless.reuse \
+    --products "$MANIFEST" --mode "$mode" --rendered \
+    --output "$PWD/target/test-runs/l2-reuse-$mode-01"
+done
+```
+
+Jede Phase besitzt ihre eigene vorher benannte Lebensdauer; die Schleifen sind
+keine Wiederholungen fehlgeschlagener Versuche. Der Gerätefehler zerstört nur das
+eigene logische Gerät. Er verlangt typisiertes Ende, keine Fehlbildpublikation
+und reales Reader-/Writer-/Kind-/Prozessgruppenende. Erzwungenes Beenden bleibt
+Fehler. `owned-input` ist nur eine Kontaminationsfixture, kein bestandener Originalowner.
+
+[Aktuelle Evidenz und Grenzen](headless/evidence/l2/README.md),
+[Originalowner-/Profilmatrix](../docs/headless-plan/L2.md). CPU-Audit ohne neue GPUausführung:
+
+```sh
+python3 -B -m tests.headless.audit_l2
+```
+
+**L2 lokal abgenommen:** 90/90 headless und 99/99 im vollständigen
+nativen lokalen Lauf bestanden, gleiche aktuelle Verhaltensquellen. Nach zugesagter
+Fenstersichtbarkeit bestand zuerst der unveränderte native Replay-Einzelfall,
+danach der vollständige Lauf. Keine eigenen Fokus-/Displayaktionen, versteckten
+Wiederholungen oder gelockerten Orakel. Frühere 66/1/32- und 80/1/18-Fehlversuche
+bleiben erhalten. Drei Sol-Runden: Implementationsnachprüfung und finale
+Evidenz-/Abnahmeprüfung APPROVE, S1–S3 erledigt. Kein Push oder CI-Neustart.
+L1-Evidenz wird nicht überschrieben, L3–L5 bleiben unbegonnen.
+
 ### Gemeinsame laufende Anwendung
 
 Die zehn Keyboard-, Pointer- und Textfälle teilen im Runner eine App und Session.
@@ -424,7 +496,7 @@ und die Buildauswahl kommen aus `acceptance.py --list`, nicht aus Laufchroniken.
 | [keyboard](keyboard/) | 3 | Bewegung, einmalige Aktion und Übergänge; 3.12, 4.20–4.21 |
 | [pointer](pointer/) | 5 | UI-Picking, relative Bewegung, Buttons, Scroll und Ablehnungen; 4.22–4.26 |
 | [text](text/) | 2 | Unicode, Fokus und UTF-8-/Widget-Grenzen; 4.27–4.28 |
-| [headless](headless/) | 3 | Echte App-/UI-/Text-/Capturebilder, ursprüngliche Startup-/Fehlerowner und realer typisierter Geräteverlust; nur `--headless` |
+| [headless](headless/) | 3 | Echte App-/UI-/Text-/Capturebilder, ursprüngliche Startup-/Fehlerowner und realer typisierter Geräteverlust; nur `--headless` / `--headless-l2` |
 | [screenshot](screenshot/) | 4 | Bild-Fixture, erster Tick, Overwrite und sichere Pfade; 3.13, 4.29–4.31 |
 | [recording](recording/) | 3 | Dateivertrag, Barrieren und I/O-Fehler; 4.32–4.34 |
 | [replay](replay/) | 5 | Frische Session, Vorvalidierung, Stop, Exklusivität und Blockierung; 3.14, 4.35–4.38 |

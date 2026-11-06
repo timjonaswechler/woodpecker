@@ -279,12 +279,17 @@ keine pauschale Supportfreigabe aller Größen. Das belegte Appprofil und eine
 
 Der Host übergibt den Auftrag vor der Plugininstallation als `WOODPECKER_HEADLESS`;
 Native setzt ausdrücklich JSON `null`, statt einen geerbten Modus zu übernehmen.
-Die App bestätigt dieselbe Geometrie im Ready plus `offscreen:true`. Fehlende,
+Die App bestätigt dieselbe Geometrie im Ready plus `offscreen:true` und tatsächlichem
+`render_profile` (Adapter/Backend und finales Image). Fehlende,
 abweichende oder unangeforderte Bestätigung ergibt `InvalidConfig`, keinen
 Fensterfallback. Der Host installiert selbst weder Renderer noch Fenster.
 
 Rust-Structliterale von `launch::Config` benötigen jetzt zusätzlich `headless`
 und `no_default_features`; für Native sind dies `None` und `false`.
+Literale von `session::protocol::Capabilities` benötigen zusätzlich
+`render_profile: None` für Native; `Some(Box::new(RenderProfile { … }))` bestätigt
+Headless. `Capabilities::default()` lässt das optionale Feld weg. Die Wireversion
+bleibt 3 und der native serialisierte Ready-Umschlag unverändert.
 
 Das optionale `executable` wählt eine bereits gebaute ausführbare Datei
 anstelle von `cargo run`; relative Pfade gelten ab dem Manifest-Elternordner.
@@ -1045,6 +1050,15 @@ Uhr bzw. den Engine-Startup. `offscreen:true` bezeichnet den expliziten Imagepfa
 mit technischem `render_failed`-Transport; es fehlt im nativen Handshake.
 `headless:{"width":1440,"height":900,"scale_factor":1.0}` bestätigt zusätzlich
 den angeforderten logischen Imageviewport und setzt `offscreen:true` voraus.
+Zusätzlich ist bei Headless `render_profile` erforderlich: `backend`, `device_type`,
+`adapter`, `format`, `width`, `height`, `scale_factor`, `sample_count`, `ui`.
+Die Spielseite ermittelt Adapterinformationen und den tatsächlichen Image-Descriptor;
+der Host verlangt Metal auf integrierter/diskreter GPU, nichtleeren Adapternamen,
+RGBA8-sRGB, passende Geometrie und ein finales Sample. Das finale Single-Sample-
+Image schließt MSAA4 in den vorherigen Spielrenderpasses nicht aus. Der direkte
+qualifizierte Appadapter verlangt zusätzlich Apple M1 Pro und UI. Das bestätigt
+kein Software-/CPU-/beliebiges Hardwareprofil. Fehlende, abweichende oder native
+ungefordert gemeldete Profilmetadaten werden abgelehnt.
 Ohne die booleschen Felder gilt jeweils `false`; ohne `headless` ist kein
 Headless-Viewport bestätigt. Native-Ready bleibt unverändert. Bestätigt die
 Spielseite eine angeforderte Funktion nicht, scheitert der Start mit `InvalidConfig`

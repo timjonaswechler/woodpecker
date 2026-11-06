@@ -1,8 +1,13 @@
 # Headless: aktueller Umsetzungsplan
 
-**Stand: 2026-11-06 · L1 abgeschlossen, zwei unabhängige Reviews APPROVE · PR [#23](https://github.com/timjonaswechler/woodpecker/pull/23).**
+**Stand: 2026-11-06 · L1 und L2 abgeschlossen · L2-Abschlussreview APPROVE, drei Sol-Runden · L2 nur lokal, kein Push.**
+L1-PR: [#23](https://github.com/timjonaswechler/woodpecker/pull/23).
 Capturebasis `5493eb1`, L1-Code `d4460e3` (Ausgangsstand `f9a74f6`); die exakten ausgeführten
-Runtimequellen und Belege stehen in [L1.md](L1.md). Kein vollständiger L2–L5-Headlessmodus.
+Runtimequellen und Belege stehen in [L1.md](L1.md). L2-Quellen/Profil und lokale Abnahme: [L2.md](L2.md).
+Lokale Produkt-/Integrationscommits: `bf2319e` und `a31fa1f`; Prüf-/Evidenzpaket separat.
+Die Runtimebelege stammen weiterhin von `18f0913` mit denselben dirty L2-Bytes,
+nicht von einem nachträglich behaupteten sauberen Commitlauf.
+Kein vollständiger L3–L5-Headlessmodus.
 
 Diese Datei ist die aktuelle Übersicht über **erledigte, teilweise umgesetzte und
 offene Arbeit**. Der [Gesamtplan R05](PLAN.md) und [COVERAGE.json](COVERAGE.json)
@@ -12,11 +17,20 @@ Der konkrete Betriebs-/Erfolgsvertrag des gelieferten Adapters steht in [SLICE.m
 
 ## Ziel und Statusregeln
 
-Als nächstes vollständiges Lieferpaket soll die **echte Signalstation auf Metal
-ohne natives Fenster** gestartet, vorbereitet, aufgenommen und mit dem vereinbarten
-Keyboard-/Pointer-/Text-/UIumfang bedient werden können. Ein einzelner erfolgreicher
-UI-Klick ist dabei ein Zwischencheck, kein Paketabschluss. Andere Funktionen,
-Grafikeffekte und Plattformen werden als eigene vollständige Pakete geliefert.
+L1 hat den vereinbarten **Signalstation-Basisbetrieb auf Metal ohne natives
+Fenster** abgeschlossen. Der direkte Folgeauftrag hat genau **L2: Persistenz
+und sämtliche lokalen Einstiegspunkte** abgeschlossen. Umfang, Originalowner, Profile,
+Lebensdauer-/Joinverträge und Abnahme stehen vor Produktänderungen in
+[L2.md](L2.md). Konkrete lokale L2-Build-/App-/GPUausführungsrechte wurden anschließend
+explizit erteilt. 90/90 Headless-Einträge, vier direkte Beispiele, drei reale
+GPUfehlerphasen und acht SDK-GPUfälle sind bestanden. Der vollständige aktuelle
+native Lauf besteht jetzt 99/99 unter zugesagter Fenstersichtbarkeit, ohne
+Code-/Orakeländerung. Die früheren 66/1/32- und 80/1/18-Surfacefehler bleiben
+getrennt erhalten. Implementationsreview nach zwei Sol-Runden APPROVE, S1–S3 erledigt.
+Finale Evidenz-/Abnahmeprüfung in Runde 3 APPROVE; L2 ist lokal abgenommen.
+Die Commitserie enthält dieselben gepinnten Verhaltensbytes, keinen behaupteten
+neuen Lauf auf sauberem Commit. Kein Push. [Neue Evidenz](../../tests/headless/evidence/l2/README.md).
+L3–L5 bleiben unbegonnen.
 
 - **Erledigt im Slice:** implementiert und für den ausdrücklich genannten Umfang
   ausgeführt/geprüft. Keine pauschale Abnahme des größeren R05-Pakets.
@@ -67,7 +81,7 @@ wenn das schon vor Beginn ausdrücklich so abgegrenzt war.
 | Lieferpaket | Zustand | Vollständiger Liefergegenstand / Ende |
 | --- | --- | --- |
 | L1 Signalstation-Basisbetrieb auf Metal | Abgeschlossen | Start-/Zielkonfiguration, echte Assets/Image-Ready, vollständiger vereinbarter Input/UI/Textumfang, Capture und Einzel-Session-Abschluss; alle zehn ursprünglichen Inputowner zusätzlich headless geprüft. Ein einzelner UI-Klick reicht nicht. Details unten. |
-| L2 Persistenz und sämtliche Einstiegspunkte | Offen – nicht begonnen | Inspect-/Recording-/Replay-/Reportverträge sowie SDK, Server/Clients, CLI/REPL, Scripts und Messwerkzeuge durchgängig im Appprofil; zugehörige Originalowner und direkte Fehler-/Terminalpfade bestanden. Echter externer Providerlauf bleibt separat. |
+| L2 Persistenz und sämtliche Einstiegspunkte | Abgeschlossen – 90/90 headless, 99/99 native, finale Abnahme APPROVE; nur lokal | Inspect-/Recording-/Replay-/Reportverträge sowie SDK, Server/Clients, CLI/REPL, Scripts und Messwerkzeuge durchgängig im Appprofil; zugehörige Originalowner und direkte Fehler-/Terminalpfade bestanden. Echter externer Providerlauf bleibt separat. |
 | L3 Isolation, Lebensdauer und Gesamtabnahme | Offen – nicht begonnen | Mehrsession, Startabbruch, Shutdown/Drop/Writer-/Gerätefehlerverbund sowie vollständige betroffene Test-/Wiederverwendungs-/Cleanup-Verträge; keine notwendige Restarbeit des zugesicherten Metalumfangs. |
 | L4 Zoo | Offen – nicht begonnen | Vollständiger fensterloser Motiv-/Ansichtsexport samt Assets, Shadern, Labels, Bereitschaft und Dateiquittung; bestehender nativer Viewer bleibt erhalten. |
 | L5 Weitere Supportprofile | Offen – nicht begonnen | Jeweils ein zuvor ausgewähltes Profil (etwa Linux/Vulkan oder Software) vollständig mit seinen erforderlichen Funktionen und Nachweisen abschließen, dann erst das nächste Profil. |
@@ -117,23 +131,24 @@ Die IDs stammen unverändert aus [R05, Abschnitt 11](PLAN.md#11-geordneter-integ
 „Erledigt für L1“ schließt den benannten L1-Profilanteil ab, nicht ungeprüfte
 Plattformen oder Folgepakete. Diese Bestandsmatrix ist keine Aufforderung,
 jedes W-Paket nur teilweise anzufangen. Die Ausführung folgt den vollständigen
-L-Lieferpaketen; derzeit ist keines aktiv, L2 ist unbegonnen.
+L-Lieferpaketen; L1/L2 sind abgeschlossen, derzeit ist kein neues Paket aktiv.
+Runtime- und finale Evidenzprüfung von L2 sind abgeschlossen.
 
 | Paket | Status | Erledigter Beitrag | Noch offen / konkreter Abschluss |
 | --- | --- | --- | --- |
-| W00 Scope/Proofspec | Teilweise | Gepinnter Slice, konkrete Quellen/Orakel und dieser Statusabgleich. | Aktuelles Testinventar mit den Originalownern der Vollapp-Etappe verbinden; deren Vorbereitung, Tickbudgets und Erfolgskriterien vor Ausführung festlegen. Kein neuer grundsätzlicher Render-Machbarkeitsauftrag. |
-| W01 Version/Config | Erledigt für L1 | Gemeinsame SDK-/Server-/CLI-/Appkonfiguration mit angeforderter/bestätigter Geometrie, explizitem Cargoflag und typisierter Ablehnung; Native-Ready unverändert. | Rust-Structliteral-Migration ist dokumentiert; R05-v2/v4-Vorschläge werden nicht nachträglich als notwendige Implementation ausgegeben. |
+| W00 Scope/Proofspec | Erledigt für L1/L2 | Gepinnter Slice und L2-Matrix: 63 Original-/Kontroll-, 14 interne und 13 L1-Einträge mit ursprünglichen Profilen, Phasen und Budgets vor Umsetzung festgelegt und geprüft. | Neue L3–L5-Profile brauchen eigene vollständige Ownerzuordnung; keine erneute Render-Machbarkeit. |
+| W01 Version/Config | Erledigt für L1/L2 | Gemeinsame Launchgeometrie, reale Adapter-/Imageprofilbestätigung und buildgebundene direkte Präparation; typisierte Ablehnung, native v3-Ready-Omission unverändert. | Rust-Structliteral-Migration ist dokumentiert; R05-v2/v4-Vorschläge werden nicht nachträglich als notwendige Implementation ausgegeben. |
 | W02 Renderziel | Erledigt für L1 | Appinstallation ohne native Features, reale Spielkamera/UI/Overlay auf Image, logische Inputgeometrie, 1440×900/Scale 1; HiDPI-Adapter CPUgeprüft. | weitere Größen/Scales/Plattformen bleiben eigene L5-Supportprofile, keine unfertige L1-Installation. |
 | W03 Kontrollierter Runner | Teilweise | Originale Control-/Warpowner, InitTick1, Idle-Rendering, Uhrentrennung und L1-App-Startup-/Asset-/Resetpfad belegt; keine versteckten Schedules. | Übriger Lebensdauer-/Message-/Change-/Removed-Verbund in L3; andere SubApps/pipelined Profile nicht mitbehaupten. |
 | W04 Ready | Erledigt für L1 | Image-EngineReady für tatsächliche Assets/Szene, GPUvorbereitung, Freeze, gezählte Ticks; originale Manual-/Engine- und vier Fehlerowner mit unveränderten Budgets bestanden. | Neue App-/SubAppprofile brauchen eigene Qualifikation, keine erneute Grundmachbarkeit. |
 | W05 Capture | Teilweise | Produkt-RGB-Copy/Map-/Dateipfad, Korrelation und Publicationcheck; zusätzlich echte L1-App-/UI-/Glyphen-/Overlaybilder in realer Größe und Image-Ready. | Übriger Writer-/Mehrsession-/Lifecycleverbund gehört L3; keine beliebigen App-/Frame-/Effektprofile mitbehaupten. |
 | W06 Input/UI | Erledigt für L1 | Alle zehn ursprünglichen Keyboard-/Pointer-/Textowner unverändert bestanden; Image-Picking, logische Keyidentität, Fokus/Unicode/Limits sowie Legacy-/Widget- und sichtbare Glyphenwirkung belegt. | keine übrigen Inputowner oder notwendigen Implementationen in L2 verschoben. |
-| W07 Signalstation/Persistenz | Teilweise | Echte Signalstation mit Assets, Kamera, UI/Fonts, MSAA4/Tonemapping und Input jetzt im L1-Metalprofil betrieben; Systemclipboard ausgeschlossen. | Headless-Persistenz-/Inspect-/Recording-/Replay-/Report-/Clientverbund gehört zum noch unbegonnenen L2, nicht zur Freigabe durch den UI-Klick. |
-| W08 Isolation/Abschluss | Teilweise | L1-Einzel-Session beendet sich normal sauber und bei eigenem Geräteverlust typisiert/reaped; aktive/deferred Requests und Datei-/Writerbarrieren CPUgeprüft. | Vollapp-Mehrsession, Startabbruch, konkurrierender Shutdown/Drop/Capture-/Writerverbund in L3. Keine physische GPUpartitionierung versprechen. |
+| W07 Signalstation/Persistenz | Erledigt für L2 | Echte Signalstation samt L2-Inspect-/Recording-/frischem Replay-/Report-/Clientverbund headless bestanden; RGBbilder und finale Dateien nach Join belegt. | Finale Evidenz-/Paketabnahme APPROVE; keine notwendige L2-Restarbeit. Breitere L3–L5-Profile nicht mitbehauptet. |
+| W08 Isolation/Abschluss | Teilweise | L1-Einzel-Session und notwendige L2-SDK-/Server-/Providerjoins sowie reale Warp-/Capture-/Pausefehler beendet; finale Dateien nach Join, direktes 10-s-Gesamtbudget und unforced physisches Ende geprüft. Breiterer L3-Verbund nicht mitbehauptet. | Vollapp-Mehrsession, Startabbruch, konkurrierender Shutdown/Drop/Capture-/Writerverbund in L3. Keine physische GPUpartitionierung versprechen. |
 | W09 Zoo | Offen | Vorhandener Imageexport ist wiederverwendbare Grundlage. | Hidden Window durch echten fensterlosen Export ersetzen; Ziel-/Assetbereitschaft und Captureack statt fester Framewartewerte; vollständiger Motiv-/Ansichts-/Label-/Shaderumfang. |
-| W10 Tests/Entwicklereinstiege | Teilweise | Zehn Original-Inputowner plus drei Headlessowner; expliziter Runner mit Buildvariantenschutz, ursprünglichem Resetvertrag und Bildern. Neuer Viewport-CPUowner registriert; bisherige acht SDKfälle erneut bestanden. | Übrige Originalfallmatrix, direkte Entwickler-/Messwerkzeuge und weitere Testverbünde in L2/L3/L4; keine native Abnahme als Headless umbenennen. |
+| W10 Tests/Entwicklereinstiege | Erledigt für L2 | 90 L2-Einträge, direkte SDK-Einzel-/Gruppenowner, vier Beispiele, strikter direkter Mess-/Fehleradapter und reale Kontaminationsbelege. 131 Harnesschecks, 21 App- und acht SDK-GPUfälle bestanden. | Finale Evidenz-/Paketabnahme APPROVE, native L2-Regression 99/99; übriger Gesamtabnahmeverbund L3, Zoo L4. Kein Scope-PASS als Gesamtabnahme. |
 | W11 Plattform/Software | Teilweise | M1-Pro/Metal: kleine Basisszenen und tatsächlicher L1-Appumfang in 1440×900/Scale 1 nachgewiesen. | Weitere Adapter/Versionen/Größen, Linux/Vulkan und Software als eigene vollständige L5-Profile. Keine stillen Fallbacks oder Featureabschaltungen. |
-| W12 Abschluss | Offen | Slice-Vertrag, Anleitung, Grenzen und Evidenz sind vorhanden. | Endgültige Support-/Abnahmematrix, Migration und verbleibende native Aussagen für den gewählten Produktumfang zusammenführen. Kein automatischer Merge, Release oder CI-Neustart. |
+| W12 Abschluss | Teilweise – L1/L2 abgeschlossen | Slice-/L2-Verträge, Migration, Anleitung, Grenzen, aktuelle native/headless Evidenz und finale L2-Abnahme vorhanden. | Übergreifenden R05-Abschluss erst mit L3–L5 und deren eigenen Profilen herstellen. Kein automatischer Merge, Release oder CI-Neustart. |
 
 **Wichtig:** Ein Beitrag zu W02/W03/W05 ist kein pauschaler Abschluss von
 W01–W05. Umgekehrt müssen funktionierender Readback, echter 3D-Schattenwurf oder
@@ -152,17 +167,17 @@ gesamte früher geplante Ausführungsmenge.
 
 | Gate | Heute | Verbleibende Aussage |
 | --- | --- | --- |
-| G01 Kompatibilität | Erledigt für L1 | Gemeinsamer angeforderter/bestätigter Launch-/Viewportvertrag, fehlende/falsche/unangeforderte Acks und Native-Defaults geprüft; Rust-Structliteral-Migration dokumentiert. Review abgeschlossen. |
+| G01 Kompatibilität | Erledigt für L1/L2 | Gemeinsamer Launch-/Viewport-/Renderprofilvertrag, fehlende/falsche/unangeforderte Acks, buildgebundene Direktpräparation und Native-Defaults geprüft; tatsächliche Rust-Literalmigration dokumentiert, v3/native Wire beibehalten. Implementationsreview APPROVE. |
 | G02 Runner | Teilweise | Enger Tick-/Pause-/Hookpfad ist belegt. Vollapp-Lifecycle und tatsächlich benötigte Asset-/SubApp-Profile fehlen. |
 | G03 Ready/Graph | Erledigt für L1 | Tatsächliche Image-/Appbereitschaft samt Freeze, Zählung und originalen Fehlerbudgets belegt; Review abgeschlossen. Weitere Profile bleiben eigene Abnahmen. |
 | G04 Readback | Teilweise | Enger Produktpfad und Fehler-/Dateiregressionen sind belegt; vollständige App-/Ziel-/Lifecyclekombinationen fehlen. |
 | G05 UI/Geometrie | Erledigt für L1 | Image-Picking, Fokus, zehn unveränderte Inputowner sowie wirkliche Legacy-/Widget-/Glyphenpixel belegt; Review abgeschlossen. GPUprofil ist Scale 1, HiDPI-Adapter zusätzlich CPUgeprüft. |
 | G06 Adapter/Plattform | Teilweise | Metal-Basisszenen und reales L1-Appprofil belegt; übrige L5-Profile nicht qualifiziert, nicht widerlegt. |
 | G07 GPUfeatures/Assets | Erledigt für L1 | Tatsächliche Spielassets, PBR/MSAA/Tonemapping, Fonts, UI/Glyphen und GPUoverlay im L1-Profil belegt; kein allgemeines Effekteversprechen. Review abgeschlossen. |
-| G08 Native Dienste | Erledigt für L1 | Isolierter Appbuild ohne Winit/Arboard/X11, logische statt native Windowidentität und OS-Audit mit null eigenen nativen Fenstern; Native Default und Regression bleiben erhalten. |
-| G09 Abschluss/Device-loss | Teilweise | Eigene logische Gerätefehler und Publicationbarrieren belegt. Vollständiger Mehrsession-/Start-/Writer-/Shutdownverbund fehlt. |
+| G08 Native Dienste | Erledigt für L1/L2 | Isolierter Appbuild ohne Winit/Arboard/X11, logische statt native Windowidentität und OS-Audit mit null eigenen nativen Fenstern; direkte Headless-OSnegativguards, Native Default und aktueller 99/99-Lauf erhalten. |
+| G09 Abschluss/Device-loss | Teilweise | Eigene logische Gerätefehler, Publicationbarrieren und notwendige L2-Joins/10-s-Direktcleanup nachgewiesen, erzwungenes Ende bleibt Fehler. Breiterer L3-Mehrsession-/Start-/Writer-/Shutdownverbund fehlt. |
 | G10 Zoo | Offen | Vorhandener Capturemodus erzeugt noch ein verborgenes natives Fenster. |
-| G11 Abnahmevertrag | Teilweise | Lokale Slice-/Ownerprüfungen vorhanden; Originalfallmatrix und vollständige Headless-Ausführung nicht abgeschlossen. |
+| G11 Abnahmevertrag | Erledigt für L1/L2 | L1 und L2-Originalfallmatrix ausgeführt: 90/90 headless plus aktuelle native99; finale L2-Evidenz-/Abnahmeprüfung APPROVE. Vollständiger übergreifender Headless-Gesamtverbund bleibt L3, nicht notwendige L2-Restarbeit. |
 | G12 Externe Veröffentlichung | Separat | Echter Provider-/GitHublauf bleibt eigener Auftrag, kein lokaler Headless-/GPUblocker. |
 
 Der Erfolgsvertrag bleibt endlich: korrektes bezeichnetes CPUbild und kein am
@@ -180,7 +195,7 @@ Pflichtgate. Einzel-Screenshot-Cancel wird nicht als neue Funktion vorausgesetzt
 | [Viewport](../../src/session/headless.rs), [Pointer](../../src/session/input/pointer/cursor.rs), [UI](../../src/session/input/ui.rs) | Logische Window-Metadaten ohne nativen Handle; Image-Picking und kurzlebige Legacy-Focusprojektion. Originale Key-/Text-/Pointerverträge bestanden. | L1 abgeschlossen |
 | [Appinstallation](../../test_app/src/app/headless.rs), [Appfeatures](../../test_app/Cargo.toml) | Expliziter isolierter Headlessbuild ohne Winit/Systemclipboard; native Defaults unverändert. Kameras/UI/Overlay zielen auf Image. | L1 abgeschlossen |
 | [Zoo](../../test_zoo/src/app.rs) | `--zoo-capture` setzt weiterhin `visible:false` und installiert ein Window. | L4 offen |
-| [Performanceeinstieg](../../examples/performance.py) | Appinternes GPUoverlay ist imagefähig; Script nutzt weiterhin `raise_window`, `osascript`, Displayabfragen und eigenen Dispatcher. | Direkter Headless-Entwicklereinstieg in L2 offen |
+| [Performanceeinstieg](../../examples/performance.py) | Native bleibt unverändert; explizites `--headless` wählt vor OSabfragen einen buildgebundenen, strikt korrelierten Adapter ohne Fokus-/Displayaktionen. Echte Szene, drei Warps und unforced Join belegt. | L2 abgeschlossen |
 
 ## L1: Umfang und Abschlusskriterien
 
@@ -242,10 +257,22 @@ Regressionsfällen abgeschlossen, nicht nach dem ersten funktionierenden Klick.
   sich auf denselben finalen Stand; relevante Reviewfindings sind aufgelöst und
   keine notwendige Implementation/Test-/Cleanup-Restarbeit von L1 bleibt offen.
 
-**L1 ist abgeschlossen; L2 beginnt erst mit eigenem Auftrag.** Recording/Replay/Reports, weitere direkte
-Entwicklereinstiege, Mehrsessionverbund, Zoo und weitere Profile behalten ihre
-eigenen vollständigen Abschlusskriterien. Das sind zuvor abgegrenzte andere
-Lieferpakete, kein Ablageort für unfertige L1-Arbeit.
+**L1 ist abgeschlossen.** Der separate Folgeauftrag hat ausschließlich L2
+abgeschlossen; L3–L5 bleiben eigene unbegonnene Lieferpakete und kein Ablageort für notwendige
+L2-Restarbeit.
+
+## Abgeschlossenes Lieferpaket L2
+
+[L2.md](L2.md) hält vor Produktänderungen 63 ursprüngliche Vertrags-/Kontroll- und
+gezielte Regressionsowner, die 14 aktuellen internen Regressionen sowie L1,
+Beispiele/Messadapter, Profile/Phasen, Wiederverwendung und vollständige
+Abnahmekriterien fest. Diese Zuordnung ist Quellplanung, kein Runtime-PASS.
+
+Implementation und lokale L2-Commits sind beauftragt. Der Nutzer hat die
+konkret angefragten lokalen Offlinebuilds und CPU-/SDK-/App-/GPUprüfungen für
+L2 ausdrücklich freigegeben. Integration, Runtimebelege und finale unabhängige
+Evidenz-/Abnahmeprüfung sind vollständig, APPROVE. Lokale atomare Commits sind
+beauftragt; keine zusätzliche Ausführungs- oder Veröffentlichungsfreigabe folgt daraus. Kein Push, Merge, echter Provider oder CI-Neustart.
 
 ## Pflege und nächste Aktualisierung
 
@@ -259,4 +286,5 @@ bloßer Existenz von Code ableiten.
 
 L1 wurde unter dem expliziten `full-stop`-Auftrag implementiert und geprüft; die
 neuen App-/GPUbelege sind oben verlinkt. Das ersetzt nicht die separate Freigabe
-für CI, Installationen, externe Provider, Merge oder das Beginnen von L2–L5.
+für CI, Installationen, externe Provider oder Merge. Der neue Folgeauftrag erlaubt
+genau L2-Implementation und lokale Commits, keine allgemeine Freigabe späterer Pakete.

@@ -1,6 +1,6 @@
 # Tick-Warp-Durchsatz und Performance-Anzeige
 
-FPS zählen gerenderte Fensterframes. TPS zählen vollständig ausgeführte
+FPS zählen gerenderte Frames: native Windowframes oder ausdrücklich qualifizierte Imageframes. TPS zählen vollständig ausgeführte
 Woodpecker-Anwendungsticks, nicht `FixedUpdate`-Aufrufe. Mehr TPS beschleunigen
 simulierte Zeit nur entsprechend der gewählten Clock-Politik; für reproduzierbare
 Warps empfiehlt sich eine feste Tickdauer. Eine höhere Render-FPS-Zahl bedeutet
@@ -78,17 +78,17 @@ Abfrage keinen Fortschritt.
 ## Wiederholbar messen
 
 [`examples/performance.py`](../examples/performance.py) ist ein separates,
-macOS-spezifisches Messwerkzeug. Es benötigt Python, Pillow, `system_profiler`,
+macOS-spezifisches Messwerkzeug. Seine native Variante benötigt Python, Pillow, `system_profiler`,
 `osascript`, eine wache sichtbare Desktop-Sitzung und die nötige Berechtigung zum
 Aktivieren des selbst gestarteten Spielfensters. Grafische Läufe vorher freigeben.
 Es gibt keine automatischen Wiederholungen oder rendererlosen Ersatzläufe.
 
 ```sh
 cargo build --locked -p test_app --features automation --bin test_app
-python3 examples/performance.py --output target/test-runs/perf-current \
+python3 examples/performance.py --output "$PWD/target/test-runs/perf-current" \
   --app-arg=--performance-overlay --require-metrics --verify --capture
 python3 examples/performance.py --native --app-arg=--uncapped \
-  --app-arg=--performance-overlay --output target/test-runs/perf-native
+  --app-arg=--performance-overlay --output "$PWD/target/test-runs/perf-native"
 ```
 
 Das Werkzeug startet die echte App direkt über ihr Spielprotokoll mit isolierten
@@ -116,3 +116,58 @@ angeforderten Prüfungen gesetzt; ein früher geschriebenes Teilergebnis mit
 Skalierung und Display-Konfiguration während eines Laufs nicht ändern. Eine
 geänderte Umgebung verlangt eine neue Baseline, keinen nachträglich gelockerten
 Vergleich. Die Messung ist ein lokaler Vergleich, kein universelles FPS-/TPS-SLA.
+
+## Headless-Metal direkt messen
+
+Nur nach ausdrücklicher GPUfreigabe: echte Signalstation auf Apple M1 Pro/Metal,
+1440×900 physische Pixel/Scale 1, feste Uhr, tatsächliche Assets/UI/MSAA4/AcesFitted.
+Keine Fenster-, Fokus-, Display-, Clipboard- oder `system_profiler`-/`osascript`-
+Aufrufe. Python und vorhandenes Pillow bleiben nötig. Das ist kein Software- oder
+beliebiges Hardwareprofil und kein OS-/Monitor-FPS-Test.
+
+1. `CARGO_NET_OFFLINE=true python3 -m tests.acceptance --headless-l2 --build-only`
+   bereitet App und Host getrennt vor (erwarteter Exit 2, keine GPUausführung).
+   Setze `MANIFEST` auf den ausgegebenen absoluten `products.json`-Pfad und `APP`
+   auf dessen `products["bin:test_app"]["path"]`.
+2. Neue, buildgebundene Eingabepins schreiben:
+
+   ```sh
+   python3 examples/direct_headless.py --binary "$APP" --products "$MANIFEST" \
+     --write-profile "$PWD/target/test-runs/headless-inputs-01.json"
+   ```
+
+3. Einen neuen Messordner wählen und starten:
+
+   ```sh
+   python3 examples/performance.py --headless --binary "$APP" \
+     --profile "$PWD/target/test-runs/headless-inputs-01.json" \
+     --output "$PWD/target/test-runs/perf-headless-01" --verify --capture
+   ```
+
+Die Pins prüfen echte vorbereitete Programmbytes, Compiler-/Buildumgebung,
+kompilierte Quellen und Assets statt nur einen beliebigen aktuellen Dateistand
+an eine alte Binary zu hängen. Config/Seed und OS-/Kernelprofil werden mitgepinnt;
+der tatsächliche Ready-Adapter/Image-Descriptor wird separat streng geprüft.
+Keine automatische Neupräparation oder Ersatzapp bei Abweichung. Zusätzliche
+Argumente gehören vor der Präparation in die ausdrücklich gewählte Config.
+
+Readiness bleibt auf 120 explizite Ticks/10 s begrenzt; danach 120 ausgewiesene
+Warm-up-Ticks, drei Warps à 600 Ticks und unveränderte Verhaltensprüfungen.
+Die RenderFPS zählen keine Monitorpresents. `--compare` trennt native und
+headless Referenzen und verlangt gleiche Driver-/Plattform-, Ziel-, Asset-,
+Seed- und Configprofile; ein anderes OS-/Kernelprofil scheitert vor Appstart.
+Hier wurde kein nativer/headless Geschwindigkeitsgewinn gemessen oder behauptet.
+
+Der direkte Dispatcher korreliert Antworten, hält den ersten Fatal fest und
+resubmittiert nichts. Für Pipes/Writer/Reader/Kind gilt insgesamt ein gemeinsames
+10-s-Cleanupbudget. Eine erforderliche eigene Prozessgruppenterminierung ist ein
+Fehler; `validated: true` folgt erst nach tatsächlichem Join und finaler Dateiprüfung.
+
+Der [aktuelle L2-Beleg](../tests/headless/evidence/l2/README.md) bewahrt auch die
+Bevy-Time-Channelwarnungen auf. Bevy 0.20 liest den Renderzeitkanal vor der Wahl
+der TimeUpdateStrategy; mehr explizite Anwendungsticks als Renderframes können
+ihn leeren. Die hier verwendete [feste Tickuhr](../src/session/clock.rs) setzt
+ManualDuration unabhängig vom fehlenden Kanalwert. Tick-/Zeit-/Pauseprüfungen
+bestehen; die Warnungen werden weder unterdrückt noch als Aussage über
+Automatic-/andere Clockprofile umgedeutet. Shader-/Treiber-Caches wurden nicht
+zurückgesetzt: keine Kaltcache- oder allgemeine Fehlertoleranzqualifikation.

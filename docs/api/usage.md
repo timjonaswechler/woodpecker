@@ -41,7 +41,7 @@ Die Anwendung selbst stellt UI, Spielbereitschaft und Renderer bereit.
 
 ## Signalstation headless auf Metal
 
-Native bleibt Default. Für den belegten L1-Appumfang wird Signalstation ausdrücklich
+Native bleibt Default. Für den belegten Signalstation-Metalumfang wird die App ausdrücklich
 **ohne native Cargo-Features** gebaut: kein Winit und kein Systemclipboard. Der
 normale Build behält beide als Default. Ein Headlessauftrag an einen Build mit
 aktiviertem `test_app/native` wird vor der Plattforminstallation abgelehnt.
@@ -82,9 +82,16 @@ Primary-Window-Kameras auf das Image. Die konkrete Installation steht in
 Eine logische Window-Entity ist dabei beabsichtigte Metadatenkompatibilität,
 keine native Window/Surface. Legacy- und Widget-UI verwenden dieselbe Geometrie.
 
-Umfang, Nachweise und ausdrücklich offene L2–L5-Pakete stehen in
-[L1.md](../headless-plan/L1.md); reproduzierbare Abnahme in der
-[Testanleitung](../../tests/README.md#l1-expliziter-headless-teilumfang-mit-gpu).
+Inspect, Recording/Replay, lokale Reports und CLI/REPL/Scripts verwenden dieselben
+Commands und Dateiverträge. Replay benötigt weiterhin eine wirklich frische
+Zielsession mit passendem Ausgangszustand, Seed, Clock und Assets; ein PNG ist
+kein Weltsnapshot. Reports nehmen nicht automatisch Bilder auf.
+
+[L1](../headless-plan/L1.md) ist abgeschlossen; [L2](../headless-plan/L2.md) ist
+integriert und für das benannte Profil lokal abgenommen: 90/90 headless, 99/99
+native sowie Implementations- und finale Evidenzreviews APPROVE. L3–L5 bleiben
+offen. Reproduzierbare L2-Prüfung und direkte
+Einstiege stehen in der [Testanleitung](../../tests/README.md#l2-persistenz-und-lokale-einstiegspunkte).
 Keine zusätzliche Plattform-/Cold-cache-/beliebige-Effekte-Freigabe.
 
 ## Screenshot
