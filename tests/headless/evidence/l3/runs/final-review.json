@@ -1,0 +1,27 @@
+{
+  "verdict": "APPROVE",
+  "scope": "Final qualified-local L3 readiness, specified Apple M1 Pro/Metal/macOS27.2 profile",
+  "round": 3,
+  "provider": "pi",
+  "model": "openai-codex/gpt-6.1-sol",
+  "thinking": "xhigh",
+  "verified_from_delegate_start": true,
+  "usage": "unavailable",
+  "resolved": ["S1", "S2", "S3"],
+  "new_findings": [],
+  "required_implementation_or_evidence_changes": [],
+  "checks_actually_run": [
+    {"command": "python3 -B -m tests.headless.audit_l3 --integrity-only", "exit": 0, "acceptance_at_review": false},
+    {"command": "python3 -B -m unittest tests.runner_checks.headless_l3_evidence", "passed": 6}
+  ],
+  "candidate_manifest_sha256": "33b8b3eb5e8b2d8cdc611286ae6a48d17bd517e2ab817aff583faa3060e88755",
+  "confirmed": [
+    "Current headless102/native99 summary carriers agree with original private runs after repository-path sanitization",
+    "No remaining in-scope join/oracle/provenance/privacy/qualification gap found",
+    "Pending acceptance metadata correctly did not claim review prematurely",
+    "Historical failures, expected typed negatives, separate SDK/build profiles and dirty-runtime provenance remain honestly distinguished"
+  ],
+  "not_performed": ["full harness", "build", "app/GPU/native execution", "network", "edits", "children"],
+  "qualification_limits": ["No clean-commit GPU execution implied", "No broader platform support implied", "No third-party execution attestation"],
+  "parent_finalization_authorized": "Record actual verdict, update acceptance metadata/docs, run final checks, authorized atomic local commits only; no push/merge/CI/provider/L4/L5"
+}

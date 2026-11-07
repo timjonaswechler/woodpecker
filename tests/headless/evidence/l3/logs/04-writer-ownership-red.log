@@ -1,0 +1,23 @@
+   Compiling woodpecker v0.1.0 (${REPO})
+    Finished `test` profile [optimized + debuginfo] target(s) in 11.63s
+     Running unittests src/lib.rs (target/debug/deps/woodpecker-e99bcbc1c41397ac)
+
+running 1 test
+Artefakte: target/test-runs/internal-readback-97642-0
+Artefakte: target/test-runs/internal-writer-drop-draft-97642-1
+
+thread 'session::screenshot::capture::test_readback_lifecycle::failed_or_expired_readbacks_never_write_or_complete_a_new_request' (21867006) panicked at src/session/screenshot/capture/tests/test_readback_lifecycle.rs:467:13:
+assertion `left == right` failed: World drop returned while the actual PNG writer was gated in TLS destruction
+  left: Some(1)
+ right: None
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test session::screenshot::capture::test_readback_lifecycle::failed_or_expired_readbacks_never_write_or_complete_a_new_request ... FAILED
+
+failures:
+
+failures:
+    session::screenshot::capture::test_readback_lifecycle::failed_or_expired_readbacks_never_write_or_complete_a_new_request
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.06s
+
+error: test failed, to rerun pass `-p woodpecker --lib`

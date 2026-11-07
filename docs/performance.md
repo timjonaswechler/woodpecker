@@ -163,8 +163,10 @@ resubmittiert nichts. Für Pipes/Writer/Reader/Kind gilt insgesamt ein gemeinsam
 10-s-Cleanupbudget. Eine erforderliche eigene Prozessgruppenterminierung ist ein
 Fehler; `validated: true` folgt erst nach tatsächlichem Join und finaler Dateiprüfung.
 
-Der [aktuelle L2-Beleg](../tests/headless/evidence/l2/README.md) bewahrt auch die
-Bevy-Time-Channelwarnungen auf. Bevy 0.20 liest den Renderzeitkanal vor der Wahl
+Der [eingefrorene L2-Beleg](../tests/headless/evidence/l2/README.md) bewahrt 2715
+Bevy-Time-Channelwarnungen auf; der getrennte [aktuelle L3-Lauf](../tests/headless/evidence/l3/README.md)
+2754. Das sind erhaltene Zähler verschiedener Ausführungen, kein Performancevergleich
+oder zusätzliches Fehlerbudget. Bevy 0.20 liest den Renderzeitkanal vor der Wahl
 der TimeUpdateStrategy; mehr explizite Anwendungsticks als Renderframes können
 ihn leeren. Die hier verwendete [feste Tickuhr](../src/session/clock.rs) setzt
 ManualDuration unabhängig vom fehlenden Kanalwert. Tick-/Zeit-/Pauseprüfungen

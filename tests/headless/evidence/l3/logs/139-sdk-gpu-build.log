@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "cargo",
+    "build",
+    "--offline",
+    "--locked",
+    "--manifest-path",
+    "tests/fixtures/offscreen/Cargo.toml"
+  ],
+  "pid": 87231,
+  "exit_code": 0,
+  "timeout": false,
+  "seconds": 59.07905783300521,
+  "reaped": true,
+  "log": "target/headless-l3-sdk-proof/build-1.log",
+  "binary_sha256": "69e7f0b4d5d134da944b847739359226186978995edfbd4c1a1816616d9ea7a7",
+  "source_fingerprint": "0aa051629e437f2327a33df33553b60f792df49d4ba1c0d0c6d2f8ff75fb28bb"
+}

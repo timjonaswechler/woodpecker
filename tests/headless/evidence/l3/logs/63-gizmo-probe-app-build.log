@@ -1,0 +1,39 @@
+   Compiling test_app v0.1.0 (test_app)
+error[E0616]: field `list_positions` of struct `GizmoStorage` is private
+   --> test_app/src/diagnostics/assets.rs:531:17
+    |
+531 |         storage.list_positions.is_empty() && storage.strip_positions.len() >= 3,
+    |                 ^^^^^^^^^^^^^^ private field
+
+error[E0616]: field `strip_positions` of struct `GizmoStorage` is private
+   --> test_app/src/diagnostics/assets.rs:531:54
+    |
+531 |         storage.list_positions.is_empty() && storage.strip_positions.len() >= 3,
+    |                                                      ^^^^^^^^^^^^^^^ private field
+
+error[E0616]: field `strip_positions` of struct `GizmoStorage` is private
+   --> test_app/src/diagnostics/assets.rs:535:10
+    |
+535 |         .strip_positions
+    |          ^^^^^^^^^^^^^^^ private field
+
+error[E0616]: field `strip_positions` of struct `GizmoStorage` is private
+   --> test_app/src/diagnostics/assets.rs:541:34
+    |
+541 |     for position in &mut storage.strip_positions {
+    |                                  ^^^^^^^^^^^^^^^ private field
+
+error[E0616]: field `strip_colors` of struct `GizmoStorage` is private
+   --> test_app/src/diagnostics/assets.rs:546:31
+    |
+546 |     for color in &mut storage.strip_colors {
+    |                               ^^^^^^^^^^^^ private field
+
+error[E0616]: field `strip_colors` of struct `GizmoStorage` is private
+   --> test_app/src/diagnostics/assets.rs:549:13
+    |
+549 |     storage.strip_colors[0].alpha = state.generation as f32 / 1024.;
+    |             ^^^^^^^^^^^^ private field
+
+For more information about this error, try `rustc --explain E0616`.
+error: could not compile `test_app` (lib) due to 6 previous errors

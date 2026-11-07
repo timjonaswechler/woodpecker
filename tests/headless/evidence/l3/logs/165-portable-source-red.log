@@ -1,0 +1,14 @@
+F
+======================================================================
+FAIL: test_source_and_frozen_baseline_hashes_cannot_be_relabelled (tests.runner_checks.headless_l3_evidence.L3EvidenceTest.test_source_and_frozen_baseline_hashes_cannot_be_relabelled)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/runner_checks/headless_l3_evidence.py", line 24, in test_source_and_frozen_baseline_hashes_cannot_be_relabelled
+    with self.assertRaisesRegex(AssertionError, "source"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: AssertionError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.006s
+
+FAILED (failures=1)

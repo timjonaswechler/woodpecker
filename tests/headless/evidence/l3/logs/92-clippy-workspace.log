@@ -1,0 +1,72 @@
+    Checking woodpecker_host v0.1.0 (crates/host)
+    Checking woodpecker v0.1.0 (${REPO})
+error: this `if let` can be collapsed into the outer `if let`
+   --> crates/host/../../tests/headless/sdk_capture.rs:239:17
+    |
+239 | /                 if let session::Event::Ended {
+240 | |                     reason: session::EndReason::RenderFailed { error },
+241 | |                 } = event
+...   |
+244 | |                     break;
+245 | |                 }
+    | |_________________^
+    |
+help: the outer pattern can be modified to include the inner pattern
+   --> crates/host/../../tests/headless/sdk_capture.rs:238:25
+    |
+238 |               if let Some(event) = session.try_receive_event().unwrap() {
+    |                           ^^^^^ replace this binding
+239 |                   if let session::Event::Ended {
+    |  ________________________^
+240 | |                     reason: session::EndReason::RenderFailed { error },
+241 | |                 } = event
+    | |_________________^ with this pattern
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#collapsible_match
+    = note: `-D clippy::collapsible-match` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::collapsible_match)]`
+
+error: this `if` statement can be collapsed
+   --> crates/host/../../tests/headless/sdk_capture.rs:238:13
+    |
+238 | /             if let Some(event) = session.try_receive_event().unwrap() {
+239 | |                 if let session::Event::Ended {
+240 | |                     reason: session::EndReason::RenderFailed { error },
+241 | |                 } = event
+...   |
+246 | |             }
+    | |_____________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#collapsible_if
+    = note: `-D clippy::collapsible-if` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::collapsible_if)]`
+help: collapse nested if block
+    |
+238 ~             if let Some(event) = session.try_receive_event().unwrap()
+239 ~                 && let session::Event::Ended {
+240 |                     reason: session::EndReason::RenderFailed { error },
+...
+244 |                     break;
+245 ~                 }
+    |
+
+error: could not compile `woodpecker_host` (example "headless-l3-sdk") due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: using `chunks_exact` with a constant chunk size
+   --> src/session/headless/tests/lifecycle.rs:253:32
+    |
+253 |     for (frames, ticks) in all.chunks_exact(4).zip([0, 1, 4, 68]) {
+    |                                ^^^^^^^^^^^^^^^ help: consider using `as_chunks` instead: `as_chunks::<4>().0.iter()`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#chunks_exact_to_as_chunks
+    = note: `-D clippy::chunks-exact-to-as-chunks` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::chunks_exact_to_as_chunks)]`
+
+error: using `chunks_exact` with a constant chunk size
+   --> src/session/screenshot/capture/tests/test_readback_lifecycle.rs:166:38
+    |
+166 |         for (events, id) in observed.chunks_exact(2).zip([110, 111, 112]) {
+    |                                      ^^^^^^^^^^^^^^^ help: consider using `as_chunks` instead: `as_chunks::<2>().0.iter()`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#chunks_exact_to_as_chunks
+
+error: could not compile `woodpecker` (lib test) due to 2 previous errors

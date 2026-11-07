@@ -227,7 +227,83 @@ danach der vollständige Lauf. Keine eigenen Fokus-/Displayaktionen, versteckten
 Wiederholungen oder gelockerten Orakel. Frühere 66/1/32- und 80/1/18-Fehlversuche
 bleiben erhalten. Drei Sol-Runden: Implementationsnachprüfung und finale
 Evidenz-/Abnahmeprüfung APPROVE, S1–S3 erledigt. Kein Push oder CI-Neustart.
-L1-Evidenz wird nicht überschrieben, L3–L5 bleiben unbegonnen.
+L1/L2-Evidenz wird nicht überschrieben. L3 ist separat lokal abgeschlossen, L4/L5 bleiben unbegonnen.
+
+### L3: vollständiger lokaler Headless-Scope und Lebensdauer
+
+`--headless-l3` wählt **102 aktuelle lokale Original-/Kontrollzeilen** aus103:
+alle78 Python-/10 öffentlichen Rust-/14 internen Rust-/Kontrollowner bis auf den
+separat freizugebenden echten externen Provider. Originalfunktionen, Unterfälle,
+Clocks, Limits und besondere Config-/Providerprofile bleiben erhalten. L1 bleibt13,
+L2 bleibt90, nativer Full-local99. Auch vollständiger Headlesserfolg bleibt **Exit2**;
+kein nativer, externer oder globaler Ersatz-PASS.
+
+```sh
+# Plan: keine Prozesse oder Builds.
+python3 -B -m tests.acceptance --headless-l3 --list
+# Explizite Offlinevorbereitung, gültiger Build-only-Abschluss bleibt Exit2.
+CARGO_NET_OFFLINE=true python3 -B -m tests.acceptance --headless-l3 --build-only
+# MANIFEST ist der tatsächlich veröffentlichte absolute products.json-Pfad.
+WOODPECKER_TEST_RENDERED=1 CARGO_NET_OFFLINE=true python3 -B -m tests.acceptance \
+  --headless-l3 --rendered --artifacts "$MANIFEST"
+```
+
+Vor App-/GPUausführung ist eigene passende Freigabe erforderlich; Flags allein
+erteilen sie nicht. `--test`/`--category` dürfen L3 einschränken, belegen dann aber
+nicht die ungewählten Originale. `--headless-l3 --feature-matrix` ist absichtlich
+ungültig: native Feature-/Buildprüfung bleibt separat. Ein Exit2 **allein** beweist
+keinen Vorbereitungserfolg: Report auf bestandene Buildzeilen und veröffentlichte
+Produkte prüfen; Parserfehler oder unvollständige Symbole sind kein Produktmanifest.
+Vollständige Mach-O-Symbole werden atomar mit unveränderten300s veröffentlicht;
+explizit paralleler Link mit zwei Threads ist keine Laufzeitgarantie.
+
+Der Cache hält pro Rolle das aktuelle vorbereitete Produkt. Native Vorbereitung
+kann unbenutzte Headlessprogramme verdrängen: erst benötigte Headlessläufe ausführen,
+danach Native vorbereiten, oder vorhandene Read-Leases eines aktiven Verbrauchers
+verwenden. Eine kopierte JSON-Datei konserviert keine gelöschten Programme.
+Fehlende/geänderte Produkte werden vor Appstart abgelehnt, nie still ersetzt,
+neu gebaut oder mit frischen Hashes als alte Ausführung ausgegeben.
+
+Zusatzproben sind keine zusätzlichen Original-ID-Gutschriften. Die [L3-Matrix](../docs/headless-plan/L3.md)
+beschreibt tatsächliche SDK-A/B-Geräteisolation, frischen PreReady-Abbruch,
+Capture-/Map-/Writer-/Stop-/Drop-/Deadline-/Fatalverbund, unabhängige Main-/Render-
+Reader und64/512-Assetwarps sowie Wiederverwendung/vergiftete Handoffs. SDKprobe
+nur ausdrücklich offline vorbereiten; neue Outputverzeichnisse dürfen nicht existieren:
+
+```sh
+CARGO_NET_OFFLINE=true python3 -B -m tests.headless.build_sdk_l3 \
+  --output "$PWD/target/l3-sdk-01"
+# Beispiel einer echten Zusatzprobe, nach derselben passenden App-/GPUfreigabe:
+WOODPECKER_TEST_RENDERED=1 CARGO_NET_OFFLINE=true python3 -B -m tests.headless.isolation \
+  --rendered --phase capture --products "$MANIFEST" \
+  --sdk-products "$PWD/target/l3-sdk-01/products.json" \
+  --output "$PWD/target/l3-isolation-capture-01"
+```
+
+**L3 lokal abgenommen:**102/102 Scope,22 eigenständige Shared-Owner,
+Verbund-/Negativproben, acht SDK-GPUfälle und direkte Einstiege bestehen.
+Implementationsnachprüfung nach zwei Sol-Runden APPROVE, S1–S3 erledigt.
+Nach frischer ausdrücklicher Zusicherung von entsperrtem Mac und wenigstens
+teilweise sichtbaren Fenstern während des ganzen Laufs bestehen auch aktuelle
+Native99/99, Exit0 in235s. Keine kontinuierliche Sichtbarkeitsmessung oder
+kausale Surfacekorrektur behauptet; keine Fokus-/Fensteraktionen. Native Builds,
+SDK-Windowlesskontrollen und L2-Historie waren kein Ersatz. Runde3 bestätigt finale
+Evidenz-/Abnahmereife APPROVE. Die danach im eigenen Archiv entdeckte Inputverlustlücke
+S4 ist durch exakte Carrier behoben und in einer gezielten vierten Runde unabhängig
+APPROVE. 162 Harnesschecks einschließlich sieben CPU-Evidenzkontrollen bestehen;
+keine offenen Findings, ausschließlich lokale Commits.
+Keine OS-Fokus-/Displayaktionen, kein Push/CI/L4/L5.
+
+[Separate portable L3-Evidenz](headless/evidence/l3/README.md), ohne neue GPUausführung:
+
+```sh
+python3 -B -m tests.headless.audit_l3                  # Exit0: aufgezeichnete lokale L3-Abnahme
+python3 -B -m tests.headless.audit_l3 --integrity-only # nur aufgezeichnete Integrität, keine neue Ausführung
+```
+
+Der Auditor kontrolliert Source-/Carrier-/RGB-/Oracle-/Joinquittungen, qualifiziert
+aber keinen neuen App-/GPUlauf. `--integrity-only` bestätigt keine fehlende Native-
+oder Reviewabnahme. Persönliche Pfade und interne Threadkennungen bleiben privat.
 
 ### Gemeinsame laufende Anwendung
 
@@ -496,7 +572,7 @@ und die Buildauswahl kommen aus `acceptance.py --list`, nicht aus Laufchroniken.
 | [keyboard](keyboard/) | 3 | Bewegung, einmalige Aktion und Übergänge; 3.12, 4.20–4.21 |
 | [pointer](pointer/) | 5 | UI-Picking, relative Bewegung, Buttons, Scroll und Ablehnungen; 4.22–4.26 |
 | [text](text/) | 2 | Unicode, Fokus und UTF-8-/Widget-Grenzen; 4.27–4.28 |
-| [headless](headless/) | 3 | Echte App-/UI-/Text-/Capturebilder, ursprüngliche Startup-/Fehlerowner und realer typisierter Geräteverlust; nur `--headless` / `--headless-l2` |
+| [headless](headless/) | 3 | Echte App-/UI-/Text-/Capturebilder, ursprüngliche Startup-/Fehlerowner und realer typisierter Geräteverlust; nur explizit `--headless` / `--headless-l2` / `--headless-l3` |
 | [screenshot](screenshot/) | 4 | Bild-Fixture, erster Tick, Overwrite und sichere Pfade; 3.13, 4.29–4.31 |
 | [recording](recording/) | 3 | Dateivertrag, Barrieren und I/O-Fehler; 4.32–4.34 |
 | [replay](replay/) | 5 | Frische Session, Vorvalidierung, Stop, Exklusivität und Blockierung; 3.14, 4.35–4.38 |

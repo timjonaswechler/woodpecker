@@ -1,0 +1,6 @@
+usage: acceptance.py [-h]
+                     [--non-graphical | --pilot | --negative-control | --external-github | --headless | --test ID | --category NAME]
+                     [--headless-l2] [--headless-l3] [--list] [--build-only]
+                     [--artifacts MANIFEST] [--compact] [--feature-matrix]
+                     [--rendered]
+acceptance.py: error: Headless scopes are not a full native feature-matrix audit

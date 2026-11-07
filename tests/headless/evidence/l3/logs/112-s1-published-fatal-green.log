@@ -1,0 +1,14 @@
+   Compiling woodpecker v0.1.0 (${REPO})
+    Finished `test` profile [optimized + debuginfo] target(s) in 7.56s
+     Running unittests src/lib.rs (target/debug/deps/woodpecker-8e9c9b8d67b6dd52)
+
+running 1 test
+Artefakte: target/test-runs/internal-readback-94259-0
+
+thread 'session::screenshot::capture::test_readback_lifecycle::failed_or_expired_readbacks_never_write_or_complete_a_new_request' (23474794) panicked at src/session/screenshot/capture/tests/test_readback_lifecycle.rs:333:9:
+deliberate fatal after real publication and before Control receipt
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Artefakte: target/test-runs/internal-writer-drop-draft-94259-1
+test session::screenshot::capture::test_readback_lifecycle::failed_or_expired_readbacks_never_write_or_complete_a_new_request ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 13 filtered out; finished in 10.04s

@@ -1,0 +1,23 @@
+FF
+======================================================================
+FAIL: test_incomplete_record_cannot_be_promoted_without_current_native_execution (tests.runner_checks.headless_l3_evidence.L3EvidenceTest.test_incomplete_record_cannot_be_promoted_without_current_native_execution)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/runner_checks/headless_l3_evidence.py", line 18, in test_incomplete_record_cannot_be_promoted_without_current_native_execution
+    with self.assertRaisesRegex(AssertionError, "native"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: AssertionError not raised
+
+======================================================================
+FAIL: test_native_counts_do_not_replace_original_rows_or_final_acceptance_review (tests.runner_checks.headless_l3_evidence.L3EvidenceTest.test_native_counts_do_not_replace_original_rows_or_final_acceptance_review)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/runner_checks/headless_l3_evidence.py", line 25, in test_native_counts_do_not_replace_original_rows_or_final_acceptance_review
+    with self.assertRaisesRegex(AssertionError, "native"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: AssertionError not raised
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.019s
+
+FAILED (failures=2)

@@ -1,0 +1,21 @@
+   Compiling woodpecker v0.1.0 (${REPO})
+    Finished `test` profile [optimized + debuginfo] target(s) in 7.78s
+     Running unittests src/lib.rs (target/debug/deps/woodpecker-8e9c9b8d67b6dd52)
+
+running 14 tests
+test session::protocol::test_render_protocol::native_ready_remains_unchanged_and_render_failure_has_no_request_id ... ok
+test session::offscreen::test_terminal::offscreen_terminal_cut_rejects_deadline_stop_fatal_and_render_unwind ... ok
+test session::input::test_native_input::native_input_cannot_enter_controlled_ticks_or_release_virtual_holds ... ok
+test session::input::text::test_target_binding::accepted_text_stays_bound_across_focus_despawn_and_editability_changes ... ok
+test session::throughput::test_asset_messages::render_asset_messages_survive_tick_aging_without_changing_application_readers ... ok
+test session::screenshot::destination::test_path_replacement::screenshot_path_replacement_never_reaches_the_outside_sentinel ... ok
+test session::recording::file::test_path_replacement::recording_and_replay_pin_parents_and_reject_swapped_final_entries ... ok
+test session::headless::test_viewport::requested_viewport_has_hidpi_geometry_image_identity_and_no_native_handle ... ok
+test session::screenshot::destination::test_publication_cut::terminal_check_after_staging_preserves_existing_file_and_cleans_temporary ... ok
+test server::test_session_identity::session_identity_collisions_preserve_roots_and_reject_ambiguous_prefixes ... ok
+test server::entry::test_report_completion::report_completion_joins_all_jobs_before_server_done ... ok
+test session::coordinator::test_request_id_exhaustion::exhausted_ids_never_admit_work_or_lose_pending_and_reserved_shutdown ... ok
+test session::recording::test_transition_races::transition_races_obey_real_file_barriers_and_never_release_cancelled_plans ... ok
+test session::screenshot::capture::test_readback_lifecycle::failed_or_expired_readbacks_never_write_or_complete_a_new_request ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.08s

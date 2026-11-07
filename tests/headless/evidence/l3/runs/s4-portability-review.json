@@ -1,0 +1,21 @@
+{
+  "round": 4,
+  "kind": "Narrow S4 artifact-preservation/data-loss and source-hash-boundary recheck after three earlier rounds",
+  "verdict": "APPROVE",
+  "provider": "pi",
+  "model": "openai-codex/gpt-6.1-sol",
+  "thinking": "xhigh",
+  "usage": "unavailable",
+  "candidate_manifest_sha256": "80488ed41396d63610c3c4d090b9ed345419d2ee3c4dbc51fc8c787b039f2c55",
+  "resolved": ["S4"],
+  "new_findings": [],
+  "summary": "Exact carriers preserve all15 ignored historical inputs against unchanged prepared hashes. Fallback is restricted to absent historical Rust/Cargo inputs. Changed existing originals, symlinks, missing/corrupt carriers and real-source/current-lab aliases reject. No preservation/privacy regression or new S5+ finding.",
+  "independent_checks": [
+    {"command": "python3 -B -m tests.headless.audit_l3 --integrity-only", "exit": 0, "sources": 474, "images": 32},
+    {"command": "python3 -B -m unittest tests.runner_checks.headless_l3_evidence", "exit": 0, "passed": 7, "failed": 0}
+  ],
+  "inspected_not_rerun": ["Preserved initial committed-source archive failure", "Candidate162/162 full harness log"],
+  "not_executed": ["Full harness", "Build/toolchain", "App/GPU/native", "Network", "Edits/commits", "Children"],
+  "parent_owned_finalization": ["Reconcile metadata/docs and re-export", "Correct own unpublished final evidence commit", "Final actual committed-source archive must pass default auditor and full162 checks"],
+  "qualification": "Only existing qualified-local Apple M1 Pro/Metal/macOS27.2 L3 readiness. Actual102headless/99native and ca579d4dirty runtime provenance unchanged. No new GPU execution, broader-platform qualification or third-party execution attestation."
+}

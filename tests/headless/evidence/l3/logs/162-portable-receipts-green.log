@@ -1,0 +1,16 @@
+....F
+======================================================================
+FAIL: test_recorded_incomplete_payload_has_valid_integrity_without_claiming_acceptance (tests.runner_checks.headless_l3_evidence.L3EvidenceTest.test_recorded_incomplete_payload_has_valid_integrity_without_claiming_acceptance)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/runner_checks/headless_l3_evidence.py", line 23, in test_recorded_incomplete_payload_has_valid_integrity_without_claiming_acceptance
+    audit_l3.validate_payload(data)
+  File "tests/headless/audit_l3.py", line 43, in validate_payload
+    assert data["headless"]["exit"] == 2 and data["headless"]["status"] == "Bestanden"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.220s
+
+FAILED (failures=1)

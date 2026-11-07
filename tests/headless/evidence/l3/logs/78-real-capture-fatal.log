@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "tests/headless/capture_lifetime.py", line 78, in <module>
+    run(parser.parse_args())
+  File "tests/headless/capture_lifetime.py", line 37, in run
+    assert code==0,f"SDK capture probe failed with {code}; see {args.output}"
+           ^^^^^^^
+AssertionError: SDK capture probe failed with 101; see target/headless-l3-proof/capture-fatal-01

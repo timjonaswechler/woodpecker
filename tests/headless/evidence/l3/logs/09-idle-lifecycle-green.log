@@ -1,0 +1,11 @@
+   Compiling woodpecker v0.1.0 (${REPO})
+error[E0432]: unresolved import `bevy::ecs::component::Tick`
+ --> src/session/plugin/pump.rs:3:42
+  |
+3 | use bevy::{app::{PluginsState, SubApps}, ecs::component::Tick, prelude::*};
+  |                                          ^^^^^^^^^^^^^^^^----
+  |                                                          |
+  |                                                          no `Tick` in `component`
+
+For more information about this error, try `rustc --explain E0432`.
+error: could not compile `woodpecker` (lib test) due to 1 previous error

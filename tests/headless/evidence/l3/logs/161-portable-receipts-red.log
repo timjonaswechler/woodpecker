@@ -1,0 +1,41 @@
+FFFF
+======================================================================
+FAIL: test_pass_labels_cannot_hide_failed_originals_forced_cleanup_or_cross_session_identity (tests.runner_checks.headless_l3_evidence.L3EvidenceTest.test_pass_labels_cannot_hide_failed_originals_forced_cleanup_or_cross_session_identity) (variant='original')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/runner_checks/headless_l3_evidence.py", line 42, in test_pass_labels_cannot_hide_failed_originals_forced_cleanup_or_cross_session_identity
+    with self.assertRaises(AssertionError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: AssertionError not raised
+
+======================================================================
+FAIL: test_pass_labels_cannot_hide_failed_originals_forced_cleanup_or_cross_session_identity (tests.runner_checks.headless_l3_evidence.L3EvidenceTest.test_pass_labels_cannot_hide_failed_originals_forced_cleanup_or_cross_session_identity) (variant='forced')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/runner_checks/headless_l3_evidence.py", line 42, in test_pass_labels_cannot_hide_failed_originals_forced_cleanup_or_cross_session_identity
+    with self.assertRaises(AssertionError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: AssertionError not raised
+
+======================================================================
+FAIL: test_pass_labels_cannot_hide_failed_originals_forced_cleanup_or_cross_session_identity (tests.runner_checks.headless_l3_evidence.L3EvidenceTest.test_pass_labels_cannot_hide_failed_originals_forced_cleanup_or_cross_session_identity) (variant='identity')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/runner_checks/headless_l3_evidence.py", line 42, in test_pass_labels_cannot_hide_failed_originals_forced_cleanup_or_cross_session_identity
+    with self.assertRaises(AssertionError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: AssertionError not raised
+
+======================================================================
+FAIL: test_pass_labels_cannot_hide_failed_originals_forced_cleanup_or_cross_session_identity (tests.runner_checks.headless_l3_evidence.L3EvidenceTest.test_pass_labels_cannot_hide_failed_originals_forced_cleanup_or_cross_session_identity) (variant='lost-stream')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/runner_checks/headless_l3_evidence.py", line 42, in test_pass_labels_cannot_hide_failed_originals_forced_cleanup_or_cross_session_identity
+    with self.assertRaises(AssertionError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: AssertionError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.133s
+
+FAILED (failures=4)

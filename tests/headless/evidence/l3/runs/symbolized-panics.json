@@ -1,0 +1,77 @@
+{
+  "validated": true,
+  "real_app_panic_runs": 5,
+  "runs": [
+    {
+      "owner": "tests.reports.caught_panic.CaughtPanicTest.test_caught_panics_keep_payload_location_and_backtrace_separate_and_process_alive",
+      "artifacts": "target/test-runs/caught-system-8_uzupro",
+      "report_markdown": "target/test-runs/caught-system-8_uzupro/sessions/c4259c7db863ad2c7d5a55011eb2ee3a/reports/v1-sha256-5e68af739da0a5925aedb4ac327201a9184f97a7651d249a30e27fa5df522ee7.md",
+      "report_sha256": "1c7c2ca1cd847007337ffe0d87ffa21dc24c275d07e9fbac1617d08963225c34",
+      "backtrace_sha256": "ab8c23c1fa49a92cebc1f950bee6e369d2a68003c9c242b2741553bec1d949eb",
+      "expected_source_suffix": "/diagnostics/reports.rs:",
+      "symbolized_source_frames": [
+        "10: {closure#0}",
+        "at ./src/diagnostics/reports.rs:45:41",
+        "14: trigger",
+        "at ./src/diagnostics/reports.rs:45:13"
+      ],
+      "validated": true
+    },
+    {
+      "owner": "tests.reports.caught_panic.CaughtPanicTest.test_caught_panics_keep_payload_location_and_backtrace_separate_and_process_alive",
+      "artifacts": "target/test-runs/caught-task-063t0dqh",
+      "report_markdown": "target/test-runs/caught-task-063t0dqh/sessions/70aa4f759d5ba1a4d07d3267eb768127/reports/v1-sha256-75c276e07bd16dbb4710cb0c30a297c65ad8d672872258a1567c63f350a8af7d.md",
+      "report_sha256": "1b99b121eed892616a989985345e46fe145c6129fb0c7d3ac14c731908eefceb",
+      "backtrace_sha256": "57d0668e644baef91bd64c80b792a07e124b0fd7620751dd323f2dd4b8339bd2",
+      "expected_source_suffix": "/diagnostics/reports.rs:",
+      "symbolized_source_frames": [
+        "10: {closure#0}",
+        "at ./src/diagnostics/reports.rs:49:45",
+        "14: {async_block#1}",
+        "at ./src/diagnostics/reports.rs:49:17"
+      ],
+      "validated": true
+    },
+    {
+      "owner": "tests.reports.caught_panic.CaughtPanicTest.test_caught_panics_keep_payload_location_and_backtrace_separate_and_process_alive",
+      "artifacts": "target/test-runs/caught-worker-uazyam9k",
+      "report_markdown": "target/test-runs/caught-worker-uazyam9k/sessions/2a935d50f53aa5670d66258d071f49b0/reports/v1-sha256-c1255e1d4561982e91e4607bffbd07ab77a983afddc30e25eb04c1fda1ac63b6.md",
+      "report_sha256": "778b17a61a2371bfa584778aca538f0c499e002c001fa53c481354492665106d",
+      "backtrace_sha256": "27365c173dda15ec616a62d2e68334228b530a948b46d038770d455148717f1d",
+      "expected_source_suffix": "/diagnostics/reports.rs:",
+      "symbolized_source_frames": [
+        "10: {closure#2}",
+        "at ./src/diagnostics/reports.rs:53:50"
+      ],
+      "validated": true
+    },
+    {
+      "owner": "tests.reports.caught_panic.CaughtPanicTest.test_caught_panics_keep_payload_location_and_backtrace_separate_and_process_alive",
+      "artifacts": "target/test-runs/caught-any-vy16l9d7",
+      "report_markdown": "target/test-runs/caught-any-vy16l9d7/sessions/32ccf8099e829e6ee6d63b15c9a6f123/reports/v1-sha256-f7ad1a8211ca86c794de8c16b456c16006393c974b89e5aa11908ff1f35336a6.md",
+      "report_sha256": "9db8281c7e3272b6145cd1d3f5a876d5495df27c9e27b2679dcfc509b80868ed",
+      "backtrace_sha256": "e30a3c1ad5e8529bcffdac2e7022d53c3c0a90115b8fa4309da17c260fb68754",
+      "expected_source_suffix": "/diagnostics/reports.rs:",
+      "symbolized_source_frames": [
+        "10: {closure#3}",
+        "at ./src/diagnostics/reports.rs:56:53",
+        "14: trigger",
+        "at ./src/diagnostics/reports.rs:56:25"
+      ],
+      "validated": true
+    },
+    {
+      "owner": "tests.reports.panic_exit.PanicExitTest.test_panic_fails_the_tick_and_reports_once_before_process_cleanup",
+      "artifacts": "target/test-runs/panic-exit-9hyx4iej",
+      "report_markdown": "target/test-runs/panic-exit-9hyx4iej/sessions/13ece4c13262627f9bf8c84655ae660c/reports/v1-sha256-415ce76f2f8c68679c0798f18cabfb40971fe8c1790576892979e1ba8e866109.md",
+      "report_sha256": "07ef8159d40a5c2742215cc546db06768b30130dd599c4fbcf877f2587e5044b",
+      "backtrace_sha256": "d9a45062cdf8faebe6f71b4012525ec0812a36695c9c2699041ede4f337a17dd",
+      "expected_source_suffix": "/diagnostics.rs:",
+      "symbolized_source_frames": [
+        "10: trigger",
+        "at ./src/diagnostics.rs:97:9"
+      ],
+      "validated": true
+    }
+  ]
+}

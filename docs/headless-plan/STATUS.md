@@ -1,13 +1,15 @@
 # Headless: aktueller Umsetzungsplan
 
-**Stand: 2026-11-06 · L1 und L2 abgeschlossen · L2-Abschlussreview APPROVE, drei Sol-Runden · L2 nur lokal, kein Push.**
+**Stand: 2026-11-07 · L1–L3 lokal abgeschlossen; L3:102/102 headless,99/99 native,
+finale Abnahme APPROVE nach drei Sol-Runden plus gezielter S4-Archivnachprüfung.
+162 Harnesschecks; keine notwendigen L3-Restarbeiten. Kein Push; L4/L5 unbegonnen.**
 L1-PR: [#23](https://github.com/timjonaswechler/woodpecker/pull/23).
 Capturebasis `5493eb1`, L1-Code `d4460e3` (Ausgangsstand `f9a74f6`); die exakten ausgeführten
 Runtimequellen und Belege stehen in [L1.md](L1.md). L2-Quellen/Profil und lokale Abnahme: [L2.md](L2.md).
 Lokale Produkt-/Integrationscommits: `bf2319e` und `a31fa1f`; Prüf-/Evidenzpaket separat.
 Die Runtimebelege stammen weiterhin von `18f0913` mit denselben dirty L2-Bytes,
 nicht von einem nachträglich behaupteten sauberen Commitlauf.
-Kein vollständiger L3–L5-Headlessmodus.
+L3 ist durch den separaten direkten Auftrag lokal abgeschlossen; L4/L5 bleiben unbegonnen.
 
 Diese Datei ist die aktuelle Übersicht über **erledigte, teilweise umgesetzte und
 offene Arbeit**. Der [Gesamtplan R05](PLAN.md) und [COVERAGE.json](COVERAGE.json)
@@ -30,7 +32,23 @@ getrennt erhalten. Implementationsreview nach zwei Sol-Runden APPROVE, S1–S3 e
 Finale Evidenz-/Abnahmeprüfung in Runde 3 APPROVE; L2 ist lokal abgenommen.
 Die Commitserie enthält dieselben gepinnten Verhaltensbytes, keinen behaupteten
 neuen Lauf auf sauberem Commit. Kein Push. [Neue Evidenz](../../tests/headless/evidence/l2/README.md).
-L3–L5 bleiben unbegonnen.
+Die direkte Folgefreigabe startet ausschließlich [L3](L3.md): Isolation,
+Lebensdauer und Gesamtabnahme des bestehenden lokalen Metalprofils. Sie erlaubt
+lokale Builds/CPU-/Harness-/SDK-/App-/GPUprüfungen und lokale Commits auf dem
+ungepushten L2-Stand trotz einmaligem `settled:false`; keine Veröffentlichung
+oder zusätzlichen Plattform-/OSsteuerrechte. Die vollständige aktuelle
+Originalmatrix ist vor Produktänderungen festgelegt. Aktuelle102/102 lokale
+Headlesszeilen,22 Singles, echte Isolation/Lebensdauer/Assetreader-/Capture-/
+Reusegegenproben und bestehende SDK-/DIRECT-/Beispielregressionen bestehen.
+Sol-Runde2 bestätigt S1–S3 korrigiert, Implementationsnachprüfung APPROVE.
+[Separate L3-Evidenz](../../tests/headless/evidence/l3/README.md) bestätigt die lokale
+Abnahme: aktuelle Native99/99 nach frischer ausdrücklicher Sichtbarkeitszusicherung,
+Exit0 in235s; keine OS-Fokus-/Fensteraktionen. Die native13-Build-/Featurevorbereitung
+ist davon getrennt. Runde3 prüft finale Evidenz, neuen Auditor und Dokumentation:
+APPROVE. Die anschließend im eigenen Quellarchiv entdeckte Inputverlustlücke S4
+ist mit exakten Carriern behoben und in der gezielten Runde4 unabhängig APPROVE.
+Kein neuer Runtime-/GPUlauf, keine geänderten Rollenhashes. L3 ist lokal abgenommen,
+keine offenen Findings; nur lokale Commits, kein Push/CI/Provider. L4/L5 bleiben unbegonnen.
 
 - **Erledigt im Slice:** implementiert und für den ausdrücklich genannten Umfang
   ausgeführt/geprüft. Keine pauschale Abnahme des größeren R05-Pakets.
@@ -82,7 +100,7 @@ wenn das schon vor Beginn ausdrücklich so abgegrenzt war.
 | --- | --- | --- |
 | L1 Signalstation-Basisbetrieb auf Metal | Abgeschlossen | Start-/Zielkonfiguration, echte Assets/Image-Ready, vollständiger vereinbarter Input/UI/Textumfang, Capture und Einzel-Session-Abschluss; alle zehn ursprünglichen Inputowner zusätzlich headless geprüft. Ein einzelner UI-Klick reicht nicht. Details unten. |
 | L2 Persistenz und sämtliche Einstiegspunkte | Abgeschlossen – 90/90 headless, 99/99 native, finale Abnahme APPROVE; nur lokal | Inspect-/Recording-/Replay-/Reportverträge sowie SDK, Server/Clients, CLI/REPL, Scripts und Messwerkzeuge durchgängig im Appprofil; zugehörige Originalowner und direkte Fehler-/Terminalpfade bestanden. Echter externer Providerlauf bleibt separat. |
-| L3 Isolation, Lebensdauer und Gesamtabnahme | Offen – nicht begonnen | Mehrsession, Startabbruch, Shutdown/Drop/Writer-/Gerätefehlerverbund sowie vollständige betroffene Test-/Wiederverwendungs-/Cleanup-Verträge; keine notwendige Restarbeit des zugesicherten Metalumfangs. |
+| L3 Isolation, Lebensdauer und Gesamtabnahme | Abgeschlossen –102/102 headless,99/99 native, Verbundproben und finale Abnahme APPROVE; nur lokal | Mehrsession, Startabbruch, Shutdown/Drop/Writer-/Gerätefehlerverbund sowie vollständige betroffene Test-/Wiederverwendungs-/Cleanup-Verträge; keine notwendige Restarbeit des zugesicherten Metalumfangs. |
 | L4 Zoo | Offen – nicht begonnen | Vollständiger fensterloser Motiv-/Ansichtsexport samt Assets, Shadern, Labels, Bereitschaft und Dateiquittung; bestehender nativer Viewer bleibt erhalten. |
 | L5 Weitere Supportprofile | Offen – nicht begonnen | Jeweils ein zuvor ausgewähltes Profil (etwa Linux/Vulkan oder Software) vollständig mit seinen erforderlichen Funktionen und Nachweisen abschließen, dann erst das nächste Profil. |
 
@@ -131,24 +149,25 @@ Die IDs stammen unverändert aus [R05, Abschnitt 11](PLAN.md#11-geordneter-integ
 „Erledigt für L1“ schließt den benannten L1-Profilanteil ab, nicht ungeprüfte
 Plattformen oder Folgepakete. Diese Bestandsmatrix ist keine Aufforderung,
 jedes W-Paket nur teilweise anzufangen. Die Ausführung folgt den vollständigen
-L-Lieferpaketen; L1/L2 sind abgeschlossen, derzeit ist kein neues Paket aktiv.
-Runtime- und finale Evidenzprüfung von L2 sind abgeschlossen.
+L-Lieferpaketen; L1–L3 sind lokal abgeschlossen, kein Folgepaket ist aktiviert.
+L2-Belege bleiben unverändert; L3 bekommt eigene Lebensdauer-/Reader-/Writer-
+und Abschlussbelege statt rückwirkender Umklassifizierung.
 
 | Paket | Status | Erledigter Beitrag | Noch offen / konkreter Abschluss |
 | --- | --- | --- | --- |
-| W00 Scope/Proofspec | Erledigt für L1/L2 | Gepinnter Slice und L2-Matrix: 63 Original-/Kontroll-, 14 interne und 13 L1-Einträge mit ursprünglichen Profilen, Phasen und Budgets vor Umsetzung festgelegt und geprüft. | Neue L3–L5-Profile brauchen eigene vollständige Ownerzuordnung; keine erneute Render-Machbarkeit. |
+| W00 Scope/Proofspec | Erledigt für L1–L3 | Gepinnter Slice und L2-Matrix: 63 Original-/Kontroll-, 14 interne und 13 L1-Einträge mit ursprünglichen Profilen, Phasen und Budgets vor Umsetzung festgelegt und geprüft. | L3 hat seine vollständige103-Zeilen-/102-local-Zuordnung vor Codeänderungen ergänzt; L4/L5 brauchen später eigene Zuordnung. Keine erneute Render-Machbarkeit. |
 | W01 Version/Config | Erledigt für L1/L2 | Gemeinsame Launchgeometrie, reale Adapter-/Imageprofilbestätigung und buildgebundene direkte Präparation; typisierte Ablehnung, native v3-Ready-Omission unverändert. | Rust-Structliteral-Migration ist dokumentiert; R05-v2/v4-Vorschläge werden nicht nachträglich als notwendige Implementation ausgegeben. |
 | W02 Renderziel | Erledigt für L1 | Appinstallation ohne native Features, reale Spielkamera/UI/Overlay auf Image, logische Inputgeometrie, 1440×900/Scale 1; HiDPI-Adapter CPUgeprüft. | weitere Größen/Scales/Plattformen bleiben eigene L5-Supportprofile, keine unfertige L1-Installation. |
-| W03 Kontrollierter Runner | Teilweise | Originale Control-/Warpowner, InitTick1, Idle-Rendering, Uhrentrennung und L1-App-Startup-/Asset-/Resetpfad belegt; keine versteckten Schedules. | Übriger Lebensdauer-/Message-/Change-/Removed-Verbund in L3; andere SubApps/pipelined Profile nicht mitbehaupten. |
+| W03 Kontrollierter Runner | Erledigt für L3 | Zusätzlich in L3 opt-in Imagepump mit gezählten Changed-Baselines und echter Extraktions-Removal-Lebensdauer;0/1/4/68, Reader-/Clock-/Idle- und Assetverbund bestanden. | Aktuelle Native99/99 und finale lokale L3-Abnahme APPROVE; andere SubApps/pipelined Profile nicht mitbehaupten. |
 | W04 Ready | Erledigt für L1 | Image-EngineReady für tatsächliche Assets/Szene, GPUvorbereitung, Freeze, gezählte Ticks; originale Manual-/Engine- und vier Fehlerowner mit unveränderten Budgets bestanden. | Neue App-/SubAppprofile brauchen eigene Qualifikation, keine erneute Grundmachbarkeit. |
-| W05 Capture | Teilweise | Produkt-RGB-Copy/Map-/Dateipfad, Korrelation und Publicationcheck; zusätzlich echte L1-App-/UI-/Glyphen-/Overlaybilder in realer Größe und Image-Ready. | Übriger Writer-/Mehrsession-/Lifecycleverbund gehört L3; keine beliebigen App-/Frame-/Effektprofile mitbehaupten. |
+| W05 Capture | Erledigt für L3 | L3 ergänzt tatsächliche Worker-/TLSjoins, Capture-/Stop-/Drop-/Deadline-/Fatalverbund und Zustellung publizierter Resultate vor Fatal; reale Appbilder und Generationen geprüft. | Aktuelle Native99/99 und finale lokale L3-Abnahme APPROVE; keine beliebigen App-/Frame-/Effektprofile mitbehaupten. |
 | W06 Input/UI | Erledigt für L1 | Alle zehn ursprünglichen Keyboard-/Pointer-/Textowner unverändert bestanden; Image-Picking, logische Keyidentität, Fokus/Unicode/Limits sowie Legacy-/Widget- und sichtbare Glyphenwirkung belegt. | keine übrigen Inputowner oder notwendigen Implementationen in L2 verschoben. |
 | W07 Signalstation/Persistenz | Erledigt für L2 | Echte Signalstation samt L2-Inspect-/Recording-/frischem Replay-/Report-/Clientverbund headless bestanden; RGBbilder und finale Dateien nach Join belegt. | Finale Evidenz-/Paketabnahme APPROVE; keine notwendige L2-Restarbeit. Breitere L3–L5-Profile nicht mitbehauptet. |
-| W08 Isolation/Abschluss | Teilweise | L1-Einzel-Session und notwendige L2-SDK-/Server-/Providerjoins sowie reale Warp-/Capture-/Pausefehler beendet; finale Dateien nach Join, direktes 10-s-Gesamtbudget und unforced physisches Ende geprüft. Breiterer L3-Verbund nicht mitbehauptet. | Vollapp-Mehrsession, Startabbruch, konkurrierender Shutdown/Drop/Capture-/Writerverbund in L3. Keine physische GPUpartitionierung versprechen. |
+| W08 Isolation/Abschluss | Erledigt für L3 | L3: tatsächliche A/B-SDK-/Prozess-/Geräteisolation in drei Fehlerphasen, PreReady0-Abbruch, Shutdown/Drop/Capture-/Writerverbund und finale Byte-/File-/Symlinkorakel bestanden; DIRECT10s gemeinsam. | Aktuelle Native99/99 und finale lokale L3-Abnahme APPROVE. Keine physische GPUpartitionierung versprechen. |
 | W09 Zoo | Offen | Vorhandener Imageexport ist wiederverwendbare Grundlage. | Hidden Window durch echten fensterlosen Export ersetzen; Ziel-/Assetbereitschaft und Captureack statt fester Framewartewerte; vollständiger Motiv-/Ansichts-/Label-/Shaderumfang. |
-| W10 Tests/Entwicklereinstiege | Erledigt für L2 | 90 L2-Einträge, direkte SDK-Einzel-/Gruppenowner, vier Beispiele, strikter direkter Mess-/Fehleradapter und reale Kontaminationsbelege. 131 Harnesschecks, 21 App- und acht SDK-GPUfälle bestanden. | Finale Evidenz-/Paketabnahme APPROVE, native L2-Regression 99/99; übriger Gesamtabnahmeverbund L3, Zoo L4. Kein Scope-PASS als Gesamtabnahme. |
+| W10 Tests/Entwicklereinstiege | Erledigt für L3 | 102 aktuelle lokale Headlesszeilen,22 Singles, kompatible Gruppen/andere Reihenfolge und reale Kontaminationsbelege; vier Beispiele/DIRECT,162 Harnesschecks,14 interne/21 Appowner und acht SDK-GPUfälle bestanden. | Finale lokale L3-Abnahme APPROVE, aktuelle Native99/99; Zoo L4 und andere Supportprofile separat. Kein Scope-PASS als externe/globale Abnahme. |
 | W11 Plattform/Software | Teilweise | M1-Pro/Metal: kleine Basisszenen und tatsächlicher L1-Appumfang in 1440×900/Scale 1 nachgewiesen. | Weitere Adapter/Versionen/Größen, Linux/Vulkan und Software als eigene vollständige L5-Profile. Keine stillen Fallbacks oder Featureabschaltungen. |
-| W12 Abschluss | Teilweise – L1/L2 abgeschlossen | Slice-/L2-Verträge, Migration, Anleitung, Grenzen, aktuelle native/headless Evidenz und finale L2-Abnahme vorhanden. | Übergreifenden R05-Abschluss erst mit L3–L5 und deren eigenen Profilen herstellen. Kein automatischer Merge, Release oder CI-Neustart. |
+| W12 Abschluss | Teilweise – L1–L3 abgeschlossen | Slice-/L2-Verträge, Migration, Anleitung, Grenzen, aktuelle native/headless Evidenz und finale L2-Abnahme vorhanden. | L3 ist lokal mit finalem APPROVE abgeschlossen; übergreifenden R05-Abschluss erst mit L4/L5 und deren eigenen Profilen herstellen. Kein automatischer Merge, Release oder CI-Neustart. |
 
 **Wichtig:** Ein Beitrag zu W02/W03/W05 ist kein pauschaler Abschluss von
 W01–W05. Umgekehrt müssen funktionierender Readback, echter 3D-Schattenwurf oder
@@ -168,16 +187,16 @@ gesamte früher geplante Ausführungsmenge.
 | Gate | Heute | Verbleibende Aussage |
 | --- | --- | --- |
 | G01 Kompatibilität | Erledigt für L1/L2 | Gemeinsamer Launch-/Viewport-/Renderprofilvertrag, fehlende/falsche/unangeforderte Acks, buildgebundene Direktpräparation und Native-Defaults geprüft; tatsächliche Rust-Literalmigration dokumentiert, v3/native Wire beibehalten. Implementationsreview APPROVE. |
-| G02 Runner | Teilweise | Enger Tick-/Pause-/Hookpfad ist belegt. Vollapp-Lifecycle und tatsächlich benötigte Asset-/SubApp-Profile fehlen. |
+| G02 Runner | Erledigt für L3 | Aktueller L3-Vollapp-Lifecycle und tatsächlich konsumierte Asset-/Main-/Renderreaderprofile bestehen, aktuelle Native99/99 ebenfalls. Finale lokale Paketabnahme APPROVE; andere SubApps nicht qualifiziert. |
 | G03 Ready/Graph | Erledigt für L1 | Tatsächliche Image-/Appbereitschaft samt Freeze, Zählung und originalen Fehlerbudgets belegt; Review abgeschlossen. Weitere Profile bleiben eigene Abnahmen. |
-| G04 Readback | Teilweise | Enger Produktpfad und Fehler-/Dateiregressionen sind belegt; vollständige App-/Ziel-/Lifecyclekombinationen fehlen. |
+| G04 Readback | Erledigt für L3 | Aktuelle L3-App-/Map-/Writer-/Publikations-/Lifecyclekombinationen und ihre spezifischen Gegenproben bestehen. Aktuelle Native99/99 und finale lokale Abnahme APPROVE. |
 | G05 UI/Geometrie | Erledigt für L1 | Image-Picking, Fokus, zehn unveränderte Inputowner sowie wirkliche Legacy-/Widget-/Glyphenpixel belegt; Review abgeschlossen. GPUprofil ist Scale 1, HiDPI-Adapter zusätzlich CPUgeprüft. |
 | G06 Adapter/Plattform | Teilweise | Metal-Basisszenen und reales L1-Appprofil belegt; übrige L5-Profile nicht qualifiziert, nicht widerlegt. |
-| G07 GPUfeatures/Assets | Erledigt für L1 | Tatsächliche Spielassets, PBR/MSAA/Tonemapping, Fonts, UI/Glyphen und GPUoverlay im L1-Profil belegt; kein allgemeines Effekteversprechen. Review abgeschlossen. |
-| G08 Native Dienste | Erledigt für L1/L2 | Isolierter Appbuild ohne Winit/Arboard/X11, logische statt native Windowidentität und OS-Audit mit null eigenen nativen Fenstern; direkte Headless-OSnegativguards, Native Default und aktueller 99/99-Lauf erhalten. |
-| G09 Abschluss/Device-loss | Teilweise | Eigene logische Gerätefehler, Publicationbarrieren und notwendige L2-Joins/10-s-Direktcleanup nachgewiesen, erzwungenes Ende bleibt Fehler. Breiterer L3-Mehrsession-/Start-/Writer-/Shutdownverbund fehlt. |
+| G07 GPUfeatures/Assets | Erledigt für L1/L3 | L1-Spielassets/PBR/UI belegt; L3 ergänzt echte64/512-Mutationen referenzierter Material-/Mesh-/Image-/Shader-/Gizmoquellen und unabhängige Reader-/Bildverlustorakel. Kein allgemeines Effekteversprechen; finale lokale L3-Abnahme APPROVE. |
+| G08 Native Dienste | Erledigt für L1/L2 | Isolierter Appbuild ohne Winit/Arboard/X11, logische statt native Windowidentität und OS-Audit mit null eigenen nativen Fenstern; direkte Headless-OSnegativguards und Native Default erhalten. Historische L2-native99 bleiben getrennt; neue aktuelle L3-native99 bestehen mit zugesagter teilweiser Sichtbarkeit, ohne eigene OSsteuerung. |
+| G09 Abschluss/Device-loss | Erledigt für L3 | Aktueller L3-Mehrsession-/Start-/Writer-/Shutdown-/Device-loss-Verbund und reale Joins nachgewiesen, ungeplantes erzwungenes Ende bleibt Fehler. Aktuelle Native99/99 bestanden; finaler Abnahmeverdict APPROVE. |
 | G10 Zoo | Offen | Vorhandener Capturemodus erzeugt noch ein verborgenes natives Fenster. |
-| G11 Abnahmevertrag | Erledigt für L1/L2 | L1 und L2-Originalfallmatrix ausgeführt: 90/90 headless plus aktuelle native99; finale L2-Evidenz-/Abnahmeprüfung APPROVE. Vollständiger übergreifender Headless-Gesamtverbund bleibt L3, nicht notwendige L2-Restarbeit. |
+| G11 Abnahmevertrag | Erledigt für L1–L3 | L1 und L2-Originalfallmatrix ausgeführt: 90/90 headless plus aktuelle native99; finale L2-Evidenz-/Abnahmeprüfung APPROVE. L3-Gesamtverbund und102/102 headless bestehen jetzt; aktuelle Native99/99 ebenfalls; finale lokale L3-Abnahme APPROVE, keine notwendige L2-/L3-Restarbeit. |
 | G12 Externe Veröffentlichung | Separat | Echter Provider-/GitHublauf bleibt eigener Auftrag, kein lokaler Headless-/GPUblocker. |
 
 Der Erfolgsvertrag bleibt endlich: korrektes bezeichnetes CPUbild und kein am
@@ -258,8 +277,8 @@ Regressionsfällen abgeschlossen, nicht nach dem ersten funktionierenden Klick.
   keine notwendige Implementation/Test-/Cleanup-Restarbeit von L1 bleibt offen.
 
 **L1 ist abgeschlossen.** Der separate Folgeauftrag hat ausschließlich L2
-abgeschlossen; L3–L5 bleiben eigene unbegonnene Lieferpakete und kein Ablageort für notwendige
-L2-Restarbeit.
+abgeschlossen; der separate L3-Auftrag ist ebenfalls lokal abgeschlossen. L4/L5 bleiben unbegonnen und kein
+Ablageort für notwendige L2-/L3-Restarbeit.
 
 ## Abgeschlossenes Lieferpaket L2
 
@@ -274,6 +293,21 @@ L2 ausdrücklich freigegeben. Integration, Runtimebelege und finale unabhängige
 Evidenz-/Abnahmeprüfung sind vollständig, APPROVE. Lokale atomare Commits sind
 beauftragt; keine zusätzliche Ausführungs- oder Veröffentlichungsfreigabe folgt daraus. Kein Push, Merge, echter Provider oder CI-Neustart.
 
+## Abgeschlossenes Lieferpaket L3
+
+[L3.md](L3.md) verbindet vor Produktänderungen alle103 aktuellen Registryzeilen
+mit Originalsource/-symbol, Profil, Varianten, Vorbereitung, Budgets und echter
+Joinbarriere. Genau102 lokale Zeilen einschließlich Kontrolle, ein echter
+Provider ausgeschlossen; L2s90 werden um12 explizite Original-IDs ergänzt.
+Rendererfreie, tatsächliche App- und gemischte Peer-/Appverträge bleiben getrennt.
+Neue Verbundproben schließen die stärkeren P02/P05/P12/P13/P15/P21-Verträge,
+nicht ein Ersatztest statt des jeweiligen Originals. Aktuelle102/102 sowie die
+Verbund-/Gegenproben sind ausgeführt, Implementationsnachprüfung APPROVE. Nach
+frischer menschlicher Sichtbarkeitszusicherung bestehen aktuelle Native99/99,
+Exit0 in235s. Die finale Evidenz-/Abnahmeprüfung in Runde3 ist APPROVE; S1–S3
+aufgelöst, keine neue notwendige Restarbeit. L3 lokal abgenommen, ausschließlich
+lokale atomare Commits mit `[skip ci]`; kein Push oder Start von L4/L5.
+
 ## Pflege und nächste Aktualisierung
 
 Während der Arbeit genau ein L-Paket als aktiv führen und seinen konkreten Rest
@@ -286,5 +320,6 @@ bloßer Existenz von Code ableiten.
 
 L1 wurde unter dem expliziten `full-stop`-Auftrag implementiert und geprüft; die
 neuen App-/GPUbelege sind oben verlinkt. Das ersetzt nicht die separate Freigabe
-für CI, Installationen, externe Provider oder Merge. Der neue Folgeauftrag erlaubt
-genau L2-Implementation und lokale Commits, keine allgemeine Freigabe späterer Pakete.
+für CI, Installationen, externe Provider oder Merge. Die getrennten Folgeaufträge
+haben L2 abgeschlossen und genau L3 für lokale Arbeit/Prüfung/Commits freigegeben,
+keine allgemeine Freigabe weiterer Pakete.

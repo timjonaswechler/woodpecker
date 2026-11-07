@@ -1,0 +1,24 @@
+   Compiling woodpecker v0.1.0 (${REPO})
+    Finished `test` profile [optimized + debuginfo] target(s) in 8.47s
+     Running unittests src/lib.rs (target/debug/deps/woodpecker-e99bcbc1c41397ac)
+
+running 1 test
+
+thread 'session::headless::test_viewport::requested_viewport_has_hidpi_geometry_image_identity_and_no_native_handle' (22132919) panicked at src/session/headless.rs:54:9:
+headless requires WindowPlugin.primary_window = None
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+thread 'session::headless::test_viewport::requested_viewport_has_hidpi_geometry_image_identity_and_no_native_handle' (22132919) panicked at src/session/headless/tests/lifecycle.rs:291:5:
+assertion `left == right` failed: Counted tick aging lost a render-reader removal before extraction
+  left: []
+ right: [19v0]
+test session::headless::test_viewport::requested_viewport_has_hidpi_geometry_image_identity_and_no_native_handle ... FAILED
+
+failures:
+
+failures:
+    session::headless::test_viewport::requested_viewport_has_hidpi_geometry_image_identity_and_no_native_handle
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.04s
+
+error: test failed, to rerun pass `-p woodpecker --lib`

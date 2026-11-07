@@ -83,10 +83,12 @@ The opt-in [`session::OffscreenTarget` adapter](docs/headless-plan/SLICE.md) sel
 an application-owned image instead of the primary window. It preserves RGB PNGs,
 path isolation and explicit ticks. The additional [Signalstation L1 integration](docs/headless-plan/L1.md)
 connects launch configuration, image readiness, real assets, keyboard/pointer/text,
-UI and shutdown without a native window. The active [L2 integration](docs/headless-plan/L2.md)
-adds persistence and all local entry points; its headless scope passes and the
-implementation and final evidence reviews are approved. L2 is locally accepted
-for the qualified profile; later packages remain separate. Use the [headless launch guide](docs/api/usage.md#signalstation-headless-auf-metal);
+UI and shutdown without a native window. The completed [L2 integration](docs/headless-plan/L2.md)
+adds persistence and all local entry points. L2 is locally accepted for its recorded
+qualified profile. Completed [L3](docs/headless-plan/L3.md) records current 102/102 local
+headless originals, isolation and lifetime proofs, plus current native99/99.
+L3 is **locally accepted** for the recorded profile after three review rounds plus
+one narrow artifact-preservation recheck, with final approval and no open findings. No push or broader qualification. Use the [headless launch guide](docs/api/usage.md#signalstation-headless-auf-metal);
 this is a qualified Metal profile, not general platform or effects support.
 
 ## Tests
@@ -97,7 +99,9 @@ one separately authorized real GitHub case. The native local run selects 98
 product cases plus its deliberate negative control; the headless L1 run selects
 13 cases separately, including the ten unchanged original input owners.
 Explicit `--headless-l2` selects 90 entries, including the original persistence,
-client and SDK owners. Scoped success still exits 2, not overall acceptance.
+client and SDK owners. Explicit `--headless-l3` selects all 102 current local
+original/control rows, excluding only the real external provider. Scoped success
+still exits 2, not overall acceptance.
 The separate [eight-case offscreen SDK proof](tests/fixtures/offscreen/README.md)
 requires explicit local GPU permission and is not an automatic acceptance/CI run.
 The common local run also checks the existing deliberate negative control and
@@ -108,12 +112,14 @@ python3 -m tests.acceptance --list             # plan only; no builds or process
 python3 -m tests.acceptance --non-graphical    # passing subset still exits 2
 ```
 
-Current headless L2 passed 90/90 and native full-local passed 99/99 on the same
-current behavior sources. Native visibility was user-assured; no focus/display
+Recorded L2 headless90/90 and native99/99 passed on the same L2 behavior
+sources; they are not current-source L3 native qualification. Native visibility was user-assured; no focus/display
 change or oracle relaxation. Earlier 66/1/32 and 80/1/18 surface failures remain
 retained separately, not relabeled as passing. External GitHub
 verification was not rerun. [L1 evidence](tests/headless/evidence/README.md) and the
 [status plan](docs/headless-plan/STATUS.md) record scope and remaining work.
+[Separate L3 evidence](tests/headless/evidence/l3/README.md) retains current headless
+execution and accepted qualified-local scope; its CPU auditor starts no GPU work.
 Rendered runs require explicit scoped permission. Native runs need an awake
 desktop and visible windows; headless runs still use a real GPU but no native
 window. No silent headless replacement or automatic retry is used. The

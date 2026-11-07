@@ -1,0 +1,5 @@
+
+Artefakte: target/test-runs/l3-real-start-abort-zyfi4zwi
+
+Artefakte: target/test-runs/l3-real-start-released-t97lc4gl
+{"validated": true, "variants": [{"label": "abort", "validated": true, "joined": true, "pid": 51219, "group": 51219, "gate": {"elapsed_nanos": 0, "pid": 51219, "session_plugin_installed": false, "ticks": 0}, "states": ["Stopping", "Ended"], "artifacts": "target/test-runs/l3-real-start-abort-zyfi4zwi", "data": {".": ["directory"], "pre-ready-entered.json": "d6574fa3e9334a3c36e3d00edf04debe6e6f8c99d19d924a3f9de77715ea6be1"}}, {"label": "released", "validated": true, "joined": true, "pid": 51307, "group": 51307, "gate": {"elapsed_nanos": 0, "pid": 51307, "session_plugin_installed": false, "ticks": 0}, "states": ["SessionReady", "Stopping", "Stopping", "Ended"], "artifacts": "target/test-runs/l3-real-start-released-t97lc4gl", "data": {".": ["directory"], "pre-ready-entered.json": "3b82c2c0cc3779414b0a3d03962d4bf77d383a10d110d48e0bf50f3bde18b2bc", "pre-ready-release": "e5dd9e79f02709f77710bf972ab8248cfc84da341c5dff700f49637598adeb8b", "pre-ready-released.json": "bf03ee052367ff75918ba007122695f60004b7f23be8f7c098b9d81686498a97"}}]}

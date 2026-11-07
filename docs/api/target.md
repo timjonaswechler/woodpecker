@@ -718,8 +718,20 @@ die Frist zusätzlich Encoding/Schreiben: nach Tempdatei/Sync wird unmittelbar v
 Rename nochmals auf Deadline, beobachteten Fatal und Sessionende geprüft. Der
 native Fristumfang bleibt unverändert. Nach erfolgreichem Rename ist dessen
 Resultat verbindlich; spätere Controlzustellung lässt es nicht rückwirkend
-ablaufen. Capture erzeugt auch beim Warten oder bei
-einem Timeout keine Simulationsticks.
+ablaufen. Beim beobachteten Imagefatal joint die App vor `RenderFailed` ihren
+wirklichen PNGworker einschließlich Thread-/TLS-Tail und stellt bereits vorhandene
+korrelierte Resultate zuerst über denselben FIFO-Kanal zu. So bleibt vor dem Cut
+publizierter Erfolg auch bei verzögertem Control Erfolg. Dieser Drain startet keine
+Queue-Nachfolger. SDKshutdown/-Drop und die Produktfristen bleiben unverändert.
+Capture erzeugt auch beim Warten oder bei einem Timeout keine Simulationsticks.
+
+`Plugin::observe_captures` (Feature `offscreen`) ist ausschließlich opt-in
+Appdiagnostik: `readback_queued`, `encoding`, `staged` und bei bekanntem Renderfatal
+`terminating`, jeweils mit ursprünglicher Request-/Entitygeneration/World-/Target-/
+Pfadkorrelation. `staged` bedeutet synced Tempdatei **vor** Guard/Rename, weder
+Publikation noch Erfolg oder Join. Callbacks laufen synchron auf Control bzw.
+dem eigenen Encoder und dürfen außer ausdrücklich begrenzten Diagnosestörungen
+nicht blockieren oder paniken. Sie verlängern keine Fristen.
 
 Aufnahmen vollständig verdeckter Fenster sind im aktuellen Umfang nicht zugesichert.
 Fehlt die Renderoberfläche im Capture-Frame, folgt `screenshot_window_unavailable`

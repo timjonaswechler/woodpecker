@@ -1,0 +1,3 @@
+    Checking woodpecker v0.1.0 (target/headless-l3-proof/atomic-checks/02-integration/tree)
+    Checking test_app v0.1.0 (target/headless-l3-proof/atomic-checks/02-integration/tree/test_app)
+    Finished `dev` profile [optimized + debuginfo] target(s) in 4.83s

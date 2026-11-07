@@ -8,6 +8,7 @@ Lieferpaket abschließen, dann erst das nächste anfangen**.
 | --- | --- |
 | **[STATUS.md](STATUS.md)** | Vollständige Lieferpakete L1–L5 mit Abschlusskriterien, maximal ein aktives Paket; ehrlicher W00–W12-/G01–G12-Bestandsabgleich und Quellbelege. |
 | **[L2.md](L2.md)** | Abgeschlossenes L2: vor Produktänderungen festgelegte Originalowner-/Profilmatrix; 90/90 headless, 99/99 native, direkte Einstiege und finale Evidenzprüfung APPROVE; nur lokale Commits. |
+| **[L3.md](L3.md)** | Lokal abgeschlossenes L3: vorab festgelegte103-Zeilen-Matrix; aktuelle102/102 headless,99/99 native, Verbundproben und finale Evidenz-/Abnahmeprüfung APPROVE nach drei Sol-Runden plus gezielter S4-Archivnachprüfung. |
 | [SLICE.md](SLICE.md) | Verbindlicher Umfang und Betriebsvertrag des implementierten 2D-/Basis-3D-Metal-Captureadapters; Nachweise und Grenzen. |
 | [PLAN.md](PLAN.md) | Historischer Gesamtplan R05: Architektur, Paket-/Proof-IDs und ursprüngliche Abnahmeanforderungen. Keine aktuelle Erledigt/offen-Liste. |
 | [COVERAGE.json](COVERAGE.json) | Unveränderter historischer R05-Owner-/Proofdatensatz. Seine `planning-only`-/`planned-not-executed`-Felder sind kein heutiger Ausführungsstand. |
@@ -24,8 +25,12 @@ native lokale Qualifikationsbasis bestehen; Belegstand und gesperrter späterer
 Native-Nachlauf sind in L1 getrennt dokumentiert. Native bleibt Standard. L1 ist
 nach zwei unabhängigen APPROVE-Reviews abgeschlossen. Der separate Folgeauftrag
 hat ausschließlich [L2](L2.md) abgeschlossen: 90/90 headless, 99/99 native,
-finale Abnahme APPROVE nach drei Sol-Runden. L3–L5 bleiben unbegonnen; L2 wird
-nur lokal committet, nicht gepusht. Die konkrete L2-Ausführungsfreigabe war erteilt.
+finale Abnahme APPROVE nach drei Sol-Runden. L2 ist lokal committet, nicht
+gepusht; L4/L5 bleiben unbegonnen. Die konkrete L2-Ausführungsfreigabe war erteilt.
+Ein weiterer direkter Auftrag hat ausschließlich [L3](L3.md) auf diesem
+ungepushten Stand lokal abgeschlossen, einschließlich Isolation/Lebensdauer,
+aktuellen102/102 headless und99/99 native sowie finalem APPROVE. Lokale Commits,
+kein Push/CI, kein echter Provider und keine neuen Plattformen oder OSsteueraktionen. L4/L5 bleiben unbegonnen.
 
 Das abgeschlossene Lieferpaket L1 ist der **Signalstation-Basisbetrieb auf
 Metal**: Start/Assets/Image-Ready, Capture, der vereinbarte vollständige

@@ -1,0 +1,4 @@
+{
+  "src/session/screenshot/capture.rs": "d7bebced276b976316e233ae63dab8c584d91430d10f22308c650d98e99fa29d",
+  "src/session/screenshot/capture/tests/test_readback_lifecycle.rs": "1d729031d0c6d1f57d00aabb8879d0969f81c8399a882b0e46a94a3b3a2a0c41"
+}

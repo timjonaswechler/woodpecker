@@ -1,0 +1,23 @@
+   Compiling woodpecker v0.1.0 (${REPO})
+    Finished `test` profile [optimized + debuginfo] target(s) in 10.51s
+     Running unittests src/lib.rs (target/debug/deps/woodpecker-8e9c9b8d67b6dd52)
+
+running 1 test
+Artefakte: target/test-runs/internal-readback-93599-0
+
+thread 'session::screenshot::capture::test_readback_lifecycle::failed_or_expired_readbacks_never_write_or_complete_a_new_request' (23470580) panicked at src/session/screenshot/capture/tests/test_readback_lifecycle.rs:302:9:
+deliberate fatal after real publication and before Control receipt
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+thread 'session::screenshot::capture::test_readback_lifecycle::failed_or_expired_readbacks_never_write_or_complete_a_new_request' (23470580) panicked at src/session/screenshot/capture/tests/test_readback_lifecycle.rs:318:5:
+Already published success must precede the primary Fatal: [RenderFailed { error: Diagnostic { code: "render_panicked", message: "deliberate fatal after real publication and before Control receipt" } }]
+test session::screenshot::capture::test_readback_lifecycle::failed_or_expired_readbacks_never_write_or_complete_a_new_request ... FAILED
+
+failures:
+
+failures:
+    session::screenshot::capture::test_readback_lifecycle::failed_or_expired_readbacks_never_write_or_complete_a_new_request
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 13 filtered out; finished in 0.04s
+
+error: test failed, to rerun pass `-p woodpecker --lib`

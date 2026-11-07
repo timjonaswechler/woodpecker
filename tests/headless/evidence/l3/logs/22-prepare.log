@@ -1,0 +1,3 @@
+Auswahl headless-l3: Unvollständig; lokale Gesamtabnahme: Fehlgeschlagen; GitHub: Unvollständig
+Artefakte: target/test-runs/acceptance-xf9rrkm_/summary.json
+TimeoutExpired: Command '['dsymutil', 'target/headless-app/debug/test_app', '-o', 'target/test-products/b65cf550e5d0eaea3036df78574c9b54fb25d9d3ccf601a02f96af0748e40abf/.symbols-fyoh35fb/test_app.dSYM']' timed out after 300 seconds

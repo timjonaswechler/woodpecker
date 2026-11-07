@@ -89,8 +89,11 @@ kein Weltsnapshot. Reports nehmen nicht automatisch Bilder auf.
 
 [L1](../headless-plan/L1.md) ist abgeschlossen; [L2](../headless-plan/L2.md) ist
 integriert und für das benannte Profil lokal abgenommen: 90/90 headless, 99/99
-native sowie Implementations- und finale Evidenzreviews APPROVE. L3–L5 bleiben
-offen. Reproduzierbare L2-Prüfung und direkte
+native auf den damaligen L2-Bytes sowie Implementations- und finale Evidenzreviews
+APPROVE. Das lokal abgeschlossene [L3](../headless-plan/L3.md) ergänzt geprüfte
+Isolation/Lebensdauer sowie aktuelle102/102 headless und99/99 native. Auch die
+finale L3-Evidenz-/Abnahmeprüfung ist nach drei Sol-Runden und einer gezielten
+S4-Archivnachprüfung APPROVE. L4/L5 bleiben unbegonnen. Reproduzierbare L2-Prüfung und direkte
 Einstiege stehen in der [Testanleitung](../../tests/README.md#l2-persistenz-und-lokale-einstiegspunkte).
 Keine zusätzliche Plattform-/Cold-cache-/beliebige-Effekte-Freigabe.
 

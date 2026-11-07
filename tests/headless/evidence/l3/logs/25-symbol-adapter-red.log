@@ -1,0 +1,40 @@
+test_macho_symbols_keep_the_deadline_and_never_publish_an_incomplete_bundle (tests.runner_checks.artifacts.ArtifactsTest.test_macho_symbols_keep_the_deadline_and_never_publish_an_incomplete_bundle) ... FAIL
+
+======================================================================
+FAIL: test_macho_symbols_keep_the_deadline_and_never_publish_an_incomplete_bundle (tests.runner_checks.artifacts.ArtifactsTest.test_macho_symbols_keep_the_deadline_and_never_publish_an_incomplete_bundle)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/runner_checks/artifacts.py", line 34, in test_macho_symbols_keep_the_deadline_and_never_publish_an_incomplete_bundle
+    products = _artifacts.publish([("app-headless", log)], manifest, root=root)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tests/_artifacts.py", line 76, in publish
+    products = _publish(logs, destination, root=root, feature_matrix=feature_matrix,
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tests/_artifacts.py", line 115, in _publish
+    subprocess.run(["dsymutil", str(source), "-o", str(staged)], check=True,
+  File "${HOME}/.pyenv/versions/3.12.7/lib/python3.12/unittest/mock.py", line 1139, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${HOME}/.pyenv/versions/3.12.7/lib/python3.12/unittest/mock.py", line 1143, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${HOME}/.pyenv/versions/3.12.7/lib/python3.12/unittest/mock.py", line 1204, in _execute_mock_call
+    result = effect(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "tests/runner_checks/artifacts.py", line 26, in symbols
+    self.assertEqual(command[:3], ["dsymutil", "--linker", "parallel"])
+AssertionError: Lists differ: ['dsymutil', '${TMP} chars]'-o'] != ['dsymutil', '--linker', 'parallel']
+
+First differing element 1:
+'${TMP}'
+'--linker'
+
++ ['dsymutil', '--linker', 'parallel']
+- ['dsymutil',
+-  '${TMP}',
+-  '-o']
+
+----------------------------------------------------------------------
+Ran 1 test in 0.005s
+
+FAILED (failures=1)

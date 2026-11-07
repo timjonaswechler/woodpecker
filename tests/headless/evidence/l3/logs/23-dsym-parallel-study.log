@@ -1,0 +1,1 @@
+{"command": ["dsymutil", "--linker", "parallel", "target/headless-app/debug/test_app", "-o", "target/headless-l3-proof/dsym-parallel-01/test_app.dSYM"], "returncode": 0, "seconds": 229.5972303340095, "forced": false, "joined": true, "budget_seconds": 300, "source_sha256": "b65cf550e5d0eaea3036df78574c9b54fb25d9d3ccf601a02f96af0748e40abf"}

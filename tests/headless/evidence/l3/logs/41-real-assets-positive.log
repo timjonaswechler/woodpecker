@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "tests/headless/assets.py", line 108, in <module>
+    run(parser.parse_args())
+  File "tests/headless/assets.py", line 43, in run
+    assert returncode == 0, f"SDK asset probe failed ({returncode}); see {args.output}"
+           ^^^^^^^^^^^^^^^
+AssertionError: SDK asset probe failed (101); see target/headless-l3-proof/assets-positive-01

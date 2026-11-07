@@ -1,0 +1,25 @@
+.............................................usage: python3 -m unittest [-h] [--binary BINARY] --output OUTPUT
+                           [--ticks TICKS] [--repeats REPEATS]
+                           [--app-arg APP_ARG] [--capture] [--verify]
+                           [--native | --headless] [--profile PROFILE]
+                           [--config CONFIG] [--compare COMPARE]
+                           [--require-metrics]
+python3 -m unittest: error: argument --headless: not allowed with argument --native
+..............................................................................................E...............
+======================================================================
+ERROR: test_real_source_archive_resolves_every_workspace_member_offline (tests.runner_checks.mutations.Safety.test_real_source_archive_resolves_every_workspace_member_offline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "target/headless-l3-proof/atomic-checks/02-integration/tree/tests/runner_checks/mutations.py", line 211, in test_real_source_archive_resolves_every_workspace_member_offline
+    m.git(m.ROOT, "archive", "--format=tar", "-o", str(archive), "HEAD", *m.ARCHIVE_PATHS)
+  File "target/headless-l3-proof/atomic-checks/02-integration/tree/tests/mutations.py", line 94, in git
+    return subprocess.run(["git", "-C", str(root), *args], check=True, capture_output=True, timeout=30).stdout
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${HOME}/.pyenv/versions/3.12.7/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', '-C', 'target/headless-l3-proof/atomic-checks/02-integration/tree', 'archive', '--format=tar', '-o', '${TMP}', 'HEAD', 'Cargo.toml', 'Cargo.lock', 'src', 'crates', 'tests/rust', 'tests/fixtures/abort', 'tests/faults/internal_peer.py', 'tests/app.toml', 'tests/settings.json', 'test_app/Cargo.toml', 'test_app/src', 'test_app/asset', 'test_zoo/Cargo.toml', 'test_zoo/src']' returned non-zero exit status 128.
+
+----------------------------------------------------------------------
+Ran 155 tests in 60.980s
+
+FAILED (errors=1)

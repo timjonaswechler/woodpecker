@@ -1,0 +1,23 @@
+{
+  "validated": true,
+  "observed_exit": 0,
+  "summary": "target/test-runs/acceptance-lhuewvel/summary.json",
+  "summary_sha256": "98f706f02f24e88974c34e0f6accdf2293ec6a3b04f99ac45a6f24abaa3b225a",
+  "started_at": "2026-11-07T12:44:41.888782+00:00",
+  "seconds": 235.267928,
+  "passed": 99,
+  "failed": 0,
+  "not_executed": 0,
+  "feature_matrix": true,
+  "prepared_products": "products-122-native-preserved.json",
+  "visibility_assured": true,
+  "assurance": "Fresh human yes after explicit question: Mac stays unlocked and all Signalstation windows remain at least partly visible throughout. Helium foreground allowed only without fully hiding test windows.",
+  "visibility_continuously_measured": false,
+  "agent_focus_window_display_unlock_actions": false,
+  "hidden_retry_replacement_oracle_budget_changes": false,
+  "source_relation": "Current compiled product/original-owner sources. Later packaging auditor/tests/docs only; no execution on a future clean commit is claimed.",
+  "native_local_status": "Bestanden",
+  "external_provider_status": "Unvollständig",
+  "l3_overall_acceptance": false,
+  "remaining": "Final portable evidence/docs update and independent final review before explicit L3 acceptance/local commits"
+}

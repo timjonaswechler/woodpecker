@@ -1,0 +1,3 @@
+    Checking woodpecker v0.1.0 (${REPO})
+    Checking test_app v0.1.0 (test_app)
+    Finished `dev` profile [optimized + debuginfo] target(s) in 5.96s
