@@ -112,7 +112,7 @@ def _publish(logs, destination, *, root, feature_matrix, expected_inputs, roles)
             if not symbols.exists():
                 with tempfile.TemporaryDirectory(prefix=".symbols-", dir=directory) as staging:
                     staged = Path(staging) / symbols.name
-                    subprocess.run(["dsymutil", str(source), "-o", str(staged)], check=True,
+                    subprocess.run(["dsymutil", "--linker", "parallel", "--num-threads", "2", str(source), "-o", str(staged)], check=True,
                                    stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, timeout=300)
                     staged.replace(symbols)
             if symbols.is_symlink() or not (symbols / "Contents/Resources/DWARF" / source.name).is_file():

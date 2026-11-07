@@ -167,6 +167,20 @@ class DirectHeadlessTest(unittest.TestCase):
         profile.write_text(json.dumps(pinned(binary)))
         return direct.Game(binary, root / "workspace", profile=profile)
 
+    def test_lifecycle_witness_arguments_are_explicit_and_diagnostic_only(self):
+        import direct_headless as direct
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / "config.json"
+            config = json.loads(direct.CONFIG.read_text())
+            for witness in ("--woodpecker-lifecycle-probe", "--woodpecker-clock-snapshot"):
+                config["arguments"] = ["--woodpecker-diagnostics", witness]
+                path.write_text(json.dumps(config))
+                self.assertEqual(direct.read_config(path)["arguments"], config["arguments"])
+                config["arguments"] = [witness]
+                path.write_text(json.dumps(config))
+                with self.assertRaisesRegex(direct.AdmissionError, "Unqualified app arguments"):
+                    direct.read_config(path)
+
     def test_input_pins_cannot_attest_an_unbuilt_or_stale_binary(self):
         import direct_headless as direct
         with proof_directory() as temporary:

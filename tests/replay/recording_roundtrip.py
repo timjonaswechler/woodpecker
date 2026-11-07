@@ -8,7 +8,7 @@ import time
 import unittest
 
 from tests._support import (app_binary, app_configuration, ROOT, WINDOW_POSITIONS,
-                            owned_process, start_server, load_config, write_app_config)
+                            owned_process, start_server, load_config, write_app_config, wait_process_gone)
 
 
 class RecordingRoundtripTest(unittest.TestCase):
@@ -102,11 +102,15 @@ class RecordingRoundtripTest(unittest.TestCase):
                 "position": server.read_resource(session_id, player_type)["position"],
                 "settings": server.read_resource(session_id, settings_type),
             })
+            sessions[-1]["identity"] = owned_process(server, sessions[-1]["root"]) if headless else owned_process(
+                server, None, arguments=["--window-position", f"{x},{y}"])
+            server.record(["observation", "owned-session"], session_id=session_id, **sessions[-1]["identity"])
             if headless:
-                sessions[-1]["identity"] = owned_process(server, sessions[-1]["root"])
                 sessions[-1]["initial_pixels"] = capture(sessions[-1], "initial")
         source, target = sessions
         self.assertNotEqual(source["id"], target["id"])
+        self.assertNotEqual(source["identity"]["pid"], target["identity"]["pid"])
+        self.assertNotEqual(source["identity"]["group"], target["identity"]["group"])
         self.assertEqual(target["settings"], source["settings"])
         self.assertEqual(target["position"], source["position"])
         if headless:
@@ -197,5 +201,7 @@ class RecordingRoundtripTest(unittest.TestCase):
             stable_files[path] = path.read_bytes()
         server.cli("server", "stop")
         self.assertEqual(server.process.wait(timeout=5), 0)
+        for session in sessions:
+            wait_process_gone(session["identity"])
         for path, content in stable_files.items():
             self.assertEqual(path.read_bytes(), content, "Late file mutation after actual owner join")

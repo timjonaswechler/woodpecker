@@ -5,7 +5,8 @@ from pathlib import Path
 import time
 import unittest
 
-from tests._support import app_binary, ROOT, start_server, load_config, write_app_config
+from tests._support import (app_binary, ROOT, start_server, load_config, write_app_config,
+                            owned_process, file_snapshot, assert_final_files)
 
 
 def _color_fraction(image, rect, rgb_min, rgb_max):
@@ -52,6 +53,7 @@ class ScreenshotCaptureTest(unittest.TestCase):
             if time.monotonic() >= deadline:
                 self.fail(f"Engine did not become ready; see {server.artifacts}")
             time.sleep(0.05)
+        owned_process(server, None)
         startup_ticks = server.read_resource(session_id, "test_app::woodpecker::SimulationTicks")["ticks"]
         server.record(["preparation", "engine-ready"], ticks=startup_ticks)
 
@@ -99,6 +101,7 @@ class ScreenshotCaptureTest(unittest.TestCase):
         server.record(["fixture", "screenshot-start-scene"], version=1, size=[1440, 900],
                       scale_factor=1, landmarks=landmarks)
         path = Path(detail["artifact_dir"]) / output["path"]
+        captured_bytes = path.read_bytes()
         measurements = {}
         with Image.open(path) as image:
             self.assertEqual(image.format, "PNG")
@@ -118,5 +121,8 @@ class ScreenshotCaptureTest(unittest.TestCase):
                 f"Missing {name}: {measurement}; see {path} and {server.artifacts / 'image-check.json'}",
             )
 
+        expected = {".": ("directory",), "start.png": ("file", captured_bytes)}
+        self.assertEqual(file_snapshot(path.parent), expected, "Exactly the original PNG; no staging files")
         server.cli("server", "stop")
         self.assertEqual(server.process.wait(timeout=5), 0)
+        assert_final_files(self, server, {path.parent: expected})

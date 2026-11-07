@@ -1,12 +1,20 @@
 //! Explicit diagnostic actions for controlled acceptance runs, never ordinary play.
 use bevy::prelude::*;
 
+pub(crate) mod assets;
+mod capture;
 mod clock;
 mod fixture;
+mod lifecycle;
 mod reflection;
 mod render;
 mod reports;
+mod start_gate;
 mod startup;
+
+pub(crate) fn pre_ready_gate(app: &App, ticks: u64) {
+    start_gate::wait(app, ticks);
+}
 
 pub(crate) fn install(app: &mut App) {
     if !crate::woodpecker::enabled()
@@ -16,6 +24,15 @@ pub(crate) fn install(app: &mut App) {
     }
     if std::env::args().any(|argument| argument == "--woodpecker-clock-snapshot") {
         clock::install_snapshot(app);
+    }
+    if std::env::args().any(|argument| argument == "--woodpecker-capture-gate") {
+        capture::install(app);
+    }
+    if std::env::args().any(|argument| argument == "--woodpecker-asset-probe") {
+        assets::install(app);
+    }
+    if std::env::args().any(|argument| argument == "--woodpecker-lifecycle-probe") {
+        lifecycle::install(app);
     }
     if std::env::args().any(|argument| argument == "--woodpecker-render-loss-gate") {
         render::install_gate(app);

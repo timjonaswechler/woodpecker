@@ -152,6 +152,33 @@ def inventory():
     return rows, objects, [target["name"] for target in targets], errors
 
 
+@contextlib.contextmanager
+def startup_invocations(*, enabled=True):
+    """Observe entry into the three unchanged bodies, including the L1 wrapper path.
+
+    These are invocation provenance only, never additional inventory credit or joins.
+    """
+    calls = []
+    if not enabled:
+        yield calls
+        return
+    from tests.startup import manual_startup, engine_startup, startup_failures
+    owners = (manual_startup.ManualStartupTest, engine_startup.EngineStartupTest, startup_failures.StartupFailuresTest)
+    codes = {getattr(cls, name).__code__: f"{cls.__module__}.{cls.__name__}.{name}"
+             for cls in owners for name in vars(cls) if name.startswith("test_")}
+    previous = sys.getprofile()
+    def observe(frame, event, argument):
+        if event == "call" and frame.f_code in codes:
+            calls.append(codes[frame.f_code])
+        if previous is not None:
+            previous(frame, event, argument)
+    sys.setprofile(observe)
+    try:
+        yield calls
+    finally:
+        sys.setprofile(previous)
+
+
 class RecordingResult(unittest.TextTestResult):
     def startTest(self, test):
         super().startTest(test)
@@ -297,6 +324,8 @@ def main(argv=None, *, shared_game=None, should_stop=None):
                        help="select a Python category, rust, or internal; repeatable")
     parser.add_argument("--headless-l2", action="store_true",
                         help="explicit L2 originals plus internal/L1 regressions; --test/--category can narrow this scope")
+    parser.add_argument("--headless-l3", action="store_true",
+                        help="all current local originals/control; --test/--category can narrow this scoped run")
     parser.add_argument("--list", action="store_true", help="planning only; no processes, builds or tests")
     parser.add_argument("--build-only", action="store_true", help="prepare products and write an executable manifest")
     parser.add_argument("--artifacts", type=Path, metavar="MANIFEST", help="reuse prepared executables; never build")
@@ -311,19 +340,25 @@ def main(argv=None, *, shared_game=None, should_stop=None):
         parser.error("--compact requires --build-only")
     if args.headless_l2 and any((args.headless, args.non_graphical, args.pilot, args.negative_control, args.external_github)):
         parser.error("--headless-l2 cannot be combined with another execution mode")
-    headless = args.headless or args.headless_l2
+    if args.headless_l3 and any((args.headless, args.headless_l2, args.non_graphical, args.pilot,
+                                 args.negative_control, args.external_github)):
+        parser.error("--headless-l3 cannot be combined with another execution mode")
+    extended_headless = args.headless_l2 or args.headless_l3
+    headless = args.headless or extended_headless
     if headless and args.feature_matrix:
         parser.error("Headless scopes are not a full native feature-matrix audit")
     rows, objects, _, errors = inventory()
     selection = "non-graphical" if args.non_graphical else "pilot" if args.pilot else (
         "negative-control" if args.negative_control else "external-github" if args.external_github else
-        "headless-l2" if args.headless_l2 else "headless-l1" if args.headless else "tests" if args.tests else "categories" if args.categories else "full-local")
+        "headless-l3" if args.headless_l3 else "headless-l2" if args.headless_l2 else "headless-l1" if args.headless else "tests" if args.tests else "categories" if args.categories else "full-local")
     def category(row):
         return row["module"].split(".")[1] if row["kind"] in ("python", "control") else row["kind"]
     for value in args.tests or []:
         matches = [row for key, row in rows.items() if value in (key, row.get("module"))]
         if not matches:
             errors.append(f"Unknown test: {value}")
+        elif args.headless_l3 and not any(not row["external"] for row in matches):
+            errors.append(f"Test is outside the explicit local L3 scope: {value}")
         elif args.headless_l2 and not any(not row["external"] and (row["kind"] in ("rust", "internal", "control")
                 or row.get("module") in L2_MODULES | _shared.MODULES or row.get("module", "").startswith("tests.headless."))
                 for row in matches):
@@ -337,8 +372,8 @@ def main(argv=None, *, shared_game=None, should_stop=None):
                                  for key, row in rows.items()) or "headless" in (args.categories or [])):
         errors.append("Headless-only owners require the explicit --headless L1 mode.")
     def selected(key, row):
-        if args.headless_l2:
-            included = (not row["external"] and (row["kind"] in ("rust", "internal", "control")
+        if extended_headless:
+            included = (not row["external"] and (args.headless_l3 or row["kind"] in ("rust", "internal", "control")
                 or row.get("module") in L2_MODULES | _shared.MODULES or headless_only(row)))
             if args.tests:
                 return included and (key in args.tests or (row["kind"] != "control" and row.get("module") in args.tests))
@@ -369,7 +404,7 @@ def main(argv=None, *, shared_game=None, should_stop=None):
                                    _shared.LEASES.get(rows[key].get("module"), ("", ""))[1], 0),
                                rows[key]["kind"] in ("python", "control"),
                                rows[key].get("module") == "tests.cli.command_errors", key))
-    sdk_members = [key for key in SDK_GROUP if key in keys] if args.headless_l2 else []
+    sdk_members = [key for key in SDK_GROUP if key in keys] if extended_headless else []
     if len(sdk_members) < 2:
         sdk_members = []
     if sdk_members:
@@ -381,7 +416,7 @@ def main(argv=None, *, shared_game=None, should_stop=None):
         errors.append("Selection contains no runnable tests; external GitHub cases require --external-github")
     feature_matrix = args.feature_matrix or selection == "full-local"
     build_commands = [] if args.artifacts else commands([rows[key] for key in keys], feature_matrix=feature_matrix,
-                                                       headless=headless, headless_l2=args.headless_l2)
+                                                       headless=headless, headless_l2=args.headless_l2, headless_l3=args.headless_l3)
     if args.list:
         print(json.dumps({"action": "planning only; not acceptance", "selection": selection,
                           "selected": {key: rows[key] for key in keys}, "inventory_errors": errors,
@@ -396,7 +431,8 @@ def main(argv=None, *, shared_game=None, should_stop=None):
     (ROOT / "target/test-runs").mkdir(parents=True, exist_ok=True)
     artifacts = Path(tempfile.mkdtemp(prefix="acceptance-", dir=ROOT / "target/test-runs"))
     report = dict(started_at=datetime.now(timezone.utc).isoformat(), selection=selection,
-                  scope=("L2 headless scope; not full-suite or DIRECT acceptance" if args.headless_l2 else
+                  scope=("L3 local headless scope; not native, external, global or DIRECT acceptance" if args.headless_l3 else
+                         "L2 headless scope; not full-suite or DIRECT acceptance" if args.headless_l2 else
                          "L1 headless subset; not full-suite acceptance" if args.headless else
                          "Native local cases plus control 3.18; headless and real GitHub separate"), artifacts=str(artifacts),
                   metadata={"python": platform.python_version()}, feature_matrix=feature_matrix, builds=[], tests=rows,
@@ -465,7 +501,7 @@ def main(argv=None, *, shared_game=None, should_stop=None):
                 manifest_data = json.loads(args.artifacts.read_text())
                 if "bin:test_app" in _artifacts.required(rows[key] for key in keys):
                     validate_app_build(manifest_data.get("app_build"), headless=headless)
-                if args.headless_l2:
+                if extended_headless:
                     validate_rust_build(manifest_data.get("rust_build"), _artifacts.required(rows[key] for key in keys))
                 if feature_matrix and not manifest_data.get("feature_matrix"):
                     raise ValueError("Prepared manifest does not prove the requested feature matrix")
@@ -507,7 +543,7 @@ def main(argv=None, *, shared_game=None, should_stop=None):
                 manifest = artifacts / "products.json"
                 roles = _artifacts.required(rows[key] for key in keys)
                 proof = app_build(build_logs, headless=headless) if "bin:test_app" in roles else None
-                rust_proof = rust_build(build_logs, roles) if args.headless_l2 and any(role.startswith("test:") for role in roles) else None
+                rust_proof = rust_build(build_logs, roles) if extended_headless and any(role.startswith("test:") for role in roles) else None
                 products = _artifacts.publish(build_logs, manifest, root=ROOT, feature_matrix=feature_matrix,
                                              expected_inputs=build_inputs, roles=roles)
                 if proof is not None or rust_proof is not None:
@@ -521,8 +557,8 @@ def main(argv=None, *, shared_game=None, should_stop=None):
                     temporary.replace(manifest)
                 report["products_manifest"] = str(manifest)
             product_scope.enter_context(use_products(products))
-            product_scope.enter_context(app_profile(headless=args.headless_l2))
-            if args.headless_l2:
+            product_scope.enter_context(app_profile(headless=extended_headless))
+            if extended_headless:
                 sdk_config = artifacts / "sdk-headless.toml"
                 write_config(sdk_config, app_configuration(load_config()))
                 environment.update(WOODPECKER_TEST_HEADLESS="1", WOODPECKER_TEST_APP_CONFIG=str(sdk_config.resolve()))
@@ -580,15 +616,22 @@ def main(argv=None, *, shared_game=None, should_stop=None):
                                 with contextlib.redirect_stdout(stream), contextlib.redirect_stderr(stream):
                                     # The typed negative control intentionally fails once.
                                     # Do not confuse that failfast stop with a real interrupt.
-                                    result = unittest.TextTestRunner(stream=stream, verbosity=2, failfast=key != CONTROL,
-                                        resultclass=make_result).run(unittest.TestSuite([case]))
+                                    with startup_invocations(enabled=row.get("module", "").startswith("tests.startup.")
+                                            or row.get("module") == "tests.headless.startup") as invocations:
+                                        result = unittest.TextTestRunner(stream=stream, verbosity=2, failfast=key != CONTROL,
+                                            resultclass=make_result).run(unittest.TestSuite([case]))
+                                    if invocations:
+                                        row["startup_invocations"] = invocations
                             if hasattr(case, "shared_app_observation"):
                                 row["application"] = case.shared_app_observation
                                 report["shared_application"].append(row["application"])
                             if key in shared_remaining:
                                 shared_remaining.remove(key)
                                 if not shared_remaining and owns_game:
-                                    shared_game.close()
+                                    try:
+                                        shared_game.close()
+                                    finally:
+                                        _shared.finish_rows(rows, objects)
                             if lease_profile is not None:
                                 lease_remaining[lease_profile].remove(key)
                                 if not lease_remaining[lease_profile]:
@@ -651,6 +694,7 @@ def main(argv=None, *, shared_game=None, should_stop=None):
             shared_game.close()
         except BaseException as error:
             errors.append(f"Shared application cleanup: {type(error).__name__}: {error}")
+    _shared.finish_rows(rows, objects)
     audit_scope.close()
     product_scope.close()
     if old_target is None:
@@ -681,6 +725,9 @@ def main(argv=None, *, shared_game=None, should_stop=None):
                                  *(["Fehlgeschlagen"] if errors else [])],
                                 missing=bool(preflight or args.build_only or headless or not report["builds"]))
     report["headless_status"] = report["selection_status"] if headless else "Unvollständig"
+    report["headless_l3_status"] = verdict([*local, *[row["status"] for row in report["builds"]],
+        *(["Fehlgeschlagen"] if errors else [])], missing=bool(preflight or args.build_only or not report["builds"])) if args.headless_l3 else "Unvollständig"
+    report["native_local_status"] = report["status"] if not headless else "Unvollständig"
     report["all_features_status"] = verdict([report["status"], report["external_github"], report["headless_status"]])
     # An external-only failure still exits 1, even with unexecuted local cases.
     report["exit_status"] = verdict([report["status"], report["selection_status"]])

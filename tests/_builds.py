@@ -16,14 +16,14 @@ CANONICAL = ["-p", "woodpecker", "-p", "test_app", "-p", "woodpecker_cli",
              "--features", "woodpecker/cli,woodpecker/ui,woodpecker/screenshot,woodpecker/offscreen,test_app/automation"]
 
 
-def commands(selected, *, feature_matrix=False, headless=False, headless_l2=False):
+def commands(selected, *, feature_matrix=False, headless=False, headless_l2=False, headless_l3=False):
     """Build selected cases' dependencies; a full feature audit is explicit."""
     selected = list(selected)
-    if headless_l2:
+    if headless_l2 or headless_l3:
         if feature_matrix:
-            raise ValueError("Headless L2 preparation is not a native feature-matrix audit")
+            raise ValueError("Headless L2/L3 preparation is not a native feature-matrix audit")
         if any(row.get("external") for row in selected):
-            raise ValueError("External providers are not part of L2")
+            raise ValueError("External providers are not part of L2/L3")
         rows = []
         if any(row["kind"] in ("python", "control") for row in selected):
             rows.append(("cli", ["cargo", "build", "--locked", "-p", "woodpecker_cli", "--bin", "woodpecker",

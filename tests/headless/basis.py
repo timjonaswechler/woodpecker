@@ -4,7 +4,8 @@ from pathlib import Path
 import time
 import unittest
 
-from tests._support import ROOT, load_config, owned_process, start_server, write_app_config, wait_process_gone
+from tests._support import (ROOT, load_config, owned_process, start_server, write_app_config,
+                            wait_process_gone, file_snapshot, assert_final_files)
 from tests.pointer import layout_target, read_components
 from tests.text import SETTINGS, TEXT_INPUT
 from tests.headless._windows import owned_windows
@@ -47,6 +48,7 @@ class HeadlessBasisTest(unittest.TestCase):
         time.sleep(0.25)
         second = server.call(session_id, {"command": "screenshot.capture", "arguments": {"path": "headless/paused.png"}}, timeout=35)
         self.assertEqual({name: server.read_resource(session_id, name) for name in types}, before)
+        stable_images = {name: (root / "headless" / name).read_bytes() for name in ("a.png", "paused.png")}
         self.assertEqual((root / "headless/a.png").read_bytes(), (root / "headless/paused.png").read_bytes())
         with Image.open(root / "headless/a.png") as image:
             self.assertEqual(image.mode, "RGB")
@@ -70,6 +72,7 @@ class HeadlessBasisTest(unittest.TestCase):
         self.assertEqual(interaction["values"][legacy], "Pressed", "Legacy and widget UI must both see the real image pointer")
         self.assertEqual(server.read_resource(session_id, "test_app::player::camera::ViewState")["mode"], "Map")
         server.call(session_id, {"command": "screenshot.capture", "arguments": {"path": "headless/map.png"}}, timeout=35)
+        stable_images["map.png"] = (root / "headless/map.png").read_bytes()
         self.assertNotEqual((root / "headless/a.png").read_bytes(), (root / "headless/map.png").read_bytes())
         server.call(session_id, {"command": "input.pointer.release", "arguments": {"button": "left"}})
         tick()
@@ -84,6 +87,7 @@ class HeadlessBasisTest(unittest.TestCase):
                 tick()
         seed = server.read_resource(session_id, SETTINGS)
         server.call(session_id, {"command": "screenshot.capture", "arguments": {"path": "headless/notes-before.png"}}, timeout=35)
+        stable_images["notes-before.png"] = (root / "headless/notes-before.png").read_bytes()
         text = "Grüße 🦉\nCafe\u0301 – 東京"
         server.call(session_id, {"command": "input.text.input", "arguments": {"text": text}})
         self.assertEqual(server.read_resource(session_id, SETTINGS), seed)
@@ -91,6 +95,7 @@ class HeadlessBasisTest(unittest.TestCase):
         tick()
         self.assertEqual(server.read_resource(session_id, SETTINGS), {**seed, "notes": text})
         server.call(session_id, {"command": "screenshot.capture", "arguments": {"path": "headless/notes.png"}}, timeout=35)
+        stable_images["notes.png"] = (root / "headless/notes.png").read_bytes()
         node = "bevy_ui::ui_node::ComputedNode"
         transform = "bevy_ui::ui_transform::UiGlobalTransform"
         layout, = [row for row in read_components(server, session_id, [TEXT_INPUT, node, transform], [node, transform])
@@ -108,6 +113,7 @@ class HeadlessBasisTest(unittest.TestCase):
         tick()
         self.assertTrue(server.read_resource(session_id, "test_app::performance::Metrics")["overlay"])
         server.call(session_id, {"command": "screenshot.capture", "arguments": {"path": "headless/overlay.png"}}, timeout=35)
+        stable_images["overlay.png"] = (root / "headless/overlay.png").read_bytes()
         with Image.open(root / "headless/notes.png") as a, Image.open(root / "headless/overlay.png") as b:
             overlay_changed = sum(x != y for x, y in zip(a.crop((856, 658, 1416, 790)).getdata(), b.crop((856, 658, 1416, 790)).getdata()))
         self.assertGreater(overlay_changed, 1000, "The existing GPU overlay must draw on the image target")
@@ -119,6 +125,11 @@ class HeadlessBasisTest(unittest.TestCase):
         server.record(["observation", "real-clock-live-after-counted-ticks"], before=before[types[2]], after=real_after)
         server.record(["observation", "image-overlay"], changed_pixels=overlay_changed, action_ticks=2)
         self.assertEqual(owned_windows(identity["pid"]), [])
+        expected = {".": ("directory",), **{name: ("file", content) for name, content in stable_images.items()}}
+        self.assertEqual(file_snapshot(root / "headless"), expected, "Images changed after their original capture/oracles")
+        self.assertEqual(set(expected), {".", "a.png", "paused.png", "map.png", "notes-before.png", "notes.png", "overlay.png"})
+        self.assertTrue(all(kind[0] == ("directory" if name == "." else "file") for name, kind in expected.items()))
         server.cli("server", "stop")
         self.assertEqual(server.process.wait(timeout=5), 0)
         wait_process_gone(identity)
+        assert_final_files(self, server, {root / "headless": expected})

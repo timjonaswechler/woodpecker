@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import signal
+import stat
 import subprocess
 import tempfile
 import time
@@ -427,19 +428,31 @@ def start_server(test, label, *, expected_exit_code=0, env=None, activity_bytes=
     return server
 
 
-def owned_process(server, root):
+def owned_process(server, root, *, exclude=(), arguments=()):
     """Observe a live test_app descendant and its separate group before any stop.
 
     Query only. The returned identity is never a license to signal a reused PID.
     Registered identities are also checked after server cleanup on assertion failure.
+    Existing distinct, whitespace-free launch arguments can disambiguate a real
+    A/B pair without adding diagnostics flags or serializing its original startup.
     """
+    if any(not isinstance(argument, str) or not argument or any(c.isspace() for c in argument)
+           for argument in arguments):
+        raise ValueError("PID observation requires exact whitespace-free argument tokens")
+    if any(identity not in server.owned_processes for identity in exclude):
+        raise AssertionError("Only this server's already registered owned identities may be excluded")
+    excluded = {identity["pid"] for identity in exclude}
     if root is None:
         # Read-only fixture ownership when the original profile has no diagnostic
         # probe. Never enable ReportProbe just to obtain a PID.
         snapshot = _process_snapshot()
         candidates = []
         for candidate, (_, _, command) in snapshot.items():
-            if "/test_app " not in command + " ":
+            if candidate in excluded or "/test_app " not in command + " ":
+                continue
+            tokens = command.split()
+            if arguments and not any(tokens[index:index + len(arguments)] == list(arguments)
+                                     for index in range(len(tokens))):
                 continue
             ancestor, seen = candidate, set()
             while ancestor in snapshot and ancestor not in seen:
@@ -453,7 +466,7 @@ def owned_process(server, root):
         pid = candidates[0]
     else:
         pid = json.loads((Path(root) / "process-probe.json").read_text())["pid"]
-    if type(pid) is not int or pid <= 0 or server.process.poll() is not None:
+    if type(pid) is not int or pid <= 0 or pid in excluded or server.process.poll() is not None:
         raise AssertionError("Invalid game probe or server already exited")
     current = pid
     for _ in range(16):
@@ -494,6 +507,38 @@ def wait_process_gone(process, *, timeout=5):
         if time.monotonic() >= deadline:
             raise AssertionError(f"Owned process/group still present: {process}; remaining={present}")
         time.sleep(0.01)
+
+
+def file_snapshot(root):
+    """Exact durable bytes/file set and link targets; never follow symlinks or open FIFOs."""
+    root = Path(root)
+    result = {}
+    def visit(path):
+        name = str(path.relative_to(root))
+        mode = path.lstat().st_mode
+        if stat.S_ISLNK(mode):
+            result[name] = ("symlink", os.readlink(path))
+        elif stat.S_ISREG(mode):
+            result[name] = ("file", path.read_bytes())
+        elif stat.S_ISDIR(mode):
+            result[name] = ("directory",)
+            for child in sorted(path.iterdir()):
+                visit(child)
+        else:
+            raise AssertionError(f"Unexpected special file in durable output: {path}")
+    if root.exists() or root.is_symlink():
+        visit(root)
+    return result
+
+
+def assert_final_files(test, server, snapshots):
+    """Post-wait original-owner oracle, not an Ended/command/worker-result substitute."""
+    test.assertEqual(server.process.returncode, 0, "Successful actual server join required")
+    test.assertTrue(server.owned_processes, "Observe the actual owned app before shutdown")
+    for identity in server.owned_processes:
+        wait_process_gone(identity)
+    for root, expected in snapshots.items():
+        test.assertEqual(file_snapshot(root), expected, f"Durable bytes/file set/symlinks changed after owner join: {root}")
 
 
 def read_tick_probe(root):

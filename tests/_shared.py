@@ -7,7 +7,8 @@ from pathlib import Path
 import time
 import unittest
 
-from tests._support import Server, app_binary, app_configuration, load_config, owned_process, start_server, write_config
+from tests._support import (Server, app_binary, app_configuration, file_snapshot, load_config,
+                            owned_process, start_server, write_config)
 from tests.pointer import MOUSE, TICKS, pointer_states
 
 # Membership is explicit: only cases that accept the same engine/configuration and reset contract.
@@ -41,6 +42,40 @@ class SharedGame:
         self.failed = False
         self.cleanup_error = None
         self.cases = []
+        self.owners = []
+        self.active = None
+        self.closed = False
+        self.cursor = None
+        self.pending = {}
+        self.recording = False
+        self.pace = {"kind": "as_fast_as_possible"}
+        self.input_pending = False
+        self.held_inputs = {}
+        self.files = None
+
+    def _files(self):
+        return SessionGroup._files(self)
+
+    def _boundary(self, test, *, fixture_reset=False, own_phase=False):
+        previous = self.files
+        if own_phase:
+            self.files = None
+        expected_commands = (["tick.warp.start"] * self.preparation_ticks
+                             if not self.cases and self.active is None else None)
+        current = SessionGroup._boundary(self, test, fixture_reset=fixture_reset, expected_commands=expected_commands)
+        test.assertFalse(any(entry[0] == "symlink" for entry in current.values()),
+                         "Input profile has no owned symlinks; refuse before reset")
+        if own_phase and previous is not None:
+            # Gameplay/text/F9 may persist settings, not add files or symlinks.
+            settings = "workspace/config/settings.json"
+            test.assertEqual(set(current), set(previous), "Input phase changed the file set")
+            for path, content in previous.items():
+                if path == settings:
+                    test.assertEqual(current[path][0], "file", "Settings became a symlink")
+                else:
+                    test.assertEqual(current[path], content, f"Input phase changed {path}")
+        self.files = current
+        return current
 
     def configuration(self):
         """Same explicit preparation in both profiles; never modify tests/app.toml."""
@@ -74,6 +109,8 @@ class SharedGame:
             if time.monotonic() >= deadline:
                 raise TimeoutError("Shared game SessionReady deadline")
             time.sleep(0.05)
+        self.detail = detail
+        self.prepared_configuration = config
         self.identity = owned_process(self.server, detail["artifact_dir"])
         deadline = time.monotonic() + 10
         for additional in range(121):
@@ -83,16 +120,21 @@ class SharedGame:
             if load != "Loading" or additional == 120 or time.monotonic() >= deadline:
                 raise RuntimeError(f"Shared game not ready: {load}")
             self.server.call(self.session_id, {"command": "tick.warp.start", "arguments": {"ticks": 1}})
+        self.preparation_ticks = additional
         self.server.record(["preparation", "shared-game-ready"], app_pid=self.identity["pid"],
                            additional_ticks=additional, session_id=self.session_id,
                            headless=self.headless, geometry=config["launch"].get("headless"))
 
     def acquire(self, test, label):
-        if self.failed:
-            raise RuntimeError("Shared game is contaminated; refusing another case")
+        if self.closed or self.failed or self.active is not None:
+            raise RuntimeError("Shared game is closed, contaminated or still active; refusing another case")
         try:
             if self.server is None:
                 self._start()
+            test.assertEqual(self.configuration(), self.prepared_configuration, "Shared input profile changed")
+            # Observe before F9: reset must never conceal queued/unowned work.
+            self._boundary(test)
+            self.active = test
             directory = self.server.artifacts / f"case-{len(self.cases):02}-{label}"
             directory.mkdir()
             server = Server(self.server.process, directory)
@@ -123,9 +165,18 @@ class SharedGame:
                 self.baseline = baseline
             else:
                 test.assertEqual(baseline, self.baseline, "Shared app reset did not restore its original baseline")
-            row = dict(test=test.id(), app_pid=self.identity["pid"], server_pid=self.server.process.pid,
-                       session_id=self.session_id, generation=after["generation"], artifacts=str(directory))
+            self._boundary(test, fixture_reset=True, own_phase=True)
+            row = dict(test=test.id(), app_pid=self.identity["pid"], process_group=self.identity["group"],
+                       server_pid=self.server.process.pid, session_id=self.session_id, generation=after["generation"],
+                       artifacts=str(directory), joined=False, cursor_start=self.cursor,
+                       configuration=self.prepared_configuration,
+                       configuration_sha256=hashlib.sha256(json.dumps(self.prepared_configuration, sort_keys=True).encode()).hexdigest(),
+                       activity_bytes=16 * 1024 * 1024, headless=self.headless)
             self.cases.append(row)
+            self.owners.append(test)
+            self.active = test
+            test.l2_join_pending = True
+            test.addCleanup(self.release, test)
             test.shared_app_observation = row
             test.artifact_dirs = [str(directory), str(self.server.artifacts)]
             server.record(["preparation", "reset-complete"], **row)
@@ -134,14 +185,46 @@ class SharedGame:
             self.failed = True
             raise
 
-    def close(self):
-        if self.cleanup_error is not None:
-            raise RuntimeError(f"Previous shared app cleanup failed: {self.cleanup_error}")
+    def release(self, test):
+        if self.active is not test:
+            raise RuntimeError("Original input owner does not own the active game")
         try:
-            self.owner.stack.close()
+            self._boundary(test, own_phase=True)
+            test.shared_app_observation["cursor_end"] = self.cursor
+            self.active = None
+        except BaseException:
+            self.failed = True
+            raise
+
+    def close(self):
+        if self.closed:
+            if self.cleanup_error is not None:
+                raise RuntimeError(f"Previous shared app cleanup failed: {self.cleanup_error}")
+            return
+        self.closed = True
+        try:
+            try:
+                if self.server is not None:
+                    self.server.cli("server", "stop")
+                    if self.server.process.wait(timeout=5) != 0:
+                        raise AssertionError("Shared game server did not join successfully")
+            finally:
+                # Includes independent absence checks for the registered app PID/group.
+                self.owner.stack.close()
+            if self.failed or self.active is not None:
+                raise RuntimeError("Shared input ownership was contaminated or not released")
+            if self.files is not None and self._files() != self.files:
+                raise AssertionError("Shared input files/symlinks changed after actual owner join")
+            for test in self.owners:
+                test.l2_join_pending = False
+                test.shared_app_observation["joined"] = True
+                self.server.record(["preparation", "owner-joined"], **test.shared_app_observation)
         except BaseException as error:
             self.failed = True
             self.cleanup_error = f"{type(error).__name__}: {error}"
+            for test in self.owners:
+                test.l2_join_error = self.cleanup_error
+                test.shared_app_observation["joined"] = False
             raise
 
 
@@ -189,18 +272,15 @@ class SessionGroup:
     def _files(self):
         root = Path(self.detail["artifact_dir"])
         result = {}
-        for name in ("recordings", "screenshots", "reports", "workspace/config", "workspace/data"):
-            for path in (root / name).rglob("*"):
-                relative = str(path.relative_to(root))
-                if path.is_symlink():
-                    result[relative] = ["symlink", os.readlink(path)]
-                elif path.is_file():
-                    result[relative] = ["file", hashlib.sha256(path.read_bytes()).hexdigest()]
-                elif path.is_dir():
-                    result[relative] = ["directory"]
+        for name in ("recordings", "screenshots", "reports", "workspace"):
+            for relative, entry in file_snapshot(root / name).items():
+                path = name if relative == "." else name + "/" + relative
+                result[path] = (["file", hashlib.sha256(entry[1]).hexdigest()] if entry[0] == "file"
+                                else list(entry))
         return result
 
-    def _boundary(self, test, *, zero=False):
+    def _boundary(self, test, *, zero=False, fixture_reset=False, expected_commands=None):
+        mutating_commands = []
         server, session = self.server, self.session_id
         test.assertIsNone(server.process.poll(), "Lease server exited")
         test.assertEqual(owned_process(server, None), self.identity, "App process identity changed")
@@ -219,6 +299,9 @@ class SessionGroup:
             if kind == "pending":
                 if self.active is None and self.cases and event["command"] != "inspect.query":
                     test.fail("Unowned mutating command between lease phases; queued input is not a world snapshot")
+                test.assertNotIn(event["request_id"], self.pending, "Duplicate lease request")
+                if event["command"] != "inspect.query":
+                    mutating_commands.append(event["command"])
                 self.pending[event["request_id"]] = event["command"]
             elif kind in ("completed", "rejected", "failed"):
                 request = event["request_id"]
@@ -228,7 +311,7 @@ class SessionGroup:
                     if command.startswith("input."):
                         self.input_pending = True
                         device, action = command.rsplit(".", 1)
-                        if action in ("press", "release"):
+                        if action in ("press", "release") and not (fixture_reset and command == "input.keyboard.press"):
                             self.held_inputs[device] = self.held_inputs.get(device, 0) + (1 if action == "press" else -1)
                             test.assertGreaterEqual(self.held_inputs[device], 0, "Unowned input transition")
                     elif command == "tick.warp.start" and event["output"]["executed_ticks"] > 0:
@@ -245,10 +328,16 @@ class SessionGroup:
                 test.assertIn(event["state"], ("Starting", "SessionReady"))
             elif kind == "event" and event["event"]["kind"] in ("recording_failed", "ended", "failure"):
                 test.fail(f"Unexpected terminal/diagnostic event in lease: {event}")
+        if fixture_reset:
+            test.assertEqual(mutating_commands, ["input.keyboard.press", "tick.warp.start"],
+                             "Only the original F9/three-tick preparation may reset fixture input")
+        elif expected_commands is not None:
+            test.assertEqual(mutating_commands, expected_commands, "Foreign work before initial input ownership")
         self.cursor = activity["cursor"]
         test.assertEqual(self.pending, {}, "Open work contaminates the next owner")
         test.assertFalse(self.recording, "Recording must end under its original owner")
-        test.assertEqual(self.pace, self.configuration["tick"]["pace"], "Pace was not restored")
+        configuration = self.configuration() if callable(self.configuration) else self.configuration
+        test.assertEqual(self.pace, configuration["tick"]["pace"], "Pace was not restored")
         test.assertFalse(self.input_pending, "Accepted input transitions/deltas remain unconsumed; no repair tick")
         test.assertFalse(any(self.held_inputs.values()), "Virtual holds remain despite an empty Bevy input snapshot")
         for path in (KEYS, MOUSE):
@@ -259,7 +348,8 @@ class SessionGroup:
         if self.files is not None:
             test.assertEqual(files, self.files, "Files/symlinks changed outside their owner's phase")
         elif not self.cases:
-            test.assertFalse([path for path in files if not path.startswith("workspace/")],
+            test.assertFalse([path for path, value in files.items()
+                              if not path.startswith("workspace/") and value != ["directory"]],
                              "Fresh lease already contains case-owned files/symlinks")
         return files
 

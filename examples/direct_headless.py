@@ -99,8 +99,10 @@ def read_config(path):
             raise AdmissionError("Invalid explicit render/device profile")
         if (not isinstance(value["arguments"], list)
                 or any(arg not in {"--performance-overlay", "--performance-log", "--woodpecker-diagnostics",
-                               "--woodpecker-render-loss-gate"} for arg in value["arguments"])
-                or ("--woodpecker-render-loss-gate" in value["arguments"]
+                               "--woodpecker-render-loss-gate", "--woodpecker-lifecycle-probe",
+                               "--woodpecker-clock-snapshot"} for arg in value["arguments"])
+                or (set(value["arguments"]) & {"--woodpecker-render-loss-gate",
+                        "--woodpecker-lifecycle-probe", "--woodpecker-clock-snapshot"}
                     and "--woodpecker-diagnostics" not in value["arguments"])
                 or not isinstance(value["seed"], str)):
             raise AdmissionError("Unqualified app arguments or seed")

@@ -66,13 +66,13 @@ pub fn install(app: &mut App) {
         }))
         .insert_resource(crate::input::InputMode::Controlled(
             woodpecker::session::VIRTUAL_POINTER_ID,
-        ))
-        .add_plugins(woodpecker::session::Plugin)
-        .add_plugins(
-            woodpecker::session::ThroughputPlugin::default()
-                .with_asset::<StandardMaterial>()
-                .with_asset::<bevy::gizmos::GizmoAsset>(),
-        );
+        ));
+    crate::diagnostics::pre_ready_gate(app, app.world().resource::<SimulationTicks>().ticks);
+    app.add_plugins(woodpecker::session::Plugin).add_plugins(
+        woodpecker::session::ThroughputPlugin::default()
+            .with_asset::<StandardMaterial>()
+            .with_asset::<bevy::gizmos::GizmoAsset>(),
+    );
     crate::diagnostics::install(app);
     if std::env::args().any(|arg| arg == "--woodpecker-diagnostics")
         && std::env::args().any(|arg| arg == "--woodpecker-process-probe")
