@@ -5,12 +5,29 @@ use bevy::prelude::*;
 mod capture;
 #[cfg(feature = "screenshot")]
 mod destination;
+#[cfg(feature = "offscreen")]
+mod observation;
+#[cfg(feature = "offscreen")]
+pub use observation::{CaptureObservation, CapturePhase};
+
+#[cfg(feature = "offscreen")]
+pub(super) fn observe(
+    app: &mut App,
+    observer: impl Fn(CaptureObservation) + Send + Sync + 'static,
+) {
+    observation::install(app, observer);
+}
 
 pub(super) fn install(app: &mut App, root: &std::path::Path) {
     #[cfg(feature = "screenshot")]
     capture::install(app, root);
     #[cfg(not(feature = "screenshot"))]
     let _ = (app, root);
+}
+
+#[cfg(feature = "offscreen")]
+pub(super) fn finish(world: &mut World) -> Vec<Message> {
+    capture::finish(world)
 }
 
 pub(super) fn available(world: &World) -> bool {

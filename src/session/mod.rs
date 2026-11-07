@@ -10,6 +10,8 @@ mod plugin;
 mod screenshot;
 #[cfg(feature = "offscreen")]
 pub use offscreen::OffscreenTarget;
+#[cfg(feature = "offscreen")]
+pub use screenshot::{CaptureObservation, CapturePhase};
 pub mod startup;
 mod throughput;
 mod window;

@@ -42,6 +42,19 @@ pub struct WarpProgress {
 }
 
 impl Plugin {
+    /// Install an application-owned diagnostic observer on image capture.
+    /// Called synchronously on Control (queued readback/termination) or the owned encoder
+    /// (encoding/staged), with original correlation, never as a success/join.
+    /// Observers must not panic or block except for explicitly bounded diagnostic
+    /// faults; they do not extend the capture/publication or host cleanup budgets.
+    #[cfg(feature = "offscreen")]
+    pub fn observe_captures(
+        app: &mut App,
+        observer: impl Fn(super::CaptureObservation) + Send + Sync + 'static,
+    ) {
+        super::screenshot::observe(app, observer);
+    }
+
     /// Read-only observation of accepted capture work, including file writing.
     /// Does not wait, execute schedules, advance clocks or submit a capture.
     pub fn capture_pending(world: &World) -> bool {
@@ -90,6 +103,9 @@ struct Active {
     pace: warp::Pace,
     last_tick: Option<Instant>,
 }
+
+#[cfg(feature = "offscreen")]
+mod pump;
 
 #[derive(ScheduleLabel, Clone, Debug, PartialEq, Eq, Hash)]
 struct Control;
@@ -185,6 +201,8 @@ pub(super) fn install(
     })
     .add_systems(Control, run);
     render::install(app);
+    #[cfg(feature = "offscreen")]
+    pump::install(app);
 }
 
 #[cfg(feature = "screenshot")]
@@ -240,6 +258,13 @@ fn ready(world: &World) {
 }
 
 fn run(world: &mut World) {
+    #[cfg(feature = "offscreen")]
+    pump::with_trackers(world, run_control);
+    #[cfg(not(feature = "offscreen"))]
+    run_control(world);
+}
+
+fn run_control(world: &mut World) {
     world.resource_scope(|world, mut bridge: Mut<Bridge>| {
         let frame_budget = Instant::now();
         loop {
@@ -249,6 +274,9 @@ fn run(world: &mut World) {
                 .and_then(|s| s.error())
             {
                 world.resource::<super::offscreen::Status>().stop();
+                for response in super::screenshot::finish(world) {
+                    let _ = bridge.output.send((response, None));
+                }
                 let (tx, rx) = mpsc::channel();
                 let _ = bridge
                     .output
@@ -350,6 +378,8 @@ fn run(world: &mut World) {
 }
 
 fn run_tick(world: &mut World, bridge: &mut Bridge) {
+    #[cfg(feature = "offscreen")]
+    pump::before_tick(world);
     super::throughput::capture(world);
     bridge.input_gate.capture(world);
     bridge.input_gate.swap_window_events(world);

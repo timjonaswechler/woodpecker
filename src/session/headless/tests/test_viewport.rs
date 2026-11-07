@@ -1,5 +1,8 @@
 use super::*;
 
+#[path = "lifecycle.rs"]
+mod lifecycle;
+
 #[test]
 fn requested_viewport_has_hidpi_geometry_image_identity_and_no_native_handle() {
     use bevy::{asset::AssetApp, camera::NormalizedRenderTarget, window::RawHandleWrapper};
@@ -99,4 +102,5 @@ fn requested_viewport_has_hidpi_geometry_image_identity_and_no_native_handle() {
         }))
         .is_err()
     );
+    lifecycle::run();
 }
