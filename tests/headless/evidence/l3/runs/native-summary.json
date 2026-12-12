@@ -1,0 +1,4301 @@
+{
+  "started_at": "2026-11-07T12:44:41.888782+00:00",
+  "selection": "full-local",
+  "scope": "Native local cases plus control 3.18; headless and real GitHub separate",
+  "artifacts": "target/test-runs/acceptance-lhuewvel",
+  "metadata": {
+    "python": "3.12.7",
+    "commit": "ca579d44c0f55780950414e20f17b2a36e3e9b1c",
+    "dirty": true,
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+    "app_config": {
+      "version": 1,
+      "launch": {
+        "manifest_path": "test_app/Cargo.toml",
+        "package": "test_app",
+        "features": [
+          "automation"
+        ],
+        "arguments": [
+          "--settings-seed",
+          "../tests/settings.json",
+          "--start-unfocused",
+          "--fixed-window",
+          "--scale-factor",
+          "1"
+        ],
+        "target": {
+          "kind": "binary",
+          "name": "test_app"
+        }
+      },
+      "tick": {
+        "pace": {
+          "kind": "as_fast_as_possible"
+        },
+        "clock": {
+          "kind": "fixed",
+          "seconds_per_tick": 0.016666667
+        }
+      },
+      "startup": {
+        "kind": "manual"
+      },
+      "report": {
+        "tracing_errors": false,
+        "output": "reports",
+        "provider": {
+          "kind": "local"
+        }
+      }
+    },
+    "settings_seed": {
+      "sensitivity": 1.0,
+      "speed": 4.5,
+      "fov": 75.0,
+      "show_path": true,
+      "shadows": true,
+      "invert_y": false,
+      "player_name": "Woodpecker-Abnahme",
+      "notes": ""
+    }
+  },
+  "feature_matrix": true,
+  "builds": [
+    {
+      "name": "prepared-artifacts",
+      "status": "Bestanden",
+      "compiled": false
+    }
+  ],
+  "tests": {
+    "tests.cli.command_errors.CommandErrorsTest.test_invalid_json_utf8_and_command_shapes_do_not_send_even_a_valid_prefix": {
+      "kind": "python",
+      "module": "tests.cli.command_errors",
+      "graphics": false,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 0.080634,
+      "artifacts": [
+        "target/test-runs/cli-command-errors-9hrc52hz"
+      ]
+    },
+    "tests.cli.config_errors.ConfigErrorsTest.test_file_and_toml_errors_never_create_a_session_or_invoke_cargo": {
+      "kind": "python",
+      "module": "tests.cli.config_errors",
+      "graphics": false,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 0.448964,
+      "artifacts": [
+        "target/test-runs/cli-config-errors-xb3ybiy7",
+        "target/test-runs/cli-config-server-isoog0g0"
+      ]
+    },
+    "tests.cli.script_pipeline.ScriptPipelineTest.test_pipeline_boundaries_rejection_and_shutdown_keep_full_indexed_results": {
+      "kind": "python",
+      "module": "tests.cli.script_pipeline",
+      "graphics": true,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 1.290266,
+      "artifacts": [
+        "target/test-runs/cli-script-pipeline-6z0mga5u"
+      ]
+    },
+    "tests.cli.script_unknown.ScriptUnknownTest.test_connection_correlation_and_gap_abort_without_losing_known_results_or_retrying": {
+      "kind": "python",
+      "module": "tests.cli.script_unknown",
+      "graphics": false,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 0.485677,
+      "artifacts": [
+        "target/test-runs/script-drop-submit-33mjcj_1",
+        "target/test-runs/script-wrong-submit-call-p3eohumr",
+        "target/test-runs/script-wrong-poll-call-bg78kfjb",
+        "target/test-runs/script-gap-4zea9o_x",
+        "target/test-runs/script-wrong-command-y5a_kcbl"
+      ]
+    },
+    "tests.cli.script_validation.ScriptValidationTest.test_bad_tail_version_and_shutdown_position_reject_the_entire_script": {
+      "kind": "python",
+      "module": "tests.cli.script_validation",
+      "graphics": true,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 1.555458,
+      "artifacts": [
+        "target/test-runs/lease-validation-9p6f4qv_/case-00-script_validation",
+        "target/test-runs/lease-validation-9p6f4qv_"
+      ],
+      "awaiting_join": false,
+      "application": {
+        "test": "tests.cli.script_validation.ScriptValidationTest.test_bad_tail_version_and_shutdown_position_reject_the_entire_script",
+        "profile": "validation",
+        "phase": "zero",
+        "app_pid": 65265,
+        "server_pid": 65194,
+        "session_id": "097b5a050a5fbfc39de6ea7a1e0bb796",
+        "artifacts": "target/test-runs/lease-validation-9p6f4qv_/case-00-script_validation",
+        "configuration": {
+          "version": 1,
+          "launch": {
+            "manifest_path": "test_app/Cargo.toml",
+            "package": "test_app",
+            "features": [
+              "automation"
+            ],
+            "arguments": [
+              "--settings-seed",
+              "../tests/settings.json",
+              "--start-unfocused",
+              "--fixed-window",
+              "--scale-factor",
+              "1"
+            ],
+            "target": {
+              "kind": "binary",
+              "name": "test_app"
+            },
+            "executable": "target/test-products/6c39619c7bcf061f3f07fb08b59fb976739e2716176732cc8474897f9b2ae3e7/test_app"
+          },
+          "tick": {
+            "pace": {
+              "kind": "as_fast_as_possible"
+            },
+            "clock": {
+              "kind": "fixed",
+              "seconds_per_tick": 0.016666667
+            }
+          },
+          "startup": {
+            "kind": "manual"
+          },
+          "report": {
+            "tracing_errors": false,
+            "output": "reports",
+            "provider": {
+              "kind": "local"
+            }
+          }
+        },
+        "configuration_sha256": "6fccfc5669407a7be5c4aa8e1e24c9816e2aac2aa4af8741d44dd8b1eb82d150",
+        "activity_bytes": 4194304,
+        "headless": false,
+        "cursor_start": {
+          "session_id": "097b5a050a5fbfc39de6ea7a1e0bb796",
+          "position": 1
+        },
+        "joined": true,
+        "cursor_end": {
+          "session_id": "097b5a050a5fbfc39de6ea7a1e0bb796",
+          "position": 117
+        },
+        "terminal_phase_complete": true
+      }
+    },
+    "tests.headless.basis.HeadlessBasisTest.test_signalstation_image_ready_capture_and_pause_close_cleanly": {
+      "kind": "python",
+      "module": "tests.headless.basis",
+      "graphics": true,
+      "external": false,
+      "status": "Nicht ausgeführt",
+      "seconds": null,
+      "artifacts": []
+    },
+    "tests.headless.startup.HeadlessStartupTest.test_original_startup_owners_keep_their_readiness_failure_and_tick_contracts": {
+      "kind": "python",
+      "module": "tests.headless.startup",
+      "graphics": true,
+      "external": false,
+      "status": "Nicht ausgeführt",
+      "seconds": null,
+      "artifacts": []
+    },
+    "tests.headless.terminal.HeadlessTerminalTest.test_real_app_device_loss_is_typed_and_its_owned_process_is_reaped": {
+      "kind": "python",
+      "module": "tests.headless.terminal",
+      "graphics": true,
+      "external": false,
+      "status": "Nicht ausgeführt",
+      "seconds": null,
+      "artifacts": []
+    },
+    "tests.inspect.entity_query.EntityQueryTest.test_filters_and_all_listed_projections_exclude_resource_entities_and_preserve_world": {
+      "kind": "python",
+      "module": "tests.inspect.entity_query",
+      "graphics": true,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 0.890358,
+      "artifacts": [
+        "target/test-runs/lease-reflection-6e1kqwnv/case-00-entity_query",
+        "target/test-runs/lease-reflection-6e1kqwnv"
+      ],
+      "awaiting_join": false,
+      "application": {
+        "test": "tests.inspect.entity_query.EntityQueryTest.test_filters_and_all_listed_projections_exclude_resource_entities_and_preserve_world",
+        "profile": "reflection",
+        "phase": "zero",
+        "app_pid": 64892,
+        "server_pid": 64820,
+        "session_id": "193b888a78b796f9a71d4236a04ae6d9",
+        "artifacts": "target/test-runs/lease-reflection-6e1kqwnv/case-00-entity_query",
+        "configuration": {
+          "version": 1,
+          "launch": {
+            "manifest_path": "test_app/Cargo.toml",
+            "package": "test_app",
+            "features": [
+              "automation"
+            ],
+            "arguments": [
+              "--woodpecker-diagnostics",
+              "--woodpecker-reflection",
+              "--settings-seed",
+              "../tests/settings.json",
+              "--start-unfocused",
+              "--fixed-window",
+              "--scale-factor",
+              "1"
+            ],
+            "target": {
+              "kind": "binary",
+              "name": "test_app"
+            },
+            "executable": "target/test-products/6c39619c7bcf061f3f07fb08b59fb976739e2716176732cc8474897f9b2ae3e7/test_app"
+          },
+          "tick": {
+            "pace": {
+              "kind": "as_fast_as_possible"
+            },
+            "clock": {
+              "kind": "fixed",
+              "seconds_per_tick": 0.016666667
+            }
+          },
+          "startup": {
+            "kind": "manual"
+          },
+          "report": {
+            "tracing_errors": false,
+            "output": "reports",
+            "provider": {
+              "kind": "local"
+            }
+          }
+        },
+        "configuration_sha256": "c9bc0e6414cb36624e113d34232f3238e4afc3155a8968a82b843a1870c3360f",
+        "activity_bytes": 4194304,
+        "headless": false,
+        "cursor_start": {
+          "session_id": "193b888a78b796f9a71d4236a04ae6d9",
+          "position": 1
+        },
+        "joined": true,
+        "cursor_end": {
+          "session_id": "193b888a78b796f9a71d4236a04ae6d9",
+          "position": 45
+        }
+      }
+    },
+    "tests.inspect.hierarchy_handles.HierarchyHandlesTest.test_hierarchy_depth_children_order_and_replaced_handles_are_not_retargeted": {
+      "kind": "python",
+      "module": "tests.inspect.hierarchy_handles",
+      "graphics": true,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 1.076517,
+      "artifacts": [
+        "target/test-runs/lease-reflection-6e1kqwnv/case-02-hierarchy_handles",
+        "target/test-runs/lease-reflection-6e1kqwnv"
+      ],
+      "awaiting_join": false,
+      "application": {
+        "test": "tests.inspect.hierarchy_handles.HierarchyHandlesTest.test_hierarchy_depth_children_order_and_replaced_handles_are_not_retargeted",
+        "profile": "reflection",
+        "phase": "hierarchy",
+        "app_pid": 64892,
+        "server_pid": 64820,
+        "session_id": "193b888a78b796f9a71d4236a04ae6d9",
+        "artifacts": "target/test-runs/lease-reflection-6e1kqwnv/case-02-hierarchy_handles",
+        "configuration": {
+          "version": 1,
+          "launch": {
+            "manifest_path": "test_app/Cargo.toml",
+            "package": "test_app",
+            "features": [
+              "automation"
+            ],
+            "arguments": [
+              "--woodpecker-diagnostics",
+              "--woodpecker-reflection",
+              "--settings-seed",
+              "../tests/settings.json",
+              "--start-unfocused",
+              "--fixed-window",
+              "--scale-factor",
+              "1"
+            ],
+            "target": {
+              "kind": "binary",
+              "name": "test_app"
+            },
+            "executable": "target/test-products/6c39619c7bcf061f3f07fb08b59fb976739e2716176732cc8474897f9b2ae3e7/test_app"
+          },
+          "tick": {
+            "pace": {
+              "kind": "as_fast_as_possible"
+            },
+            "clock": {
+              "kind": "fixed",
+              "seconds_per_tick": 0.016666667
+            }
+          },
+          "startup": {
+            "kind": "manual"
+          },
+          "report": {
+            "tracing_errors": false,
+            "output": "reports",
+            "provider": {
+              "kind": "local"
+            }
+          }
+        },
+        "configuration_sha256": "c9bc0e6414cb36624e113d34232f3238e4afc3155a8968a82b843a1870c3360f",
+        "activity_bytes": 4194304,
+        "headless": false,
+        "cursor_start": {
+          "session_id": "193b888a78b796f9a71d4236a04ae6d9",
+          "position": 85
+        },
+        "joined": true,
+        "cursor_end": {
+          "session_id": "193b888a78b796f9a71d4236a04ae6d9",
+          "position": 129
+        }
+      }
+    },
+    "tests.inspect.reflection_values.ReflectionValuesTest.test_reflection_shapes_and_unavailable_reasons_are_lossless_and_explicit": {
+      "kind": "python",
+      "module": "tests.inspect.reflection_values",
+      "graphics": true,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 0.332787,
+      "artifacts": [
+        "target/test-runs/lease-reflection-6e1kqwnv/case-01-reflection_values",
+        "target/test-runs/lease-reflection-6e1kqwnv"
+      ],
+      "awaiting_join": false,
+      "application": {
+        "test": "tests.inspect.reflection_values.ReflectionValuesTest.test_reflection_shapes_and_unavailable_reasons_are_lossless_and_explicit",
+        "profile": "reflection",
+        "phase": "zero",
+        "app_pid": 64892,
+        "server_pid": 64820,
+        "session_id": "193b888a78b796f9a71d4236a04ae6d9",
+        "artifacts": "target/test-runs/lease-reflection-6e1kqwnv/case-01-reflection_values",
+        "configuration": {
+          "version": 1,
+          "launch": {
+            "manifest_path": "test_app/Cargo.toml",
+            "package": "test_app",
+            "features": [
+              "automation"
+            ],
+            "arguments": [
+              "--woodpecker-diagnostics",
+              "--woodpecker-reflection",
+              "--settings-seed",
+              "../tests/settings.json",
+              "--start-unfocused",
+              "--fixed-window",
+              "--scale-factor",
+              "1"
+            ],
+            "target": {
+              "kind": "binary",
+              "name": "test_app"
+            },
+            "executable": "target/test-products/6c39619c7bcf061f3f07fb08b59fb976739e2716176732cc8474897f9b2ae3e7/test_app"
+          },
+          "tick": {
+            "pace": {
+              "kind": "as_fast_as_possible"
+            },
+            "clock": {
+              "kind": "fixed",
+              "seconds_per_tick": 0.016666667
+            }
+          },
+          "startup": {
+            "kind": "manual"
+          },
+          "report": {
+            "tracing_errors": false,
+            "output": "reports",
+            "provider": {
+              "kind": "local"
+            }
+          }
+        },
+        "configuration_sha256": "c9bc0e6414cb36624e113d34232f3238e4afc3155a8968a82b843a1870c3360f",
+        "activity_bytes": 4194304,
+        "headless": false,
+        "cursor_start": {
+          "session_id": "193b888a78b796f9a71d4236a04ae6d9",
+          "position": 51
+        },
+        "joined": true,
+        "cursor_end": {
+          "session_id": "193b888a78b796f9a71d4236a04ae6d9",
+          "position": 79
+        }
+      }
+    },
+    "tests.inspect.resource_metadata.ResourceMetadataTest.test_all_and_type_resource_metadata_are_sorted_and_do_not_serialize_values": {
+      "kind": "python",
+      "module": "tests.inspect.resource_metadata",
+      "graphics": true,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 0.882208,
+      "artifacts": [
+        "target/test-runs/lease-reflection-metadata-mh8j5hh1/case-00-resource_metadata",
+        "target/test-runs/lease-reflection-metadata-mh8j5hh1"
+      ],
+      "awaiting_join": false,
+      "application": {
+        "test": "tests.inspect.resource_metadata.ResourceMetadataTest.test_all_and_type_resource_metadata_are_sorted_and_do_not_serialize_values",
+        "profile": "reflection-metadata",
+        "phase": "zero",
+        "app_pid": 65068,
+        "server_pid": 64997,
+        "session_id": "939364716ab2bbbeb5594a3626933551",
+        "artifacts": "target/test-runs/lease-reflection-metadata-mh8j5hh1/case-00-resource_metadata",
+        "configuration": {
+          "version": 1,
+          "launch": {
+            "manifest_path": "test_app/Cargo.toml",
+            "package": "test_app",
+            "features": [
+              "automation"
+            ],
+            "arguments": [
+              "--woodpecker-diagnostics",
+              "--woodpecker-reflection",
+              "--settings-seed",
+              "../tests/settings.json",
+              "--start-unfocused",
+              "--fixed-window",
+              "--scale-factor",
+              "1"
+            ],
+            "target": {
+              "kind": "binary",
+              "name": "test_app"
+            },
+            "executable": "target/test-products/6c39619c7bcf061f3f07fb08b59fb976739e2716176732cc8474897f9b2ae3e7/test_app"
+          },
+          "tick": {
+            "pace": {
+              "kind": "as_fast_as_possible"
+            },
+            "clock": {
+              "kind": "fixed",
+              "seconds_per_tick": 0.016666667
+            }
+          },
+          "startup": {
+            "kind": "manual"
+          },
+          "report": {
+            "tracing_errors": false,
+            "output": "reports",
+            "provider": {
+              "kind": "local"
+            }
+          }
+        },
+        "configuration_sha256": "c9bc0e6414cb36624e113d34232f3238e4afc3155a8968a82b843a1870c3360f",
+        "activity_bytes": 16777216,
+        "headless": false,
+        "cursor_start": {
+          "session_id": "939364716ab2bbbeb5594a3626933551",
+          "position": 1
+        },
+        "joined": true,
+        "cursor_end": {
+          "session_id": "939364716ab2bbbeb5594a3626933551",
+          "position": 35
+        }
+      }
+    },
+    "tests.inspect.resource_value.ResourceValueTest.test_resource_value_matches_the_settings_seed": {
+      "kind": "python",
+      "module": "tests.inspect.resource_value",
+      "graphics": true,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 0.397063,
+      "artifacts": [
+        "target/test-runs/resource-value-ewau63b8"
+      ]
+    },
+    "tests.keyboard.invalid_transitions.InvalidTransitionsTest.test_invalid_tokens_and_transitions_preserve_queued_held_and_released_state": {
+      "kind": "python",
+      "module": "tests.keyboard.invalid_transitions",
+      "graphics": true,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 4.127855,
+      "artifacts": [
+        "target/test-runs/shared-game-gh34ab6b/case-00-keyboard-invalid-transitions",
+        "target/test-runs/shared-game-gh34ab6b"
+      ],
+      "awaiting_join": false,
+      "application": {
+        "test": "tests.keyboard.invalid_transitions.InvalidTransitionsTest.test_invalid_tokens_and_transitions_preserve_queued_held_and_released_state",
+        "app_pid": 62152,
+        "process_group": 62152,
+        "server_pid": 62081,
+        "session_id": "87945448da83aebe2c9cec8f0f6b76be",
+        "generation": 1,
+        "artifacts": "target/test-runs/shared-game-gh34ab6b/case-00-keyboard-invalid-transitions",
+        "joined": true,
+        "cursor_start": {
+          "session_id": "87945448da83aebe2c9cec8f0f6b76be",
+          "position": 41
+        },
+        "configuration": {
+          "version": 1,
+          "launch": {
+            "manifest_path": "test_app/Cargo.toml",
+            "package": "test_app",
+            "features": [
+              "automation"
+            ],
+            "arguments": [
+              "--settings-seed",
+              "../tests/settings.json",
+              "--start-unfocused",
+              "--fixed-window",
+              "--scale-factor",
+              "1",
+              "--woodpecker-diagnostics",
+              "--woodpecker-process-probe",
+              "--woodpecker-test-fixture"
+            ],
+            "target": {
+              "kind": "binary",
+              "name": "test_app"
+            },
+            "executable": "target/test-products/6c39619c7bcf061f3f07fb08b59fb976739e2716176732cc8474897f9b2ae3e7/test_app"
+          },
+          "tick": {
+            "pace": {
+              "kind": "as_fast_as_possible"
+            },
+            "clock": {
+              "kind": "fixed",
+              "seconds_per_tick": 0.016666667
+            }
+          },
+          "startup": {
+            "kind": "manual"
+          },
+          "report": {
+            "tracing_errors": false,
+            "output": "reports",
+            "provider": {
+              "kind": "local"
+            }
+          }
+        },
+        "configuration_sha256": "ac37e86d7acf65ce1789ef49e6bbba3269d3dcea9310075b1c0c0c151d36718a",
+        "activity_bytes": 16777216,
+        "headless": false,
+        "cursor_end": {
+          "session_id": "87945448da83aebe2c9cec8f0f6b76be",
+          "position": 107
+        }
+      }
+    },
+    "tests.keyboard.movement.KeyboardMovementTest.test_press_hold_and_release_control_player_movement": {
+      "kind": "python",
+      "module": "tests.keyboard.movement",
+      "graphics": true,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 1.228853,
+      "artifacts": [
+        "target/test-runs/shared-game-gh34ab6b/case-01-keyboard-movement",
+        "target/test-runs/shared-game-gh34ab6b"
+      ],
+      "awaiting_join": false,
+      "application": {
+        "test": "tests.keyboard.movement.KeyboardMovementTest.test_press_hold_and_release_control_player_movement",
+        "app_pid": 62152,
+        "process_group": 62152,
+        "server_pid": 62081,
+        "session_id": "87945448da83aebe2c9cec8f0f6b76be",
+        "generation": 2,
+        "artifacts": "target/test-runs/shared-game-gh34ab6b/case-01-keyboard-movement",
+        "joined": true,
+        "cursor_start": {
+          "session_id": "87945448da83aebe2c9cec8f0f6b76be",
+          "position": 145
+        },
+        "configuration": {
+          "version": 1,
+          "launch": {
+            "manifest_path": "test_app/Cargo.toml",
+            "package": "test_app",
+            "features": [
+              "automation"
+            ],
+            "arguments": [
+              "--settings-seed",
+              "../tests/settings.json",
+              "--start-unfocused",
+              "--fixed-window",
+              "--scale-factor",
+              "1",
+              "--woodpecker-diagnostics",
+              "--woodpecker-process-probe",
+              "--woodpecker-test-fixture"
+            ],
+            "target": {
+              "kind": "binary",
+              "name": "test_app"
+            },
+            "executable": "target/test-products/6c39619c7bcf061f3f07fb08b59fb976739e2716176732cc8474897f9b2ae3e7/test_app"
+          },
+          "tick": {
+            "pace": {
+              "kind": "as_fast_as_possible"
+            },
+            "clock": {
+              "kind": "fixed",
+              "seconds_per_tick": 0.016666667
+            }
+          },
+          "startup": {
+            "kind": "manual"
+          },
+          "report": {
+            "tracing_errors": false,
+            "output": "reports",
+            "provider": {
+              "kind": "local"
+            }
+          }
+        },
+        "configuration_sha256": "ac37e86d7acf65ce1789ef49e6bbba3269d3dcea9310075b1c0c0c151d36718a",
+        "activity_bytes": 16777216,
+        "headless": false,
+        "cursor_end": {
+          "session_id": "87945448da83aebe2c9cec8f0f6b76be",
+          "position": 203
+        }
+      }
+    },
+    "tests.keyboard.single_action.SingleActionTest.test_map_toggle_runs_once_while_held_and_again_only_after_repress": {
+      "kind": "python",
+      "module": "tests.keyboard.single_action",
+      "graphics": true,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 1.268886,
+      "artifacts": [
+        "target/test-runs/shared-game-gh34ab6b/case-02-keyboard-single-action",
+        "target/test-runs/shared-game-gh34ab6b"
+      ],
+      "awaiting_join": false,
+      "application": {
+        "test": "tests.keyboard.single_action.SingleActionTest.test_map_toggle_runs_once_while_held_and_again_only_after_repress",
+        "app_pid": 62152,
+        "process_group": 62152,
+        "server_pid": 62081,
+        "session_id": "87945448da83aebe2c9cec8f0f6b76be",
+        "generation": 3,
+        "artifacts": "target/test-runs/shared-game-gh34ab6b/case-02-keyboard-single-action",
+        "joined": true,
+        "cursor_start": {
+          "session_id": "87945448da83aebe2c9cec8f0f6b76be",
+          "position": 241
+        },
+        "configuration": {
+          "version": 1,
+          "launch": {
+            "manifest_path": "test_app/Cargo.toml",
+            "package": "test_app",
+            "features": [
+              "automation"
+            ],
+            "arguments": [
+              "--settings-seed",
+              "../tests/settings.json",
+              "--start-unfocused",
+              "--fixed-window",
+              "--scale-factor",
+              "1",
+              "--woodpecker-diagnostics",
+              "--woodpecker-process-probe",
+              "--woodpecker-test-fixture"
+            ],
+            "target": {
+              "kind": "binary",
+              "name": "test_app"
+            },
+            "executable": "target/test-products/6c39619c7bcf061f3f07fb08b59fb976739e2716176732cc8474897f9b2ae3e7/test_app"
+          },
+          "tick": {
+            "pace": {
+              "kind": "as_fast_as_possible"
+            },
+            "clock": {
+              "kind": "fixed",
+              "seconds_per_tick": 0.016666667
+            }
+          },
+          "startup": {
+            "kind": "manual"
+          },
+          "report": {
+            "tracing_errors": false,
+            "output": "reports",
+            "provider": {
+              "kind": "local"
+            }
+          }
+        },
+        "configuration_sha256": "ac37e86d7acf65ce1789ef49e6bbba3269d3dcea9310075b1c0c0c151d36718a",
+        "activity_bytes": 16777216,
+        "headless": false,
+        "cursor_end": {
+          "session_id": "87945448da83aebe2c9cec8f0f6b76be",
+          "position": 301
+        }
+      }
+    },
+    "tests.pointer.buttons.PointerButtonsTest.test_three_buttons_hold_and_release_independently_on_the_virtual_pointer": {
+      "kind": "python",
+      "module": "tests.pointer.buttons",
+      "graphics": true,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 2.261612,
+      "artifacts": [
+        "target/test-runs/shared-game-gh34ab6b/case-03-pointer-buttons",
+        "target/test-runs/shared-game-gh34ab6b"
+      ],
+      "awaiting_join": false,
+      "application": {
+        "test": "tests.pointer.buttons.PointerButtonsTest.test_three_buttons_hold_and_release_independently_on_the_virtual_pointer",
+        "app_pid": 62152,
+        "process_group": 62152,
+        "server_pid": 62081,
+        "session_id": "87945448da83aebe2c9cec8f0f6b76be",
+        "generation": 4,
+        "artifacts": "target/test-runs/shared-game-gh34ab6b/case-03-pointer-buttons",
+        "joined": true,
+        "cursor_start": {
+          "session_id": "87945448da83aebe2c9cec8f0f6b76be",
+          "position": 339
+        },
+        "configuration": {
+          "version": 1,
+          "launch": {
+            "manifest_path": "test_app/Cargo.toml",
+            "package": "test_app",
+            "features": [
+              "automation"
+            ],
+            "arguments": [
+              "--settings-seed",
+              "../tests/settings.json",
+              "--start-unfocused",
+              "--fixed-window",
+              "--scale-factor",
+              "1",
+              "--woodpecker-diagnostics",
+              "--woodpecker-process-probe",
+              "--woodpecker-test-fixture"
+            ],
+            "target": {
+              "kind": "binary",
+              "name": "test_app"
+            },
+            "executable": "target/test-products/6c39619c7bcf061f3f07fb08b59fb976739e2716176732cc8474897f9b2ae3e7/test_app"
+          },
+          "tick": {
+            "pace": {
+              "kind": "as_fast_as_possible"
+            },
+            "clock": {
+              "kind": "fixed",
+              "seconds_per_tick": 0.016666667
+            }
+          },
+          "startup": {
+            "kind": "manual"
+          },
+          "report": {
+            "tracing_errors": false,
+            "output": "reports",
+            "provider": {
+              "kind": "local"
+            }
+          }
+        },
+        "configuration_sha256": "ac37e86d7acf65ce1789ef49e6bbba3269d3dcea9310075b1c0c0c151d36718a",
+        "activity_bytes": 16777216,
+        "headless": false,
+        "cursor_end": {
+          "session_id": "87945448da83aebe2c9cec8f0f6b76be",
+          "position": 489
+        }
+      }
+    },
+    "tests.pointer.invalid_input.InvalidPointerInputTest.test_bad_positions_buttons_and_transitions_do_not_damage_queued_or_applied_state": {
+      "kind": "python",
+      "module": "tests.pointer.invalid_input",
+      "graphics": true,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 1.79369,
+      "artifacts": [
+        "target/test-runs/shared-game-gh34ab6b/case-04-pointer-invalid-input",
+        "target/test-runs/shared-game-gh34ab6b"
+      ],
+      "awaiting_join": false,
+      "application": {
+        "test": "tests.pointer.invalid_input.InvalidPointerInputTest.test_bad_positions_buttons_and_transitions_do_not_damage_queued_or_applied_state",
+        "app_pid": 62152,
+        "process_group": 62152,
+        "server_pid": 62081,
+        "session_id": "87945448da83aebe2c9cec8f0f6b76be",
+        "generation": 5,
+        "artifacts": "target/test-runs/shared-game-gh34ab6b/case-04-pointer-invalid-input",
+        "joined": true,
+        "cursor_start": {
+          "session_id": "87945448da83aebe2c9cec8f0f6b76be",
+          "position": 527
+        },
+        "configuration": {
+          "version": 1,
+          "launch": {
+            "manifest_path": "test_app/Cargo.toml",
+            "package": "test_app",
+            "features": [
+              "automation"
+            ],
+            "arguments": [
+              "--settings-seed",
+              "../tests/settings.json",
+              "--start-unfocused",
+              "--fixed-window",
+              "--scale-factor",
+              "1",
+              "--woodpecker-diagnostics",
+              "--woodpecker-process-probe",
+              "--woodpecker-test-fixture"
+            ],
+            "target": {
+              "kind": "binary",
+              "name": "test_app"
+            },
+            "executable": "target/test-products/6c39619c7bcf061f3f07fb08b59fb976739e2716176732cc8474897f9b2ae3e7/test_app"
+          },
+          "tick": {
+            "pace": {
+              "kind": "as_fast_as_possible"
+            },
+            "clock": {
+              "kind": "fixed",
+              "seconds_per_tick": 0.016666667
+            }
+          },
+          "startup": {
+            "kind": "manual"
+          },
+          "report": {
+            "tracing_errors": false,
+            "output": "reports",
+            "provider": {
+              "kind": "local"
+            }
+          }
+        },
+        "configuration_sha256": "ac37e86d7acf65ce1789ef49e6bbba3269d3dcea9310075b1c0c0c151d36718a",
+        "activity_bytes": 16777216,
+        "headless": false,
+        "cursor_end": {
+          "session_id": "87945448da83aebe2c9cec8f0f6b76be",
+          "position": 641
+        }
+      }
+    },
+    "tests.pointer.relative_motion.RelativeMotionTest.test_relative_motion_moves_fpv_and_clamps_only_the_virtual_position": {
+      "kind": "python",
+      "module": "tests.pointer.relative_motion",
+      "graphics": true,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 2.87522,
+      "artifacts": [
+        "target/test-runs/shared-game-gh34ab6b/case-05-pointer-relative-motion",
+        "target/test-runs/shared-game-gh34ab6b"
+      ],
+      "awaiting_join": false,
+      "application": {
+        "test": "tests.pointer.relative_motion.RelativeMotionTest.test_relative_motion_moves_fpv_and_clamps_only_the_virtual_position",
+        "app_pid": 62152,
+        "process_group": 62152,
+        "server_pid": 62081,
+        "session_id": "87945448da83aebe2c9cec8f0f6b76be",
+        "generation": 6,
+        "artifacts": "target/test-runs/shared-game-gh34ab6b/case-05-pointer-relative-motion",
+        "joined": true,
+        "cursor_start": {
+          "session_id": "87945448da83aebe2c9cec8f0f6b76be",
+          "position": 679
+        },
+        "configuration": {
+          "version": 1,
+          "launch": {
+            "manifest_path": "test_app/Cargo.toml",
+            "package": "test_app",
+            "features": [
+              "automation"
+            ],
+            "arguments": [
+              "--settings-seed",
+              "../tests/settings.json",
+              "--start-unfocused",
+              "--fixed-window",
+              "--scale-factor",
+              "1",
+              "--woodpecker-diagnostics",
+              "--woodpecker-process-probe",
+              "--woodpecker-test-fixture"
+            ],
+            "target": {
+              "kind": "binary",
+              "name": "test_app"
+            },
+            "executable": "target/test-products/6c39619c7bcf061f3f07fb08b59fb976739e2716176732cc8474897f9b2ae3e7/test_app"
+          },
+          "tick": {
+            "pace": {
+              "kind": "as_fast_as_possible"
+            },
+            "clock": {
+              "kind": "fixed",
+              "seconds_per_tick": 0.016666667
+            }
+          },
+          "startup": {
+            "kind": "manual"
+          },
+          "report": {
+            "tracing_errors": false,
+            "output": "reports",
+            "provider": {
+              "kind": "local"
+            }
+          }
+        },
+        "configuration_sha256": "ac37e86d7acf65ce1789ef49e6bbba3269d3dcea9310075b1c0c0c151d36718a",
+        "activity_bytes": 16777216,
+        "headless": false,
+        "cursor_end": {
+          "session_id": "87945448da83aebe2c9cec8f0f6b76be",
+          "position": 871
+        }
+      }
+    },
+    "tests.pointer.scroll.PointerScrollTest.test_signed_horizontal_vertical_zero_and_batched_scroll_are_line_deltas": {
+      "kind": "python",
+      "module": "tests.pointer.scroll",
+      "graphics": true,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 2.005466,
+      "artifacts": [
+        "target/test-runs/shared-game-gh34ab6b/case-06-pointer-scroll",
+        "target/test-runs/shared-game-gh34ab6b"
+      ],
+      "awaiting_join": false,
+      "application": {
+        "test": "tests.pointer.scroll.PointerScrollTest.test_signed_horizontal_vertical_zero_and_batched_scroll_are_line_deltas",
+        "app_pid": 62152,
+        "process_group": 62152,
+        "server_pid": 62081,
+        "session_id": "87945448da83aebe2c9cec8f0f6b76be",
+        "generation": 7,
+        "artifacts": "target/test-runs/shared-game-gh34ab6b/case-06-pointer-scroll",
+        "joined": true,
+        "cursor_start": {
+          "session_id": "87945448da83aebe2c9cec8f0f6b76be",
+          "position": 909
+        },
+        "configuration": {
+          "version": 1,
+          "launch": {
+            "manifest_path": "test_app/Cargo.toml",
+            "package": "test_app",
+            "features": [
+              "automation"
+            ],
+            "arguments": [
+              "--settings-seed",
+              "../tests/settings.json",
+              "--start-unfocused",
+              "--fixed-window",
+              "--scale-factor",
+              "1",
+              "--woodpecker-diagnostics",
+              "--woodpecker-process-probe",
+              "--woodpecker-test-fixture"
+            ],
+            "target": {
+              "kind": "binary",
+              "name": "test_app"
+            },
+            "executable": "target/test-products/6c39619c7bcf061f3f07fb08b59fb976739e2716176732cc8474897f9b2ae3e7/test_app"
+          },
+          "tick": {
+            "pace": {
+              "kind": "as_fast_as_possible"
+            },
+            "clock": {
+              "kind": "fixed",
+              "seconds_per_tick": 0.016666667
+            }
+          },
+          "startup": {
+            "kind": "manual"
+          },
+          "report": {
+            "tracing_errors": false,
+            "output": "reports",
+            "provider": {
+              "kind": "local"
+            }
+          }
+        },
+        "configuration_sha256": "ac37e86d7acf65ce1789ef49e6bbba3269d3dcea9310075b1c0c0c151d36718a",
+        "activity_bytes": 16777216,
+        "headless": false,
+        "cursor_end": {
+          "session_id": "87945448da83aebe2c9cec8f0f6b76be",
+          "position": 1041
+        }
+      }
+    },
+    "tests.pointer.ui_click.UiClickTest.test_absolute_pointer_picks_the_real_map_button_without_early_effects": {
+      "kind": "python",
+      "module": "tests.pointer.ui_click",
+      "graphics": true,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 1.270753,
+      "artifacts": [
+        "target/test-runs/shared-game-gh34ab6b/case-07-pointer-ui-click",
+        "target/test-runs/shared-game-gh34ab6b"
+      ],
+      "awaiting_join": false,
+      "application": {
+        "test": "tests.pointer.ui_click.UiClickTest.test_absolute_pointer_picks_the_real_map_button_without_early_effects",
+        "app_pid": 62152,
+        "process_group": 62152,
+        "server_pid": 62081,
+        "session_id": "87945448da83aebe2c9cec8f0f6b76be",
+        "generation": 8,
+        "artifacts": "target/test-runs/shared-game-gh34ab6b/case-07-pointer-ui-click",
+        "joined": true,
+        "cursor_start": {
+          "session_id": "87945448da83aebe2c9cec8f0f6b76be",
+          "position": 1079
+        },
+        "configuration": {
+          "version": 1,
+          "launch": {
+            "manifest_path": "test_app/Cargo.toml",
+            "package": "test_app",
+            "features": [
+              "automation"
+            ],
+            "arguments": [
+              "--settings-seed",
+              "../tests/settings.json",
+              "--start-unfocused",
+              "--fixed-window",
+              "--scale-factor",
+              "1",
+              "--woodpecker-diagnostics",
+              "--woodpecker-process-probe",
+              "--woodpecker-test-fixture"
+            ],
+            "target": {
+              "kind": "binary",
+              "name": "test_app"
+            },
+            "executable": "target/test-products/6c39619c7bcf061f3f07fb08b59fb976739e2716176732cc8474897f9b2ae3e7/test_app"
+          },
+          "tick": {
+            "pace": {
+              "kind": "as_fast_as_possible"
+            },
+            "clock": {
+              "kind": "fixed",
+              "seconds_per_tick": 0.016666667
+            }
+          },
+          "startup": {
+            "kind": "manual"
+          },
+          "report": {
+            "tracing_errors": false,
+            "output": "reports",
+            "provider": {
+              "kind": "local"
+            }
+          }
+        },
+        "configuration_sha256": "ac37e86d7acf65ce1789ef49e6bbba3269d3dcea9310075b1c0c0c151d36718a",
+        "activity_bytes": 16777216,
+        "headless": false,
+        "cursor_end": {
+          "session_id": "87945448da83aebe2c9cec8f0f6b76be",
+          "position": 1139
+        }
+      }
+    },
+    "tests.providers.github_live.GithubLiveTest.test_real_provider_creates_one_issue_and_finds_it_on_repeat": {
+      "kind": "python",
+      "module": "tests.providers.github_live",
+      "graphics": true,
+      "external": true,
+      "status": "Nicht ausgeführt",
+      "seconds": null,
+      "artifacts": []
+    },
+    "tests.recording.barriers.RecordingBarriersTest.test_controls_reject_open_work_and_delimit_commands_around_header_and_footer": {
+      "kind": "python",
+      "module": "tests.recording.barriers",
+      "graphics": true,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 0.572548,
+      "artifacts": [
+        "target/test-runs/lease-live-fozj__kk/case-01-barriers",
+        "target/test-runs/lease-live-fozj__kk"
+      ],
+      "awaiting_join": false,
+      "application": {
+        "test": "tests.recording.barriers.RecordingBarriersTest.test_controls_reject_open_work_and_delimit_commands_around_header_and_footer",
+        "profile": "live",
+        "phase": "live",
+        "app_pid": 64545,
+        "server_pid": 64362,
+        "session_id": "ef5732b74c22863ac5fefb78dd20b3e1",
+        "artifacts": "target/test-runs/lease-live-fozj__kk/case-01-barriers",
+        "configuration": {
+          "version": 1,
+          "launch": {
+            "manifest_path": "test_app/Cargo.toml",
+            "package": "test_app",
+            "features": [
+              "automation"
+            ],
+            "arguments": [
+              "--settings-seed",
+              "../tests/settings.json",
+              "--start-unfocused",
+              "--fixed-window",
+              "--scale-factor",
+              "1"
+            ],
+            "target": {
+              "kind": "binary",
+              "name": "test_app"
+            },
+            "executable": "target/test-products/6c39619c7bcf061f3f07fb08b59fb976739e2716176732cc8474897f9b2ae3e7/test_app"
+          },
+          "tick": {
+            "pace": {
+              "kind": "as_fast_as_possible"
+            },
+            "clock": {
+              "kind": "fixed",
+              "seconds_per_tick": 0.016666667
+            }
+          },
+          "startup": {
+            "kind": "manual"
+          },
+          "report": {
+            "tracing_errors": false,
+            "output": "reports",
+            "provider": {
+              "kind": "local"
+            }
+          }
+        },
+        "configuration_sha256": "6fccfc5669407a7be5c4aa8e1e24c9816e2aac2aa4af8741d44dd8b1eb82d150",
+        "activity_bytes": 4194304,
+        "headless": false,
+        "cursor_start": {
+          "session_id": "ef5732b74c22863ac5fefb78dd20b3e1",
+          "position": 49
+        },
+        "joined": true,
+        "cursor_end": {
+          "session_id": "ef5732b74c22863ac5fefb78dd20b3e1",
+          "position": 97
+        }
+      }
+    },
+    "tests.recording.file_contract.RecordingFileContractTest.test_jsonl_has_exact_boundaries_acceptance_order_and_typed_uncut_outcomes": {
+      "kind": "python",
+      "module": "tests.recording.file_contract",
+      "graphics": true,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 1.245316,
+      "artifacts": [
+        "target/test-runs/recording-file-contract-613ayloo"
+      ]
+    },
+    "tests.recording.io_failure.RecordingIoFailureTest.test_start_active_write_and_unexpected_end_failures_keep_their_own_outcomes": {
+      "kind": "python",
+      "module": "tests.recording.io_failure",
+      "graphics": true,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 22.755303,
+      "artifacts": [
+        "target/test-runs/recording-io-controls-w16ui1_4",
+        "target/test-runs/recording-active-io-2o54mfum",
+        "target/test-runs/recording-healthy-end-15qlxbfo",
+        "target/test-runs/recording-failed-end-bb3_m2c4"
+      ]
+    },
+    "tests.repl.commands.ReplCommandsTest.test_help_parse_errors_and_long_and_short_forms_share_the_public_command_contract": {
+      "kind": "python",
+      "module": "tests.repl.commands",
+      "graphics": true,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 2.990533,
+      "artifacts": [
+        "target/test-runs/lease-live-fozj__kk/case-00-commands",
+        "target/test-runs/lease-live-fozj__kk"
+      ],
+      "awaiting_join": false,
+      "application": {
+        "test": "tests.repl.commands.ReplCommandsTest.test_help_parse_errors_and_long_and_short_forms_share_the_public_command_contract",
+        "profile": "live",
+        "phase": "zero-to-live",
+        "app_pid": 64545,
+        "server_pid": 64362,
+        "session_id": "ef5732b74c22863ac5fefb78dd20b3e1",
+        "artifacts": "target/test-runs/lease-live-fozj__kk/case-00-commands",
+        "configuration": {
+          "version": 1,
+          "launch": {
+            "manifest_path": "test_app/Cargo.toml",
+            "package": "test_app",
+            "features": [
+              "automation"
+            ],
+            "arguments": [
+              "--settings-seed",
+              "../tests/settings.json",
+              "--start-unfocused",
+              "--fixed-window",
+              "--scale-factor",
+              "1"
+            ],
+            "target": {
+              "kind": "binary",
+              "name": "test_app"
+            },
+            "executable": "target/test-products/6c39619c7bcf061f3f07fb08b59fb976739e2716176732cc8474897f9b2ae3e7/test_app"
+          },
+          "tick": {
+            "pace": {
+              "kind": "as_fast_as_possible"
+            },
+            "clock": {
+              "kind": "fixed",
+              "seconds_per_tick": 0.016666667
+            }
+          },
+          "startup": {
+            "kind": "manual"
+          },
+          "report": {
+            "tracing_errors": false,
+            "output": "reports",
+            "provider": {
+              "kind": "local"
+            }
+          }
+        },
+        "configuration_sha256": "6fccfc5669407a7be5c4aa8e1e24c9816e2aac2aa4af8741d44dd8b1eb82d150",
+        "activity_bytes": 4194304,
+        "headless": false,
+        "cursor_start": {
+          "session_id": "ef5732b74c22863ac5fefb78dd20b3e1",
+          "position": 1
+        },
+        "joined": true,
+        "cursor_end": {
+          "session_id": "ef5732b74c22863ac5fefb78dd20b3e1",
+          "position": 45
+        }
+      }
+    },
+    "tests.repl.disconnect.ReplDisconnectTest.test_client_exit_keeps_work_but_shutdown_ends_session_and_technical_end_errors": {
+      "kind": "python",
+      "module": "tests.repl.disconnect",
+      "graphics": true,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 18.559464,
+      "artifacts": [
+        "target/test-runs/repl-disconnect-sbwmde4x",
+        "target/test-runs/repl-end-fixture-dhkcksll",
+        "target/test-runs/repl-technical-end-jezpgybt"
+      ]
+    },
+    "tests.repl.terminal.ReplTerminalTest.test_pending_work_unicode_editing_and_normal_and_error_exits_restore_the_pty": {
+      "kind": "python",
+      "module": "tests.repl.terminal",
+      "graphics": true,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 2.010979,
+      "artifacts": [
+        "target/test-runs/repl-terminal-ospds6yz"
+      ]
+    },
+    "tests.replay.blocked.BlockedReplayTest.test_new_protocol_failure_blocks_tail_but_historical_failure_does_not_predict_new_outcomes": {
+      "kind": "python",
+      "module": "tests.replay.blocked",
+      "graphics": false,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 0.992992,
+      "artifacts": [
+        "target/test-runs/replay-blocked-fixture-c361f1r3",
+        "target/test-runs/replay-blocked-bad-output-0tuu8mkc",
+        "target/test-runs/replay-blocked-replay-ok-4efpmpdv"
+      ]
+    },
+    "tests.replay.exclusivity.ReplayExclusivityTest.test_external_work_cannot_enter_the_plan_or_change_inputs_during_replay": {
+      "kind": "python",
+      "module": "tests.replay.exclusivity",
+      "graphics": true,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 1.008219,
+      "artifacts": [
+        "target/test-runs/replay-exclusivity-vtmtpafh"
+      ]
+    },
+    "tests.replay.invalid_recording.InvalidRecordingTest.test_invalid_files_paths_and_symlinks_never_execute_a_valid_looking_prefix": {
+      "kind": "python",
+      "module": "tests.replay.invalid_recording",
+      "graphics": true,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 3.788905,
+      "artifacts": [
+        "target/test-runs/lease-validation-9p6f4qv_/case-01-invalid_recording",
+        "target/test-runs/lease-validation-9p6f4qv_"
+      ],
+      "awaiting_join": false,
+      "application": {
+        "test": "tests.replay.invalid_recording.InvalidRecordingTest.test_invalid_files_paths_and_symlinks_never_execute_a_valid_looking_prefix",
+        "profile": "validation",
+        "phase": "zero",
+        "app_pid": 65265,
+        "server_pid": 65194,
+        "session_id": "097b5a050a5fbfc39de6ea7a1e0bb796",
+        "artifacts": "target/test-runs/lease-validation-9p6f4qv_/case-01-invalid_recording",
+        "configuration": {
+          "version": 1,
+          "launch": {
+            "manifest_path": "test_app/Cargo.toml",
+            "package": "test_app",
+            "features": [
+              "automation"
+            ],
+            "arguments": [
+              "--settings-seed",
+              "../tests/settings.json",
+              "--start-unfocused",
+              "--fixed-window",
+              "--scale-factor",
+              "1"
+            ],
+            "target": {
+              "kind": "binary",
+              "name": "test_app"
+            },
+            "executable": "target/test-products/6c39619c7bcf061f3f07fb08b59fb976739e2716176732cc8474897f9b2ae3e7/test_app"
+          },
+          "tick": {
+            "pace": {
+              "kind": "as_fast_as_possible"
+            },
+            "clock": {
+              "kind": "fixed",
+              "seconds_per_tick": 0.016666667
+            }
+          },
+          "startup": {
+            "kind": "manual"
+          },
+          "report": {
+            "tracing_errors": false,
+            "output": "reports",
+            "provider": {
+              "kind": "local"
+            }
+          }
+        },
+        "configuration_sha256": "6fccfc5669407a7be5c4aa8e1e24c9816e2aac2aa4af8741d44dd8b1eb82d150",
+        "activity_bytes": 4194304,
+        "headless": false,
+        "cursor_start": {
+          "session_id": "097b5a050a5fbfc39de6ea7a1e0bb796",
+          "position": 123
+        },
+        "joined": true,
+        "cursor_end": {
+          "session_id": "097b5a050a5fbfc39de6ea7a1e0bb796",
+          "position": 539
+        },
+        "terminal_phase_complete": true
+      }
+    },
+    "tests.replay.recording_roundtrip.RecordingRoundtripTest.test_recording_replays_intermediate_and_final_positions_in_a_fresh_session": {
+      "kind": "python",
+      "module": "tests.replay.recording_roundtrip",
+      "graphics": true,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 2.821608,
+      "artifacts": [
+        "target/test-runs/recording-roundtrip-h_r05k6r"
+      ]
+    },
+    "tests.replay.stop.StopReplayTest.test_stop_drains_the_active_warp_keeps_prefix_and_never_submits_tail": {
+      "kind": "python",
+      "module": "tests.replay.stop",
+      "graphics": true,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 1.300039,
+      "artifacts": [
+        "target/test-runs/replay-stop-4aaqc4s3"
+      ]
+    },
+    "tests.reports.before_ready.BeforeReadyTest.test_markers_bad_handshake_and_exit_before_ready_have_no_report_or_command_context": {
+      "kind": "python",
+      "module": "tests.reports.before_ready",
+      "graphics": false,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 1.545966,
+      "artifacts": [
+        "target/test-runs/report-before-fixture-n6r71_q3",
+        "target/test-runs/before-ready-panic-ssrexdl2",
+        "target/test-runs/before-ready-tracing-96olmpo4",
+        "target/test-runs/before-ready-invalid-28w40hfw",
+        "target/test-runs/before-ready-exit-0-4b1iumd9",
+        "target/test-runs/before-ready-exit-17-8m7intgh"
+      ]
+    },
+    "tests.reports.caught_panic.CaughtPanicTest.test_caught_panics_keep_payload_location_and_backtrace_separate_and_process_alive": {
+      "kind": "python",
+      "module": "tests.reports.caught_panic",
+      "graphics": true,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 4.491028,
+      "artifacts": [
+        "target/test-runs/caught-system-ltz_pxsf",
+        "target/test-runs/caught-task-r3_seuja",
+        "target/test-runs/caught-worker-g4l8srhe",
+        "target/test-runs/caught-any-a7nbi7hm"
+      ]
+    },
+    "tests.reports.invalid_marker.InvalidMarkerTest.test_fragmented_valid_marker_and_invalid_frames_preserve_nonmarker_bytes_through_eof": {
+      "kind": "python",
+      "module": "tests.reports.invalid_marker",
+      "graphics": false,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 2.607926,
+      "artifacts": [
+        "target/test-runs/report-marker-fixture-8t0h8bbg",
+        "target/test-runs/marker-valid-m2wbatbb",
+        "target/test-runs/marker-json-5j2qdm7h",
+        "target/test-runs/marker-checksum-85sjloqk",
+        "target/test-runs/marker-base64-2xjeleyn",
+        "target/test-runs/marker-duplicate-ue487azw",
+        "target/test-runs/marker-missing-l71c0gx0",
+        "target/test-runs/marker-truncated-hp9dhlc1",
+        "target/test-runs/marker-process-payload-iuyajmug"
+      ]
+    },
+    "tests.reports.panic_abort.PanicAbortTest.test_abort_build_reports_panic_once_and_not_process_exit": {
+      "kind": "python",
+      "module": "tests.reports.panic_abort",
+      "graphics": false,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 0.237676,
+      "artifacts": [
+        "target/test-runs/panic-abort-run-obw8c2o8"
+      ]
+    },
+    "tests.reports.panic_exit.PanicExitTest.test_panic_fails_the_tick_and_reports_once_before_process_cleanup": {
+      "kind": "python",
+      "module": "tests.reports.panic_exit",
+      "graphics": true,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 0.474321,
+      "artifacts": [
+        "target/test-runs/panic-exit-z20i12xz"
+      ]
+    },
+    "tests.reports.process_exit.ProcessExitTest.test_unexpected_exit_zero_and_nonzero_are_not_shutdown_or_panic": {
+      "kind": "python",
+      "module": "tests.reports.process_exit",
+      "graphics": true,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 0.853012,
+      "artifacts": [
+        "target/test-runs/process-exit-0-t91elr6s",
+        "target/test-runs/process-exit-17-nxy5h7pv"
+      ]
+    },
+    "tests.reports.slow_provider.SlowProviderTest.test_owned_gh_can_wait_while_game_activity_and_other_clients_progress": {
+      "kind": "python",
+      "module": "tests.reports.slow_provider",
+      "graphics": true,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 1.307751,
+      "artifacts": [
+        "target/test-runs/slow-gh-fixture-1snvmke3",
+        "target/test-runs/slow-provider-pa3ib3nq"
+      ]
+    },
+    "tests.reports.tracing_config.TracingConfigTest.test_opt_in_filter_missing_layer_and_handled_error_have_distinct_observation": {
+      "kind": "python",
+      "module": "tests.reports.tracing_config",
+      "graphics": true,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 3.366571,
+      "artifacts": [
+        "target/test-runs/tracing-disabled-vyxlgsqq",
+        "target/test-runs/tracing-filtered-d4hcgndr",
+        "target/test-runs/tracing-enabled-0m5o8_a5",
+        "target/test-runs/tracing-handled-9tmg8rr5",
+        "target/test-runs/tracing-missing-layer-9pvoqei3"
+      ]
+    },
+    "tests.reports.tracing_report.TracingReportTest.test_tracing_error_writes_a_report_and_session_remains_usable": {
+      "kind": "python",
+      "module": "tests.reports.tracing_report",
+      "graphics": true,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 1.059011,
+      "artifacts": [
+        "target/test-runs/tracing-report-prwa7ay8"
+      ]
+    },
+    "tests.screenshot.before_first_tick.ScreenshotBeforeFirstTickTest.test_capture_before_first_tick_preserves_files_time_and_simulation": {
+      "kind": "python",
+      "module": "tests.screenshot.before_first_tick",
+      "graphics": true,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 0.544576,
+      "artifacts": [
+        "target/test-runs/screenshot-before-first-tick-5z6nph3u"
+      ]
+    },
+    "tests.screenshot.capture.ScreenshotCaptureTest.test_capture_contains_the_scene_without_advancing_simulation": {
+      "kind": "python",
+      "module": "tests.screenshot.capture",
+      "graphics": true,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 1.634509,
+      "artifacts": [
+        "target/test-runs/screenshot-capture-g_jihnvi"
+      ]
+    },
+    "tests.screenshot.invalid_path.InvalidScreenshotPathTest.test_bad_paths_and_escaping_symlinks_leave_all_owned_targets_unchanged": {
+      "kind": "python",
+      "module": "tests.screenshot.invalid_path",
+      "graphics": true,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 1.908562,
+      "artifacts": [
+        "target/test-runs/screenshot-invalid-path-7n2xvded"
+      ]
+    },
+    "tests.screenshot.overwrite.ScreenshotOverwriteTest.test_two_captures_report_overwrite_and_replace_existing_bytes_with_valid_png": {
+      "kind": "python",
+      "module": "tests.screenshot.overwrite",
+      "graphics": true,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 1.5926,
+      "artifacts": [
+        "target/test-runs/screenshot-overwrite-7sx9raxk"
+      ]
+    },
+    "tests.session.activity_gap.ActivityGapTest.test_gap_preserves_open_work_and_explicit_cursor_resumes_observation": {
+      "kind": "python",
+      "module": "tests.session.activity_gap",
+      "graphics": true,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 1.290529,
+      "artifacts": [
+        "target/test-runs/activity-gap-pvl44_dh"
+      ]
+    },
+    "tests.session.disconnect.DisconnectTest.test_accepted_warp_progresses_without_clients_and_is_observed_without_resubmission": {
+      "kind": "python",
+      "module": "tests.session.disconnect",
+      "graphics": true,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 6.277096,
+      "artifacts": [
+        "target/test-runs/session-disconnect-2py6b6au"
+      ]
+    },
+    "tests.session.file_isolation.FileIsolationTest.test_editing_settings_writes_only_the_addressed_session_file": {
+      "kind": "python",
+      "module": "tests.session.file_isolation",
+      "graphics": true,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 2.465691,
+      "artifacts": [
+        "target/test-runs/file-isolation-vm_gwvu0"
+      ]
+    },
+    "tests.session.input_isolation.InputIsolationTest.test_keyboard_pointer_and_player_state_do_not_leak_into_the_other_session": {
+      "kind": "python",
+      "module": "tests.session.input_isolation",
+      "graphics": true,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 2.935016,
+      "artifacts": [
+        "target/test-runs/input-isolation-dpj8tml2"
+      ]
+    },
+    "tests.session.invalid_launch_config.InvalidLaunchConfigTest.test_invalid_launch_config_is_rejected_before_session_creation": {
+      "kind": "python",
+      "module": "tests.session.invalid_launch_config",
+      "graphics": false,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 0.123137,
+      "artifacts": [
+        "target/test-runs/invalid-launch-config-8swcq126"
+      ]
+    },
+    "tests.session.invalid_session_id.InvalidSessionIdTest.test_invalid_session_ids_are_rejected_without_stopping_server": {
+      "kind": "python",
+      "module": "tests.session.invalid_session_id",
+      "graphics": false,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 0.05795,
+      "artifacts": [
+        "target/test-runs/invalid-session-id-1tss4w6g"
+      ]
+    },
+    "tests.session.launch_failure.LaunchFailureTest.test_launch_failure_keeps_session_diagnostics_and_server_available": {
+      "kind": "python",
+      "module": "tests.session.launch_failure",
+      "graphics": false,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 0.067196,
+      "artifacts": [
+        "target/test-runs/launch-failure-kvz21udf"
+      ]
+    },
+    "tests.session.local_access.LocalAccessTest.test_remote_bind_and_browser_origin_are_rejected_without_disabling_local_access": {
+      "kind": "python",
+      "module": "tests.session.local_access",
+      "graphics": false,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 0.069636,
+      "artifacts": [
+        "target/test-runs/local-access-bind-76uuhf7c",
+        "target/test-runs/local-access-zwrec3am"
+      ]
+    },
+    "tests.session.protocol_faults.ProtocolFaultsTest.test_bad_handshakes_and_responses_are_never_misreported_as_success": {
+      "kind": "python",
+      "module": "tests.session.protocol_faults",
+      "graphics": false,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 5.488395,
+      "artifacts": [
+        "target/test-runs/protocol-fixture-nfreyvj2",
+        "target/test-runs/protocol-wrong-version-xhupue3y",
+        "target/test-runs/protocol-invalid-capabilities-kfz0n_yg",
+        "target/test-runs/protocol-missing-fixed-clock-ey_ovx5m",
+        "target/test-runs/protocol-missing-engine-startup-n9keul75",
+        "target/test-runs/protocol-missing-headless-wxz0h5rp",
+        "target/test-runs/protocol-wrong-headless-44ec05p7",
+        "target/test-runs/protocol-unrequested-headless-mg9gskkh",
+        "target/test-runs/protocol-headless-no-offscreen-ibjt9unw",
+        "target/test-runs/protocol-headless-no-profile-u1sewj37",
+        "target/test-runs/protocol-headless-wrong-profile-ofqeheon",
+        "target/test-runs/protocol-unrequested-profile-x2068yxu",
+        "target/test-runs/protocol-malformed-known-qfksgqb2",
+        "target/test-runs/protocol-wrong-name-9wsp_8ku",
+        "target/test-runs/protocol-bad-output-9x464p7y",
+        "target/test-runs/protocol-malformed-unassigned-wc6g8svx",
+        "target/test-runs/protocol-unknown-id-uejz0ylb",
+        "target/test-runs/protocol-duplicate-86imkjsx"
+      ]
+    },
+    "tests.session.request_correlation.RequestCorrelationTest.test_request_ids_and_outcomes_stay_with_their_client_and_session": {
+      "kind": "python",
+      "module": "tests.session.request_correlation",
+      "graphics": true,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 1.245982,
+      "artifacts": [
+        "target/test-runs/request-correlation-7pm6sr38"
+      ]
+    },
+    "tests.session.server_lifecycle.ServerLifecycleTest.test_server_starts_lists_sessions_and_stops": {
+      "kind": "python",
+      "module": "tests.session.server_lifecycle",
+      "graphics": false,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 0.044245,
+      "artifacts": [
+        "target/test-runs/server-lifecycle-cznuukkb"
+      ]
+    },
+    "tests.session.session_binding.SessionBindingTest.test_full_id_and_prefix_bind_to_the_same_retained_session": {
+      "kind": "python",
+      "module": "tests.session.session_binding",
+      "graphics": true,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 0.524823,
+      "artifacts": [
+        "target/test-runs/session-binding-wpblcdaw"
+      ]
+    },
+    "tests.session.session_isolation.SessionIsolationTest.test_stopping_one_session_leaves_the_other_ready": {
+      "kind": "python",
+      "module": "tests.session.session_isolation",
+      "graphics": true,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 0.625462,
+      "artifacts": [
+        "target/test-runs/session-isolation-5kc2pr51"
+      ]
+    },
+    "tests.session.session_lifecycle.SessionLifecycleTest.test_session_can_be_created_inspected_and_stopped": {
+      "kind": "python",
+      "module": "tests.session.session_lifecycle",
+      "graphics": true,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 0.448728,
+      "artifacts": [
+        "target/test-runs/session-lifecycle-owlxef6q"
+      ]
+    },
+    "tests.session.unknown_session.UnknownSessionTest.test_unknown_session_is_rejected_without_stopping_server": {
+      "kind": "python",
+      "module": "tests.session.unknown_session",
+      "graphics": false,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 0.05025,
+      "artifacts": [
+        "target/test-runs/unknown-session-x2qrj25x"
+      ]
+    },
+    "tests.shutdown.command.ShutdownCommandTest.test_preconditions_do_not_allocate_shutdown_id_and_final_shutdown_is_terminal": {
+      "kind": "python",
+      "module": "tests.shutdown.command",
+      "graphics": true,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 0.930383,
+      "artifacts": [
+        "target/test-runs/shutdown-command-mzu9pifw"
+      ]
+    },
+    "tests.shutdown.deadline.ShutdownDeadlineTest.test_one_deadline_kills_only_remaining_owned_work_without_claiming_complete_output": {
+      "kind": "python",
+      "module": "tests.shutdown.deadline",
+      "graphics": true,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 13.233033,
+      "artifacts": [
+        "target/test-runs/deadline-fixture-cyc_g5k3",
+        "target/test-runs/server-deadline-vcjlo28j"
+      ]
+    },
+    "tests.shutdown.server_stop.ServerStopTest.test_stopped_slow_session_does_not_block_other_session_or_report_and_admission_closes": {
+      "kind": "python",
+      "module": "tests.shutdown.server_stop",
+      "graphics": true,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 1.426043,
+      "artifacts": [
+        "target/test-runs/server-stop-fixture-fbwb9hax",
+        "target/test-runs/server-stop-multiple-4__8qa20"
+      ]
+    },
+    "tests.shutdown.session_stop.SessionStopTest.test_management_stop_drains_replay_warp_and_recording_without_running_tail": {
+      "kind": "python",
+      "module": "tests.shutdown.session_stop",
+      "graphics": true,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 0.88305,
+      "artifacts": [
+        "target/test-runs/management-session-stop-7cvdcr3d"
+      ]
+    },
+    "tests.shutdown.signals.ShutdownSignalsTest.test_first_interrupt_or_term_drains_second_interrupt_forces_and_kill_is_not_graceful": {
+      "kind": "python",
+      "module": "tests.shutdown.signals",
+      "graphics": true,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 1.928774,
+      "artifacts": [
+        "target/test-runs/shutdown-signal-2-69bxsmcl",
+        "target/test-runs/shutdown-signal-15-b0s2jkmg",
+        "target/test-runs/second-interrupt-fixture-ejxpca_q",
+        "target/test-runs/second-interrupt-0j8bj40r",
+        "target/test-runs/server-sigkill-i5cw17ra"
+      ]
+    },
+    "tests.shutdown.starting.StartingStopTest.test_stopping_a_proven_live_start_reaps_it_without_late_ready_or_report": {
+      "kind": "python",
+      "module": "tests.shutdown.starting",
+      "graphics": false,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 0.422422,
+      "artifacts": [
+        "target/test-runs/stop-starting-fixture-5f66xie5",
+        "target/test-runs/stop-starting-hnak9cmz"
+      ]
+    },
+    "tests.startup.engine_startup.EngineStartupTest.test_engine_startup_reports_ticks_and_then_stays_idle": {
+      "kind": "python",
+      "module": "tests.startup.engine_startup",
+      "graphics": true,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 1.37668,
+      "artifacts": [
+        "target/test-runs/engine-startup-6z3zx_yv"
+      ],
+      "startup_invocations": [
+        "tests.startup.engine_startup.EngineStartupTest.test_engine_startup_reports_ticks_and_then_stays_idle"
+      ]
+    },
+    "tests.startup.invalid_config.InvalidStartupTickConfigTest.test_invalid_startup_and_tick_values_are_rejected_before_launch": {
+      "kind": "python",
+      "module": "tests.startup.invalid_config",
+      "graphics": false,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 0.244802,
+      "artifacts": [
+        "target/test-runs/invalid-startup-tick-guard-l6l0vzco",
+        "target/test-runs/invalid-startup-tick-config-gdxf8tot"
+      ]
+    },
+    "tests.startup.manual_startup.ManualStartupTest.test_manual_startup_stays_at_zero_ticks_and_time": {
+      "kind": "python",
+      "module": "tests.startup.manual_startup",
+      "graphics": true,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 0.713514,
+      "artifacts": [
+        "target/test-runs/manual-startup-tk3fjvy5"
+      ],
+      "startup_invocations": [
+        "tests.startup.manual_startup.ManualStartupTest.test_manual_startup_stays_at_zero_ticks_and_time"
+      ]
+    },
+    "tests.startup.startup_failures.StartupFailuresTest.test_startup_prerequisites_and_budgets_fail_with_their_own_diagnostics": {
+      "kind": "python",
+      "module": "tests.startup.startup_failures",
+      "graphics": true,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 11.745243,
+      "artifacts": [
+        "target/test-runs/startup-failure-missing-scope-wzvydps1",
+        "target/test-runs/startup-failure-pending-eqgwipb9",
+        "target/test-runs/startup-failure-missing-asset-8iny5qel",
+        "target/test-runs/startup-failure-no-camera-fxyjipd9"
+      ],
+      "startup_invocations": [
+        "tests.startup.startup_failures.StartupFailuresTest.test_startup_prerequisites_and_budgets_fail_with_their_own_diagnostics"
+      ]
+    },
+    "tests.text.input_limits.TextInputLimitsTest.test_focus_empty_text_utf8_byte_boundary_and_widget_limit_are_distinct": {
+      "kind": "python",
+      "module": "tests.text.input_limits",
+      "graphics": true,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 2.031332,
+      "artifacts": [
+        "target/test-runs/shared-game-gh34ab6b/case-08-text-input-limits",
+        "target/test-runs/shared-game-gh34ab6b"
+      ],
+      "awaiting_join": false,
+      "application": {
+        "test": "tests.text.input_limits.TextInputLimitsTest.test_focus_empty_text_utf8_byte_boundary_and_widget_limit_are_distinct",
+        "app_pid": 62152,
+        "process_group": 62152,
+        "server_pid": 62081,
+        "session_id": "87945448da83aebe2c9cec8f0f6b76be",
+        "generation": 9,
+        "artifacts": "target/test-runs/shared-game-gh34ab6b/case-08-text-input-limits",
+        "joined": true,
+        "cursor_start": {
+          "session_id": "87945448da83aebe2c9cec8f0f6b76be",
+          "position": 1177
+        },
+        "configuration": {
+          "version": 1,
+          "launch": {
+            "manifest_path": "test_app/Cargo.toml",
+            "package": "test_app",
+            "features": [
+              "automation"
+            ],
+            "arguments": [
+              "--settings-seed",
+              "../tests/settings.json",
+              "--start-unfocused",
+              "--fixed-window",
+              "--scale-factor",
+              "1",
+              "--woodpecker-diagnostics",
+              "--woodpecker-process-probe",
+              "--woodpecker-test-fixture"
+            ],
+            "target": {
+              "kind": "binary",
+              "name": "test_app"
+            },
+            "executable": "target/test-products/6c39619c7bcf061f3f07fb08b59fb976739e2716176732cc8474897f9b2ae3e7/test_app"
+          },
+          "tick": {
+            "pace": {
+              "kind": "as_fast_as_possible"
+            },
+            "clock": {
+              "kind": "fixed",
+              "seconds_per_tick": 0.016666667
+            }
+          },
+          "startup": {
+            "kind": "manual"
+          },
+          "report": {
+            "tracing_errors": false,
+            "output": "reports",
+            "provider": {
+              "kind": "local"
+            }
+          }
+        },
+        "configuration_sha256": "ac37e86d7acf65ce1789ef49e6bbba3269d3dcea9310075b1c0c0c151d36718a",
+        "activity_bytes": 16777216,
+        "headless": false,
+        "cursor_end": {
+          "session_id": "87945448da83aebe2c9cec8f0f6b76be",
+          "position": 1305
+        }
+      }
+    },
+    "tests.text.unicode_input.UnicodeInputTest.test_unicode_and_newlines_reach_pointer_focused_notes_only_after_ticks": {
+      "kind": "python",
+      "module": "tests.text.unicode_input",
+      "graphics": true,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 1.498445,
+      "artifacts": [
+        "target/test-runs/shared-game-gh34ab6b/case-09-text-unicode",
+        "target/test-runs/shared-game-gh34ab6b"
+      ],
+      "awaiting_join": false,
+      "application": {
+        "test": "tests.text.unicode_input.UnicodeInputTest.test_unicode_and_newlines_reach_pointer_focused_notes_only_after_ticks",
+        "app_pid": 62152,
+        "process_group": 62152,
+        "server_pid": 62081,
+        "session_id": "87945448da83aebe2c9cec8f0f6b76be",
+        "generation": 10,
+        "artifacts": "target/test-runs/shared-game-gh34ab6b/case-09-text-unicode",
+        "joined": true,
+        "cursor_start": {
+          "session_id": "87945448da83aebe2c9cec8f0f6b76be",
+          "position": 1343
+        },
+        "configuration": {
+          "version": 1,
+          "launch": {
+            "manifest_path": "test_app/Cargo.toml",
+            "package": "test_app",
+            "features": [
+              "automation"
+            ],
+            "arguments": [
+              "--settings-seed",
+              "../tests/settings.json",
+              "--start-unfocused",
+              "--fixed-window",
+              "--scale-factor",
+              "1",
+              "--woodpecker-diagnostics",
+              "--woodpecker-process-probe",
+              "--woodpecker-test-fixture"
+            ],
+            "target": {
+              "kind": "binary",
+              "name": "test_app"
+            },
+            "executable": "target/test-products/6c39619c7bcf061f3f07fb08b59fb976739e2716176732cc8474897f9b2ae3e7/test_app"
+          },
+          "tick": {
+            "pace": {
+              "kind": "as_fast_as_possible"
+            },
+            "clock": {
+              "kind": "fixed",
+              "seconds_per_tick": 0.016666667
+            }
+          },
+          "startup": {
+            "kind": "manual"
+          },
+          "report": {
+            "tracing_errors": false,
+            "output": "reports",
+            "provider": {
+              "kind": "local"
+            }
+          }
+        },
+        "configuration_sha256": "ac37e86d7acf65ce1789ef49e6bbba3269d3dcea9310075b1c0c0c151d36718a",
+        "activity_bytes": 16777216,
+        "headless": false,
+        "cursor_end": {
+          "session_id": "87945448da83aebe2c9cec8f0f6b76be",
+          "position": 1425
+        }
+      }
+    },
+    "tests.tick.application_clock.ApplicationClockTest.test_application_clock_keeps_its_step_speed_and_pause": {
+      "kind": "python",
+      "module": "tests.tick.application_clock",
+      "graphics": true,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 4.159255,
+      "artifacts": [
+        "target/test-runs/application-clock-steady-64kgqac9",
+        "target/test-runs/application-clock-double-o9fhj6_j",
+        "target/test-runs/application-clock-paused-24rhdl9d"
+      ]
+    },
+    "tests.tick.exact_ticks.ExactTicksTest.test_exact_ticks_advance_fixed_time_only_while_warping": {
+      "kind": "python",
+      "module": "tests.tick.exact_ticks",
+      "graphics": true,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 1.81105,
+      "artifacts": [
+        "target/test-runs/exact-ticks-2g73g1kc"
+      ]
+    },
+    "tests.tick.set_pace.SetPaceTest.test_request_override_and_runtime_pace_change_preserve_fixed_time": {
+      "kind": "python",
+      "module": "tests.tick.set_pace",
+      "graphics": true,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 9.342798,
+      "artifacts": [
+        "target/test-runs/set-pace-jjbhqszg"
+      ]
+    },
+    "tests.tick.stop_warp.StopWarpTest.test_stop_finishes_active_warps_and_freezes_simulation": {
+      "kind": "python",
+      "module": "tests.tick.stop_warp",
+      "graphics": true,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 1.763259,
+      "artifacts": [
+        "target/test-runs/stop-warp-2wdcu6z9"
+      ]
+    },
+    "tests.tick.warp_errors.WarpErrorsTest.test_invalid_work_preserves_active_warp_and_idle_stop_is_noop": {
+      "kind": "python",
+      "module": "tests.tick.warp_errors",
+      "graphics": true,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 1.896603,
+      "artifacts": [
+        "target/test-runs/warp-errors-qaicz3bl"
+      ]
+    },
+    "rust::event_overflow": {
+      "kind": "rust",
+      "target": "contracts",
+      "case": "event_overflow",
+      "source": "tests/rust/test_event_overflow.rs",
+      "function": "event_overflow_contract",
+      "graphics": true,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 0.397056,
+      "artifacts": [
+        "target/test-runs/rust-event-overflow-65987-1794055542521101000"
+      ],
+      "executable": "target/test-products/a9a371262ae85a3ef462d9d0b3889da9efbf81894c084bc28b934d21dd67e0d0/contracts-f4e327d1a37a678c",
+      "rust_name": "event_overflow::event_overflow_contract",
+      "log": "target/test-runs/acceptance-lhuewvel/rust-49.log"
+    },
+    "rust::github_provider": {
+      "kind": "rust",
+      "target": "contracts",
+      "case": "github_provider",
+      "source": "tests/rust/test_github_provider.rs",
+      "function": "github_provider_contract",
+      "graphics": true,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 1.033551,
+      "artifacts": [
+        "target/test-runs/rust-github-provider-66079-1794055542918940000"
+      ],
+      "executable": "target/test-products/a9a371262ae85a3ef462d9d0b3889da9efbf81894c084bc28b934d21dd67e0d0/contracts-f4e327d1a37a678c",
+      "rust_name": "github_provider::github_provider_contract",
+      "log": "target/test-runs/acceptance-lhuewvel/rust-50.log"
+    },
+    "rust::handle_encoding": {
+      "kind": "rust",
+      "target": "contracts",
+      "case": "handle_encoding",
+      "source": "tests/rust/test_handle_encoding.rs",
+      "function": "handle_encoding_contract",
+      "graphics": false,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 0.042654,
+      "artifacts": [],
+      "executable": "target/test-products/a9a371262ae85a3ef462d9d0b3889da9efbf81894c084bc28b934d21dd67e0d0/contracts-f4e327d1a37a678c",
+      "rust_name": "handle_encoding::handle_encoding_contract",
+      "log": "target/test-runs/acceptance-lhuewvel/rust-14.log"
+    },
+    "rust::history": {
+      "kind": "rust",
+      "target": "contracts",
+      "case": "history",
+      "source": "tests/rust/test_history.rs",
+      "function": "history_contract",
+      "graphics": true,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 1.682676,
+      "artifacts": [
+        "target/test-runs/rust-history-66168-1794055543950804000"
+      ],
+      "executable": "target/test-products/a9a371262ae85a3ef462d9d0b3889da9efbf81894c084bc28b934d21dd67e0d0/contracts-f4e327d1a37a678c",
+      "rust_name": "history::history_contract",
+      "log": "target/test-runs/acceptance-lhuewvel/rust-51.log"
+    },
+    "rust::local_provider": {
+      "kind": "rust",
+      "target": "contracts",
+      "case": "local_provider",
+      "source": "tests/rust/test_local_provider.rs",
+      "function": "local_provider_contract",
+      "graphics": true,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 0.404962,
+      "artifacts": [
+        "target/test-runs/rust-local-provider-66240-1794055545634856000"
+      ],
+      "executable": "target/test-products/a9a371262ae85a3ef462d9d0b3889da9efbf81894c084bc28b934d21dd67e0d0/contracts-f4e327d1a37a678c",
+      "rust_name": "local_provider::local_provider_contract",
+      "log": "target/test-runs/acceptance-lhuewvel/rust-52.log"
+    },
+    "rust::pending_drop": {
+      "kind": "rust",
+      "target": "contracts",
+      "case": "pending_drop",
+      "source": "tests/rust/test_pending_drop.rs",
+      "function": "pending_drop_contract",
+      "graphics": true,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 6.140649,
+      "artifacts": [
+        "target/test-runs/rust-pending-drop-66310-1794055546040382000"
+      ],
+      "executable": "target/test-products/a9a371262ae85a3ef462d9d0b3889da9efbf81894c084bc28b934d21dd67e0d0/contracts-f4e327d1a37a678c",
+      "rust_name": "pending_drop::pending_drop_contract",
+      "log": "target/test-runs/acceptance-lhuewvel/rust-53.log"
+    },
+    "rust::pending_ownership": {
+      "kind": "rust",
+      "target": "contracts",
+      "case": "pending_ownership",
+      "source": "tests/rust/test_pending_ownership.rs",
+      "function": "pending_ownership_contract",
+      "graphics": true,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 1.416569,
+      "artifacts": [
+        "target/test-runs/rust-pending-ownership-66409-1794055552182284000"
+      ],
+      "executable": "target/test-products/a9a371262ae85a3ef462d9d0b3889da9efbf81894c084bc28b934d21dd67e0d0/contracts-f4e327d1a37a678c",
+      "rust_name": "pending_ownership::pending_ownership_contract",
+      "log": "target/test-runs/acceptance-lhuewvel/rust-54.log"
+    },
+    "rust::report_signature": {
+      "kind": "rust",
+      "target": "contracts",
+      "case": "report_signature",
+      "source": "tests/rust/test_report_signature.rs",
+      "function": "report_signature_contract",
+      "graphics": true,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 0.350824,
+      "artifacts": [
+        "target/test-runs/rust-report-signature-66551-1794055553599582000"
+      ],
+      "executable": "target/test-products/a9a371262ae85a3ef462d9d0b3889da9efbf81894c084bc28b934d21dd67e0d0/contracts-f4e327d1a37a678c",
+      "rust_name": "report_signature::report_signature_contract",
+      "log": "target/test-runs/acceptance-lhuewvel/rust-55.log"
+    },
+    "rust::report_snapshot": {
+      "kind": "rust",
+      "target": "contracts",
+      "case": "report_snapshot",
+      "source": "tests/rust/test_report_snapshot.rs",
+      "function": "report_snapshot_contract",
+      "graphics": true,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 26.385901,
+      "artifacts": [
+        "target/test-runs/rust-report-snapshot-66621-1794055553947986000"
+      ],
+      "executable": "target/test-products/a9a371262ae85a3ef462d9d0b3889da9efbf81894c084bc28b934d21dd67e0d0/contracts-f4e327d1a37a678c",
+      "rust_name": "report_snapshot::report_snapshot_contract",
+      "log": "target/test-runs/acceptance-lhuewvel/rust-56.log"
+    },
+    "rust::session_shutdown": {
+      "kind": "rust",
+      "target": "contracts",
+      "case": "session_shutdown",
+      "source": "tests/rust/test_session_shutdown.rs",
+      "function": "session_shutdown_contract",
+      "graphics": true,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 0.77146,
+      "artifacts": [
+        "target/test-runs/rust-session-shutdown-67464-1794055580335493000"
+      ],
+      "executable": "target/test-products/a9a371262ae85a3ef462d9d0b3889da9efbf81894c084bc28b934d21dd67e0d0/contracts-f4e327d1a37a678c",
+      "rust_name": "session_shutdown::session_shutdown_contract",
+      "log": "target/test-runs/acceptance-lhuewvel/rust-57.log"
+    },
+    "internal::report_completion_joins_all_jobs_before_server_done": {
+      "kind": "internal",
+      "function": "report_completion_joins_all_jobs_before_server_done",
+      "source": "src/server/tests/test_report_completion.rs",
+      "graphics": false,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 0.131431,
+      "artifacts": [
+        "target/test-runs/internal-report-completion-submitted-59095-0",
+        "target/test-runs/internal-report-completion-interrupted-59095-1",
+        "target/test-runs/internal-report-completion-panic-59095-2"
+      ],
+      "executable": "target/test-products/bea02d2cf9fe4ad28583b37e7ce5618725860514a12cb35e9752dbb04a28b0e9/woodpecker-4ab15fa1dc7b40fe",
+      "rust_name": "server::entry::test_report_completion::report_completion_joins_all_jobs_before_server_done",
+      "log": "target/test-runs/acceptance-lhuewvel/rust-08.log"
+    },
+    "internal::session_identity_collisions_preserve_roots_and_reject_ambiguous_prefixes": {
+      "kind": "internal",
+      "function": "session_identity_collisions_preserve_roots_and_reject_ambiguous_prefixes",
+      "source": "src/server/tests/test_session_identity.rs",
+      "graphics": false,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 0.075232,
+      "artifacts": [
+        "target/test-runs/internal-session-identity-59101-0"
+      ],
+      "executable": "target/test-products/bea02d2cf9fe4ad28583b37e7ce5618725860514a12cb35e9752dbb04a28b0e9/woodpecker-4ab15fa1dc7b40fe",
+      "rust_name": "server::test_session_identity::session_identity_collisions_preserve_roots_and_reject_ambiguous_prefixes",
+      "log": "target/test-runs/acceptance-lhuewvel/rust-11.log"
+    },
+    "internal::exhausted_ids_never_admit_work_or_lose_pending_and_reserved_shutdown": {
+      "kind": "internal",
+      "function": "exhausted_ids_never_admit_work_or_lose_pending_and_reserved_shutdown",
+      "source": "src/session/coordinator/tests/test_request_id_exhaustion.rs",
+      "graphics": false,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 0.186707,
+      "artifacts": [
+        "target/test-runs/internal-request-ids-external-59071-0",
+        "target/test-runs/internal-request-ids-internal-replay-59071-1"
+      ],
+      "executable": "target/test-products/bea02d2cf9fe4ad28583b37e7ce5618725860514a12cb35e9752dbb04a28b0e9/woodpecker-4ab15fa1dc7b40fe",
+      "rust_name": "session::coordinator::test_request_id_exhaustion::exhausted_ids_never_admit_work_or_lose_pending_and_reserved_shutdown",
+      "log": "target/test-runs/acceptance-lhuewvel/rust-01.log"
+    },
+    "internal::requested_viewport_has_hidpi_geometry_image_identity_and_no_native_handle": {
+      "kind": "internal",
+      "function": "requested_viewport_has_hidpi_geometry_image_identity_and_no_native_handle",
+      "source": "src/session/headless/tests/test_viewport.rs",
+      "graphics": false,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 0.07997,
+      "artifacts": [],
+      "executable": "target/test-products/bea02d2cf9fe4ad28583b37e7ce5618725860514a12cb35e9752dbb04a28b0e9/woodpecker-4ab15fa1dc7b40fe",
+      "rust_name": "session::headless::test_viewport::requested_viewport_has_hidpi_geometry_image_identity_and_no_native_handle",
+      "log": "target/test-runs/acceptance-lhuewvel/rust-09.log"
+    },
+    "internal::native_input_cannot_enter_controlled_ticks_or_release_virtual_holds": {
+      "kind": "internal",
+      "function": "native_input_cannot_enter_controlled_ticks_or_release_virtual_holds",
+      "source": "src/session/input/tests/test_native_input.rs",
+      "graphics": false,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 0.049348,
+      "artifacts": [],
+      "executable": "target/test-products/bea02d2cf9fe4ad28583b37e7ce5618725860514a12cb35e9752dbb04a28b0e9/woodpecker-4ab15fa1dc7b40fe",
+      "rust_name": "session::input::test_native_input::native_input_cannot_enter_controlled_ticks_or_release_virtual_holds",
+      "log": "target/test-runs/acceptance-lhuewvel/rust-03.log"
+    },
+    "internal::accepted_text_stays_bound_across_focus_despawn_and_editability_changes": {
+      "kind": "internal",
+      "function": "accepted_text_stays_bound_across_focus_despawn_and_editability_changes",
+      "source": "src/session/input/text/tests/test_target_binding.rs",
+      "graphics": false,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 0.042469,
+      "artifacts": [],
+      "executable": "target/test-products/bea02d2cf9fe4ad28583b37e7ce5618725860514a12cb35e9752dbb04a28b0e9/woodpecker-4ab15fa1dc7b40fe",
+      "rust_name": "session::input::text::test_target_binding::accepted_text_stays_bound_across_focus_despawn_and_editability_changes",
+      "log": "target/test-runs/acceptance-lhuewvel/rust-00.log"
+    },
+    "internal::offscreen_terminal_cut_rejects_deadline_stop_fatal_and_render_unwind": {
+      "kind": "internal",
+      "function": "offscreen_terminal_cut_rejects_deadline_stop_fatal_and_render_unwind",
+      "source": "src/session/offscreen/tests/test_terminal.rs",
+      "graphics": false,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 0.02169,
+      "artifacts": [],
+      "executable": "target/test-products/bea02d2cf9fe4ad28583b37e7ce5618725860514a12cb35e9752dbb04a28b0e9/woodpecker-4ab15fa1dc7b40fe",
+      "rust_name": "session::offscreen::test_terminal::offscreen_terminal_cut_rejects_deadline_stop_fatal_and_render_unwind",
+      "log": "target/test-runs/acceptance-lhuewvel/rust-05.log"
+    },
+    "internal::recording_and_replay_pin_parents_and_reject_swapped_final_entries": {
+      "kind": "internal",
+      "function": "recording_and_replay_pin_parents_and_reject_swapped_final_entries",
+      "source": "src/session/recording/file/tests/test_path_replacement.rs",
+      "graphics": false,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 0.021726,
+      "artifacts": [
+        "target/test-runs/internal-recording-path-swap-59093-0"
+      ],
+      "executable": "target/test-products/bea02d2cf9fe4ad28583b37e7ce5618725860514a12cb35e9752dbb04a28b0e9/woodpecker-4ab15fa1dc7b40fe",
+      "rust_name": "session::recording::file::test_path_replacement::recording_and_replay_pin_parents_and_reject_swapped_final_entries",
+      "log": "target/test-runs/acceptance-lhuewvel/rust-06.log"
+    },
+    "internal::failed_or_expired_readbacks_never_write_or_complete_a_new_request": {
+      "kind": "internal",
+      "function": "failed_or_expired_readbacks_never_write_or_complete_a_new_request",
+      "source": "src/session/screenshot/capture/tests/test_readback_lifecycle.rs",
+      "graphics": false,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 10.064306,
+      "artifacts": [
+        "target/test-runs/internal-readback-59076-0",
+        "target/test-runs/internal-writer-drop-draft-59076-1"
+      ],
+      "executable": "target/test-products/bea02d2cf9fe4ad28583b37e7ce5618725860514a12cb35e9752dbb04a28b0e9/woodpecker-4ab15fa1dc7b40fe",
+      "rust_name": "session::screenshot::capture::test_readback_lifecycle::failed_or_expired_readbacks_never_write_or_complete_a_new_request",
+      "log": "target/test-runs/acceptance-lhuewvel/rust-02.log"
+    },
+    "internal::screenshot_path_replacement_never_reaches_the_outside_sentinel": {
+      "kind": "internal",
+      "function": "screenshot_path_replacement_never_reaches_the_outside_sentinel",
+      "source": "src/session/screenshot/destination/tests/test_path_replacement.rs",
+      "graphics": false,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 0.040011,
+      "artifacts": [
+        "target/test-runs/internal-screenshot-path-swap-59100-0"
+      ],
+      "executable": "target/test-products/bea02d2cf9fe4ad28583b37e7ce5618725860514a12cb35e9752dbb04a28b0e9/woodpecker-4ab15fa1dc7b40fe",
+      "rust_name": "session::screenshot::destination::test_path_replacement::screenshot_path_replacement_never_reaches_the_outside_sentinel",
+      "log": "target/test-runs/acceptance-lhuewvel/rust-10.log"
+    },
+    "internal::terminal_check_after_staging_preserves_existing_file_and_cleans_temporary": {
+      "kind": "internal",
+      "function": "terminal_check_after_staging_preserves_existing_file_and_cleans_temporary",
+      "source": "src/session/screenshot/destination/tests/test_publication_cut.rs",
+      "graphics": false,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 0.037369,
+      "artifacts": [
+        "target/test-runs/internal-screenshot-final-check-59103-0"
+      ],
+      "executable": "target/test-products/bea02d2cf9fe4ad28583b37e7ce5618725860514a12cb35e9752dbb04a28b0e9/woodpecker-4ab15fa1dc7b40fe",
+      "rust_name": "session::screenshot::destination::test_publication_cut::terminal_check_after_staging_preserves_existing_file_and_cleans_temporary",
+      "log": "target/test-runs/acceptance-lhuewvel/rust-12.log"
+    },
+    "internal::native_ready_remains_unchanged_and_render_failure_has_no_request_id": {
+      "kind": "internal",
+      "function": "native_ready_remains_unchanged_and_render_failure_has_no_request_id",
+      "source": "src/session/tests/test_render_protocol.rs",
+      "graphics": false,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 0.026687,
+      "artifacts": [],
+      "executable": "target/test-products/bea02d2cf9fe4ad28583b37e7ce5618725860514a12cb35e9752dbb04a28b0e9/woodpecker-4ab15fa1dc7b40fe",
+      "rust_name": "session::protocol::test_render_protocol::native_ready_remains_unchanged_and_render_failure_has_no_request_id",
+      "log": "target/test-runs/acceptance-lhuewvel/rust-04.log"
+    },
+    "internal::transition_races_obey_real_file_barriers_and_never_release_cancelled_plans": {
+      "kind": "internal",
+      "function": "transition_races_obey_real_file_barriers_and_never_release_cancelled_plans",
+      "source": "src/session/tests/test_transition_races.rs",
+      "graphics": false,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 0.661115,
+      "artifacts": [
+        "target/test-runs/internal-recording-transition-success-59104-0",
+        "target/test-runs/internal-recording-transition-header-failed-59104-1",
+        "target/test-runs/internal-recording-transition-footer-failed-59104-2",
+        "target/test-runs/internal-recording-transition-render-failed-59104-3",
+        "target/test-runs/internal-replay-transition-cancel-success-59104-4",
+        "target/test-runs/internal-replay-transition-cancel-racing-io-error-59104-5",
+        "target/test-runs/internal-replay-transition-error-before-stop-59104-6"
+      ],
+      "executable": "target/test-products/bea02d2cf9fe4ad28583b37e7ce5618725860514a12cb35e9752dbb04a28b0e9/woodpecker-4ab15fa1dc7b40fe",
+      "rust_name": "session::recording::test_transition_races::transition_races_obey_real_file_barriers_and_never_release_cancelled_plans",
+      "log": "target/test-runs/acceptance-lhuewvel/rust-13.log"
+    },
+    "internal::render_asset_messages_survive_tick_aging_without_changing_application_readers": {
+      "kind": "internal",
+      "function": "render_asset_messages_survive_tick_aging_without_changing_application_readers",
+      "source": "src/session/throughput/test_asset_messages.rs",
+      "graphics": false,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 0.022087,
+      "artifacts": [],
+      "executable": "target/test-products/bea02d2cf9fe4ad28583b37e7ce5618725860514a12cb35e9752dbb04a28b0e9/woodpecker-4ab15fa1dc7b40fe",
+      "rust_name": "session::throughput::test_asset_messages::render_asset_messages_survive_tick_aging_without_changing_application_readers",
+      "log": "target/test-runs/acceptance-lhuewvel/rust-07.log"
+    },
+    "control::3.18": {
+      "kind": "control",
+      "module": "tests.inspect.resource_value",
+      "graphics": true,
+      "external": false,
+      "status": "Bestanden",
+      "seconds": 0.411875,
+      "artifacts": [
+        "target/test-runs/resource-value-6q9_na9u"
+      ],
+      "typed_control_confirmed": true
+    }
+  },
+  "preflight": [],
+  "errors": [],
+  "selected": [
+    "internal::accepted_text_stays_bound_across_focus_despawn_and_editability_changes",
+    "internal::exhausted_ids_never_admit_work_or_lose_pending_and_reserved_shutdown",
+    "internal::failed_or_expired_readbacks_never_write_or_complete_a_new_request",
+    "internal::native_input_cannot_enter_controlled_ticks_or_release_virtual_holds",
+    "internal::native_ready_remains_unchanged_and_render_failure_has_no_request_id",
+    "internal::offscreen_terminal_cut_rejects_deadline_stop_fatal_and_render_unwind",
+    "internal::recording_and_replay_pin_parents_and_reject_swapped_final_entries",
+    "internal::render_asset_messages_survive_tick_aging_without_changing_application_readers",
+    "internal::report_completion_joins_all_jobs_before_server_done",
+    "internal::requested_viewport_has_hidpi_geometry_image_identity_and_no_native_handle",
+    "internal::screenshot_path_replacement_never_reaches_the_outside_sentinel",
+    "internal::session_identity_collisions_preserve_roots_and_reject_ambiguous_prefixes",
+    "internal::terminal_check_after_staging_preserves_existing_file_and_cleans_temporary",
+    "internal::transition_races_obey_real_file_barriers_and_never_release_cancelled_plans",
+    "rust::handle_encoding",
+    "tests.cli.config_errors.ConfigErrorsTest.test_file_and_toml_errors_never_create_a_session_or_invoke_cargo",
+    "tests.cli.script_unknown.ScriptUnknownTest.test_connection_correlation_and_gap_abort_without_losing_known_results_or_retrying",
+    "tests.replay.blocked.BlockedReplayTest.test_new_protocol_failure_blocks_tail_but_historical_failure_does_not_predict_new_outcomes",
+    "tests.reports.before_ready.BeforeReadyTest.test_markers_bad_handshake_and_exit_before_ready_have_no_report_or_command_context",
+    "tests.reports.invalid_marker.InvalidMarkerTest.test_fragmented_valid_marker_and_invalid_frames_preserve_nonmarker_bytes_through_eof",
+    "tests.reports.panic_abort.PanicAbortTest.test_abort_build_reports_panic_once_and_not_process_exit",
+    "tests.session.invalid_launch_config.InvalidLaunchConfigTest.test_invalid_launch_config_is_rejected_before_session_creation",
+    "tests.session.invalid_session_id.InvalidSessionIdTest.test_invalid_session_ids_are_rejected_without_stopping_server",
+    "tests.session.launch_failure.LaunchFailureTest.test_launch_failure_keeps_session_diagnostics_and_server_available",
+    "tests.session.local_access.LocalAccessTest.test_remote_bind_and_browser_origin_are_rejected_without_disabling_local_access",
+    "tests.session.protocol_faults.ProtocolFaultsTest.test_bad_handshakes_and_responses_are_never_misreported_as_success",
+    "tests.session.server_lifecycle.ServerLifecycleTest.test_server_starts_lists_sessions_and_stops",
+    "tests.session.unknown_session.UnknownSessionTest.test_unknown_session_is_rejected_without_stopping_server",
+    "tests.shutdown.starting.StartingStopTest.test_stopping_a_proven_live_start_reaps_it_without_late_ready_or_report",
+    "tests.startup.invalid_config.InvalidStartupTickConfigTest.test_invalid_startup_and_tick_values_are_rejected_before_launch",
+    "tests.cli.command_errors.CommandErrorsTest.test_invalid_json_utf8_and_command_shapes_do_not_send_even_a_valid_prefix",
+    "tests.keyboard.invalid_transitions.InvalidTransitionsTest.test_invalid_tokens_and_transitions_preserve_queued_held_and_released_state",
+    "tests.keyboard.movement.KeyboardMovementTest.test_press_hold_and_release_control_player_movement",
+    "tests.keyboard.single_action.SingleActionTest.test_map_toggle_runs_once_while_held_and_again_only_after_repress",
+    "tests.pointer.buttons.PointerButtonsTest.test_three_buttons_hold_and_release_independently_on_the_virtual_pointer",
+    "tests.pointer.invalid_input.InvalidPointerInputTest.test_bad_positions_buttons_and_transitions_do_not_damage_queued_or_applied_state",
+    "tests.pointer.relative_motion.RelativeMotionTest.test_relative_motion_moves_fpv_and_clamps_only_the_virtual_position",
+    "tests.pointer.scroll.PointerScrollTest.test_signed_horizontal_vertical_zero_and_batched_scroll_are_line_deltas",
+    "tests.pointer.ui_click.UiClickTest.test_absolute_pointer_picks_the_real_map_button_without_early_effects",
+    "tests.text.input_limits.TextInputLimitsTest.test_focus_empty_text_utf8_byte_boundary_and_widget_limit_are_distinct",
+    "tests.text.unicode_input.UnicodeInputTest.test_unicode_and_newlines_reach_pointer_focused_notes_only_after_ticks",
+    "tests.repl.commands.ReplCommandsTest.test_help_parse_errors_and_long_and_short_forms_share_the_public_command_contract",
+    "tests.recording.barriers.RecordingBarriersTest.test_controls_reject_open_work_and_delimit_commands_around_header_and_footer",
+    "tests.inspect.entity_query.EntityQueryTest.test_filters_and_all_listed_projections_exclude_resource_entities_and_preserve_world",
+    "tests.inspect.reflection_values.ReflectionValuesTest.test_reflection_shapes_and_unavailable_reasons_are_lossless_and_explicit",
+    "tests.inspect.resource_metadata.ResourceMetadataTest.test_all_and_type_resource_metadata_are_sorted_and_do_not_serialize_values",
+    "tests.inspect.hierarchy_handles.HierarchyHandlesTest.test_hierarchy_depth_children_order_and_replaced_handles_are_not_retargeted",
+    "tests.cli.script_validation.ScriptValidationTest.test_bad_tail_version_and_shutdown_position_reject_the_entire_script",
+    "tests.replay.invalid_recording.InvalidRecordingTest.test_invalid_files_paths_and_symlinks_never_execute_a_valid_looking_prefix",
+    "rust::event_overflow",
+    "rust::github_provider",
+    "rust::history",
+    "rust::local_provider",
+    "rust::pending_drop",
+    "rust::pending_ownership",
+    "rust::report_signature",
+    "rust::report_snapshot",
+    "rust::session_shutdown",
+    "control::3.18",
+    "tests.cli.script_pipeline.ScriptPipelineTest.test_pipeline_boundaries_rejection_and_shutdown_keep_full_indexed_results",
+    "tests.inspect.resource_value.ResourceValueTest.test_resource_value_matches_the_settings_seed",
+    "tests.recording.file_contract.RecordingFileContractTest.test_jsonl_has_exact_boundaries_acceptance_order_and_typed_uncut_outcomes",
+    "tests.recording.io_failure.RecordingIoFailureTest.test_start_active_write_and_unexpected_end_failures_keep_their_own_outcomes",
+    "tests.repl.disconnect.ReplDisconnectTest.test_client_exit_keeps_work_but_shutdown_ends_session_and_technical_end_errors",
+    "tests.repl.terminal.ReplTerminalTest.test_pending_work_unicode_editing_and_normal_and_error_exits_restore_the_pty",
+    "tests.replay.exclusivity.ReplayExclusivityTest.test_external_work_cannot_enter_the_plan_or_change_inputs_during_replay",
+    "tests.replay.recording_roundtrip.RecordingRoundtripTest.test_recording_replays_intermediate_and_final_positions_in_a_fresh_session",
+    "tests.replay.stop.StopReplayTest.test_stop_drains_the_active_warp_keeps_prefix_and_never_submits_tail",
+    "tests.reports.caught_panic.CaughtPanicTest.test_caught_panics_keep_payload_location_and_backtrace_separate_and_process_alive",
+    "tests.reports.panic_exit.PanicExitTest.test_panic_fails_the_tick_and_reports_once_before_process_cleanup",
+    "tests.reports.process_exit.ProcessExitTest.test_unexpected_exit_zero_and_nonzero_are_not_shutdown_or_panic",
+    "tests.reports.slow_provider.SlowProviderTest.test_owned_gh_can_wait_while_game_activity_and_other_clients_progress",
+    "tests.reports.tracing_config.TracingConfigTest.test_opt_in_filter_missing_layer_and_handled_error_have_distinct_observation",
+    "tests.reports.tracing_report.TracingReportTest.test_tracing_error_writes_a_report_and_session_remains_usable",
+    "tests.screenshot.before_first_tick.ScreenshotBeforeFirstTickTest.test_capture_before_first_tick_preserves_files_time_and_simulation",
+    "tests.screenshot.capture.ScreenshotCaptureTest.test_capture_contains_the_scene_without_advancing_simulation",
+    "tests.screenshot.invalid_path.InvalidScreenshotPathTest.test_bad_paths_and_escaping_symlinks_leave_all_owned_targets_unchanged",
+    "tests.screenshot.overwrite.ScreenshotOverwriteTest.test_two_captures_report_overwrite_and_replace_existing_bytes_with_valid_png",
+    "tests.session.activity_gap.ActivityGapTest.test_gap_preserves_open_work_and_explicit_cursor_resumes_observation",
+    "tests.session.disconnect.DisconnectTest.test_accepted_warp_progresses_without_clients_and_is_observed_without_resubmission",
+    "tests.session.file_isolation.FileIsolationTest.test_editing_settings_writes_only_the_addressed_session_file",
+    "tests.session.input_isolation.InputIsolationTest.test_keyboard_pointer_and_player_state_do_not_leak_into_the_other_session",
+    "tests.session.request_correlation.RequestCorrelationTest.test_request_ids_and_outcomes_stay_with_their_client_and_session",
+    "tests.session.session_binding.SessionBindingTest.test_full_id_and_prefix_bind_to_the_same_retained_session",
+    "tests.session.session_isolation.SessionIsolationTest.test_stopping_one_session_leaves_the_other_ready",
+    "tests.session.session_lifecycle.SessionLifecycleTest.test_session_can_be_created_inspected_and_stopped",
+    "tests.shutdown.command.ShutdownCommandTest.test_preconditions_do_not_allocate_shutdown_id_and_final_shutdown_is_terminal",
+    "tests.shutdown.deadline.ShutdownDeadlineTest.test_one_deadline_kills_only_remaining_owned_work_without_claiming_complete_output",
+    "tests.shutdown.server_stop.ServerStopTest.test_stopped_slow_session_does_not_block_other_session_or_report_and_admission_closes",
+    "tests.shutdown.session_stop.SessionStopTest.test_management_stop_drains_replay_warp_and_recording_without_running_tail",
+    "tests.shutdown.signals.ShutdownSignalsTest.test_first_interrupt_or_term_drains_second_interrupt_forces_and_kill_is_not_graceful",
+    "tests.startup.engine_startup.EngineStartupTest.test_engine_startup_reports_ticks_and_then_stays_idle",
+    "tests.startup.manual_startup.ManualStartupTest.test_manual_startup_stays_at_zero_ticks_and_time",
+    "tests.startup.startup_failures.StartupFailuresTest.test_startup_prerequisites_and_budgets_fail_with_their_own_diagnostics",
+    "tests.tick.application_clock.ApplicationClockTest.test_application_clock_keeps_its_step_speed_and_pause",
+    "tests.tick.exact_ticks.ExactTicksTest.test_exact_ticks_advance_fixed_time_only_while_warping",
+    "tests.tick.set_pace.SetPaceTest.test_request_override_and_runtime_pace_change_preserve_fixed_time",
+    "tests.tick.stop_warp.StopWarpTest.test_stop_finishes_active_warps_and_freezes_simulation",
+    "tests.tick.warp_errors.WarpErrorsTest.test_invalid_work_preserves_active_warp_and_idle_stop_is_noop"
+  ],
+  "sdk_session_group": [],
+  "shared_application": [
+    {
+      "test": "tests.keyboard.invalid_transitions.InvalidTransitionsTest.test_invalid_tokens_and_transitions_preserve_queued_held_and_released_state",
+      "app_pid": 62152,
+      "process_group": 62152,
+      "server_pid": 62081,
+      "session_id": "87945448da83aebe2c9cec8f0f6b76be",
+      "generation": 1,
+      "artifacts": "target/test-runs/shared-game-gh34ab6b/case-00-keyboard-invalid-transitions",
+      "joined": true,
+      "cursor_start": {
+        "session_id": "87945448da83aebe2c9cec8f0f6b76be",
+        "position": 41
+      },
+      "configuration": {
+        "version": 1,
+        "launch": {
+          "manifest_path": "test_app/Cargo.toml",
+          "package": "test_app",
+          "features": [
+            "automation"
+          ],
+          "arguments": [
+            "--settings-seed",
+            "../tests/settings.json",
+            "--start-unfocused",
+            "--fixed-window",
+            "--scale-factor",
+            "1",
+            "--woodpecker-diagnostics",
+            "--woodpecker-process-probe",
+            "--woodpecker-test-fixture"
+          ],
+          "target": {
+            "kind": "binary",
+            "name": "test_app"
+          },
+          "executable": "target/test-products/6c39619c7bcf061f3f07fb08b59fb976739e2716176732cc8474897f9b2ae3e7/test_app"
+        },
+        "tick": {
+          "pace": {
+            "kind": "as_fast_as_possible"
+          },
+          "clock": {
+            "kind": "fixed",
+            "seconds_per_tick": 0.016666667
+          }
+        },
+        "startup": {
+          "kind": "manual"
+        },
+        "report": {
+          "tracing_errors": false,
+          "output": "reports",
+          "provider": {
+            "kind": "local"
+          }
+        }
+      },
+      "configuration_sha256": "ac37e86d7acf65ce1789ef49e6bbba3269d3dcea9310075b1c0c0c151d36718a",
+      "activity_bytes": 16777216,
+      "headless": false,
+      "cursor_end": {
+        "session_id": "87945448da83aebe2c9cec8f0f6b76be",
+        "position": 107
+      }
+    },
+    {
+      "test": "tests.keyboard.movement.KeyboardMovementTest.test_press_hold_and_release_control_player_movement",
+      "app_pid": 62152,
+      "process_group": 62152,
+      "server_pid": 62081,
+      "session_id": "87945448da83aebe2c9cec8f0f6b76be",
+      "generation": 2,
+      "artifacts": "target/test-runs/shared-game-gh34ab6b/case-01-keyboard-movement",
+      "joined": true,
+      "cursor_start": {
+        "session_id": "87945448da83aebe2c9cec8f0f6b76be",
+        "position": 145
+      },
+      "configuration": {
+        "version": 1,
+        "launch": {
+          "manifest_path": "test_app/Cargo.toml",
+          "package": "test_app",
+          "features": [
+            "automation"
+          ],
+          "arguments": [
+            "--settings-seed",
+            "../tests/settings.json",
+            "--start-unfocused",
+            "--fixed-window",
+            "--scale-factor",
+            "1",
+            "--woodpecker-diagnostics",
+            "--woodpecker-process-probe",
+            "--woodpecker-test-fixture"
+          ],
+          "target": {
+            "kind": "binary",
+            "name": "test_app"
+          },
+          "executable": "target/test-products/6c39619c7bcf061f3f07fb08b59fb976739e2716176732cc8474897f9b2ae3e7/test_app"
+        },
+        "tick": {
+          "pace": {
+            "kind": "as_fast_as_possible"
+          },
+          "clock": {
+            "kind": "fixed",
+            "seconds_per_tick": 0.016666667
+          }
+        },
+        "startup": {
+          "kind": "manual"
+        },
+        "report": {
+          "tracing_errors": false,
+          "output": "reports",
+          "provider": {
+            "kind": "local"
+          }
+        }
+      },
+      "configuration_sha256": "ac37e86d7acf65ce1789ef49e6bbba3269d3dcea9310075b1c0c0c151d36718a",
+      "activity_bytes": 16777216,
+      "headless": false,
+      "cursor_end": {
+        "session_id": "87945448da83aebe2c9cec8f0f6b76be",
+        "position": 203
+      }
+    },
+    {
+      "test": "tests.keyboard.single_action.SingleActionTest.test_map_toggle_runs_once_while_held_and_again_only_after_repress",
+      "app_pid": 62152,
+      "process_group": 62152,
+      "server_pid": 62081,
+      "session_id": "87945448da83aebe2c9cec8f0f6b76be",
+      "generation": 3,
+      "artifacts": "target/test-runs/shared-game-gh34ab6b/case-02-keyboard-single-action",
+      "joined": true,
+      "cursor_start": {
+        "session_id": "87945448da83aebe2c9cec8f0f6b76be",
+        "position": 241
+      },
+      "configuration": {
+        "version": 1,
+        "launch": {
+          "manifest_path": "test_app/Cargo.toml",
+          "package": "test_app",
+          "features": [
+            "automation"
+          ],
+          "arguments": [
+            "--settings-seed",
+            "../tests/settings.json",
+            "--start-unfocused",
+            "--fixed-window",
+            "--scale-factor",
+            "1",
+            "--woodpecker-diagnostics",
+            "--woodpecker-process-probe",
+            "--woodpecker-test-fixture"
+          ],
+          "target": {
+            "kind": "binary",
+            "name": "test_app"
+          },
+          "executable": "target/test-products/6c39619c7bcf061f3f07fb08b59fb976739e2716176732cc8474897f9b2ae3e7/test_app"
+        },
+        "tick": {
+          "pace": {
+            "kind": "as_fast_as_possible"
+          },
+          "clock": {
+            "kind": "fixed",
+            "seconds_per_tick": 0.016666667
+          }
+        },
+        "startup": {
+          "kind": "manual"
+        },
+        "report": {
+          "tracing_errors": false,
+          "output": "reports",
+          "provider": {
+            "kind": "local"
+          }
+        }
+      },
+      "configuration_sha256": "ac37e86d7acf65ce1789ef49e6bbba3269d3dcea9310075b1c0c0c151d36718a",
+      "activity_bytes": 16777216,
+      "headless": false,
+      "cursor_end": {
+        "session_id": "87945448da83aebe2c9cec8f0f6b76be",
+        "position": 301
+      }
+    },
+    {
+      "test": "tests.pointer.buttons.PointerButtonsTest.test_three_buttons_hold_and_release_independently_on_the_virtual_pointer",
+      "app_pid": 62152,
+      "process_group": 62152,
+      "server_pid": 62081,
+      "session_id": "87945448da83aebe2c9cec8f0f6b76be",
+      "generation": 4,
+      "artifacts": "target/test-runs/shared-game-gh34ab6b/case-03-pointer-buttons",
+      "joined": true,
+      "cursor_start": {
+        "session_id": "87945448da83aebe2c9cec8f0f6b76be",
+        "position": 339
+      },
+      "configuration": {
+        "version": 1,
+        "launch": {
+          "manifest_path": "test_app/Cargo.toml",
+          "package": "test_app",
+          "features": [
+            "automation"
+          ],
+          "arguments": [
+            "--settings-seed",
+            "../tests/settings.json",
+            "--start-unfocused",
+            "--fixed-window",
+            "--scale-factor",
+            "1",
+            "--woodpecker-diagnostics",
+            "--woodpecker-process-probe",
+            "--woodpecker-test-fixture"
+          ],
+          "target": {
+            "kind": "binary",
+            "name": "test_app"
+          },
+          "executable": "target/test-products/6c39619c7bcf061f3f07fb08b59fb976739e2716176732cc8474897f9b2ae3e7/test_app"
+        },
+        "tick": {
+          "pace": {
+            "kind": "as_fast_as_possible"
+          },
+          "clock": {
+            "kind": "fixed",
+            "seconds_per_tick": 0.016666667
+          }
+        },
+        "startup": {
+          "kind": "manual"
+        },
+        "report": {
+          "tracing_errors": false,
+          "output": "reports",
+          "provider": {
+            "kind": "local"
+          }
+        }
+      },
+      "configuration_sha256": "ac37e86d7acf65ce1789ef49e6bbba3269d3dcea9310075b1c0c0c151d36718a",
+      "activity_bytes": 16777216,
+      "headless": false,
+      "cursor_end": {
+        "session_id": "87945448da83aebe2c9cec8f0f6b76be",
+        "position": 489
+      }
+    },
+    {
+      "test": "tests.pointer.invalid_input.InvalidPointerInputTest.test_bad_positions_buttons_and_transitions_do_not_damage_queued_or_applied_state",
+      "app_pid": 62152,
+      "process_group": 62152,
+      "server_pid": 62081,
+      "session_id": "87945448da83aebe2c9cec8f0f6b76be",
+      "generation": 5,
+      "artifacts": "target/test-runs/shared-game-gh34ab6b/case-04-pointer-invalid-input",
+      "joined": true,
+      "cursor_start": {
+        "session_id": "87945448da83aebe2c9cec8f0f6b76be",
+        "position": 527
+      },
+      "configuration": {
+        "version": 1,
+        "launch": {
+          "manifest_path": "test_app/Cargo.toml",
+          "package": "test_app",
+          "features": [
+            "automation"
+          ],
+          "arguments": [
+            "--settings-seed",
+            "../tests/settings.json",
+            "--start-unfocused",
+            "--fixed-window",
+            "--scale-factor",
+            "1",
+            "--woodpecker-diagnostics",
+            "--woodpecker-process-probe",
+            "--woodpecker-test-fixture"
+          ],
+          "target": {
+            "kind": "binary",
+            "name": "test_app"
+          },
+          "executable": "target/test-products/6c39619c7bcf061f3f07fb08b59fb976739e2716176732cc8474897f9b2ae3e7/test_app"
+        },
+        "tick": {
+          "pace": {
+            "kind": "as_fast_as_possible"
+          },
+          "clock": {
+            "kind": "fixed",
+            "seconds_per_tick": 0.016666667
+          }
+        },
+        "startup": {
+          "kind": "manual"
+        },
+        "report": {
+          "tracing_errors": false,
+          "output": "reports",
+          "provider": {
+            "kind": "local"
+          }
+        }
+      },
+      "configuration_sha256": "ac37e86d7acf65ce1789ef49e6bbba3269d3dcea9310075b1c0c0c151d36718a",
+      "activity_bytes": 16777216,
+      "headless": false,
+      "cursor_end": {
+        "session_id": "87945448da83aebe2c9cec8f0f6b76be",
+        "position": 641
+      }
+    },
+    {
+      "test": "tests.pointer.relative_motion.RelativeMotionTest.test_relative_motion_moves_fpv_and_clamps_only_the_virtual_position",
+      "app_pid": 62152,
+      "process_group": 62152,
+      "server_pid": 62081,
+      "session_id": "87945448da83aebe2c9cec8f0f6b76be",
+      "generation": 6,
+      "artifacts": "target/test-runs/shared-game-gh34ab6b/case-05-pointer-relative-motion",
+      "joined": true,
+      "cursor_start": {
+        "session_id": "87945448da83aebe2c9cec8f0f6b76be",
+        "position": 679
+      },
+      "configuration": {
+        "version": 1,
+        "launch": {
+          "manifest_path": "test_app/Cargo.toml",
+          "package": "test_app",
+          "features": [
+            "automation"
+          ],
+          "arguments": [
+            "--settings-seed",
+            "../tests/settings.json",
+            "--start-unfocused",
+            "--fixed-window",
+            "--scale-factor",
+            "1",
+            "--woodpecker-diagnostics",
+            "--woodpecker-process-probe",
+            "--woodpecker-test-fixture"
+          ],
+          "target": {
+            "kind": "binary",
+            "name": "test_app"
+          },
+          "executable": "target/test-products/6c39619c7bcf061f3f07fb08b59fb976739e2716176732cc8474897f9b2ae3e7/test_app"
+        },
+        "tick": {
+          "pace": {
+            "kind": "as_fast_as_possible"
+          },
+          "clock": {
+            "kind": "fixed",
+            "seconds_per_tick": 0.016666667
+          }
+        },
+        "startup": {
+          "kind": "manual"
+        },
+        "report": {
+          "tracing_errors": false,
+          "output": "reports",
+          "provider": {
+            "kind": "local"
+          }
+        }
+      },
+      "configuration_sha256": "ac37e86d7acf65ce1789ef49e6bbba3269d3dcea9310075b1c0c0c151d36718a",
+      "activity_bytes": 16777216,
+      "headless": false,
+      "cursor_end": {
+        "session_id": "87945448da83aebe2c9cec8f0f6b76be",
+        "position": 871
+      }
+    },
+    {
+      "test": "tests.pointer.scroll.PointerScrollTest.test_signed_horizontal_vertical_zero_and_batched_scroll_are_line_deltas",
+      "app_pid": 62152,
+      "process_group": 62152,
+      "server_pid": 62081,
+      "session_id": "87945448da83aebe2c9cec8f0f6b76be",
+      "generation": 7,
+      "artifacts": "target/test-runs/shared-game-gh34ab6b/case-06-pointer-scroll",
+      "joined": true,
+      "cursor_start": {
+        "session_id": "87945448da83aebe2c9cec8f0f6b76be",
+        "position": 909
+      },
+      "configuration": {
+        "version": 1,
+        "launch": {
+          "manifest_path": "test_app/Cargo.toml",
+          "package": "test_app",
+          "features": [
+            "automation"
+          ],
+          "arguments": [
+            "--settings-seed",
+            "../tests/settings.json",
+            "--start-unfocused",
+            "--fixed-window",
+            "--scale-factor",
+            "1",
+            "--woodpecker-diagnostics",
+            "--woodpecker-process-probe",
+            "--woodpecker-test-fixture"
+          ],
+          "target": {
+            "kind": "binary",
+            "name": "test_app"
+          },
+          "executable": "target/test-products/6c39619c7bcf061f3f07fb08b59fb976739e2716176732cc8474897f9b2ae3e7/test_app"
+        },
+        "tick": {
+          "pace": {
+            "kind": "as_fast_as_possible"
+          },
+          "clock": {
+            "kind": "fixed",
+            "seconds_per_tick": 0.016666667
+          }
+        },
+        "startup": {
+          "kind": "manual"
+        },
+        "report": {
+          "tracing_errors": false,
+          "output": "reports",
+          "provider": {
+            "kind": "local"
+          }
+        }
+      },
+      "configuration_sha256": "ac37e86d7acf65ce1789ef49e6bbba3269d3dcea9310075b1c0c0c151d36718a",
+      "activity_bytes": 16777216,
+      "headless": false,
+      "cursor_end": {
+        "session_id": "87945448da83aebe2c9cec8f0f6b76be",
+        "position": 1041
+      }
+    },
+    {
+      "test": "tests.pointer.ui_click.UiClickTest.test_absolute_pointer_picks_the_real_map_button_without_early_effects",
+      "app_pid": 62152,
+      "process_group": 62152,
+      "server_pid": 62081,
+      "session_id": "87945448da83aebe2c9cec8f0f6b76be",
+      "generation": 8,
+      "artifacts": "target/test-runs/shared-game-gh34ab6b/case-07-pointer-ui-click",
+      "joined": true,
+      "cursor_start": {
+        "session_id": "87945448da83aebe2c9cec8f0f6b76be",
+        "position": 1079
+      },
+      "configuration": {
+        "version": 1,
+        "launch": {
+          "manifest_path": "test_app/Cargo.toml",
+          "package": "test_app",
+          "features": [
+            "automation"
+          ],
+          "arguments": [
+            "--settings-seed",
+            "../tests/settings.json",
+            "--start-unfocused",
+            "--fixed-window",
+            "--scale-factor",
+            "1",
+            "--woodpecker-diagnostics",
+            "--woodpecker-process-probe",
+            "--woodpecker-test-fixture"
+          ],
+          "target": {
+            "kind": "binary",
+            "name": "test_app"
+          },
+          "executable": "target/test-products/6c39619c7bcf061f3f07fb08b59fb976739e2716176732cc8474897f9b2ae3e7/test_app"
+        },
+        "tick": {
+          "pace": {
+            "kind": "as_fast_as_possible"
+          },
+          "clock": {
+            "kind": "fixed",
+            "seconds_per_tick": 0.016666667
+          }
+        },
+        "startup": {
+          "kind": "manual"
+        },
+        "report": {
+          "tracing_errors": false,
+          "output": "reports",
+          "provider": {
+            "kind": "local"
+          }
+        }
+      },
+      "configuration_sha256": "ac37e86d7acf65ce1789ef49e6bbba3269d3dcea9310075b1c0c0c151d36718a",
+      "activity_bytes": 16777216,
+      "headless": false,
+      "cursor_end": {
+        "session_id": "87945448da83aebe2c9cec8f0f6b76be",
+        "position": 1139
+      }
+    },
+    {
+      "test": "tests.text.input_limits.TextInputLimitsTest.test_focus_empty_text_utf8_byte_boundary_and_widget_limit_are_distinct",
+      "app_pid": 62152,
+      "process_group": 62152,
+      "server_pid": 62081,
+      "session_id": "87945448da83aebe2c9cec8f0f6b76be",
+      "generation": 9,
+      "artifacts": "target/test-runs/shared-game-gh34ab6b/case-08-text-input-limits",
+      "joined": true,
+      "cursor_start": {
+        "session_id": "87945448da83aebe2c9cec8f0f6b76be",
+        "position": 1177
+      },
+      "configuration": {
+        "version": 1,
+        "launch": {
+          "manifest_path": "test_app/Cargo.toml",
+          "package": "test_app",
+          "features": [
+            "automation"
+          ],
+          "arguments": [
+            "--settings-seed",
+            "../tests/settings.json",
+            "--start-unfocused",
+            "--fixed-window",
+            "--scale-factor",
+            "1",
+            "--woodpecker-diagnostics",
+            "--woodpecker-process-probe",
+            "--woodpecker-test-fixture"
+          ],
+          "target": {
+            "kind": "binary",
+            "name": "test_app"
+          },
+          "executable": "target/test-products/6c39619c7bcf061f3f07fb08b59fb976739e2716176732cc8474897f9b2ae3e7/test_app"
+        },
+        "tick": {
+          "pace": {
+            "kind": "as_fast_as_possible"
+          },
+          "clock": {
+            "kind": "fixed",
+            "seconds_per_tick": 0.016666667
+          }
+        },
+        "startup": {
+          "kind": "manual"
+        },
+        "report": {
+          "tracing_errors": false,
+          "output": "reports",
+          "provider": {
+            "kind": "local"
+          }
+        }
+      },
+      "configuration_sha256": "ac37e86d7acf65ce1789ef49e6bbba3269d3dcea9310075b1c0c0c151d36718a",
+      "activity_bytes": 16777216,
+      "headless": false,
+      "cursor_end": {
+        "session_id": "87945448da83aebe2c9cec8f0f6b76be",
+        "position": 1305
+      }
+    },
+    {
+      "test": "tests.text.unicode_input.UnicodeInputTest.test_unicode_and_newlines_reach_pointer_focused_notes_only_after_ticks",
+      "app_pid": 62152,
+      "process_group": 62152,
+      "server_pid": 62081,
+      "session_id": "87945448da83aebe2c9cec8f0f6b76be",
+      "generation": 10,
+      "artifacts": "target/test-runs/shared-game-gh34ab6b/case-09-text-unicode",
+      "joined": true,
+      "cursor_start": {
+        "session_id": "87945448da83aebe2c9cec8f0f6b76be",
+        "position": 1343
+      },
+      "configuration": {
+        "version": 1,
+        "launch": {
+          "manifest_path": "test_app/Cargo.toml",
+          "package": "test_app",
+          "features": [
+            "automation"
+          ],
+          "arguments": [
+            "--settings-seed",
+            "../tests/settings.json",
+            "--start-unfocused",
+            "--fixed-window",
+            "--scale-factor",
+            "1",
+            "--woodpecker-diagnostics",
+            "--woodpecker-process-probe",
+            "--woodpecker-test-fixture"
+          ],
+          "target": {
+            "kind": "binary",
+            "name": "test_app"
+          },
+          "executable": "target/test-products/6c39619c7bcf061f3f07fb08b59fb976739e2716176732cc8474897f9b2ae3e7/test_app"
+        },
+        "tick": {
+          "pace": {
+            "kind": "as_fast_as_possible"
+          },
+          "clock": {
+            "kind": "fixed",
+            "seconds_per_tick": 0.016666667
+          }
+        },
+        "startup": {
+          "kind": "manual"
+        },
+        "report": {
+          "tracing_errors": false,
+          "output": "reports",
+          "provider": {
+            "kind": "local"
+          }
+        }
+      },
+      "configuration_sha256": "ac37e86d7acf65ce1789ef49e6bbba3269d3dcea9310075b1c0c0c151d36718a",
+      "activity_bytes": 16777216,
+      "headless": false,
+      "cursor_end": {
+        "session_id": "87945448da83aebe2c9cec8f0f6b76be",
+        "position": 1425
+      }
+    },
+    {
+      "test": "tests.repl.commands.ReplCommandsTest.test_help_parse_errors_and_long_and_short_forms_share_the_public_command_contract",
+      "profile": "live",
+      "phase": "zero-to-live",
+      "app_pid": 64545,
+      "server_pid": 64362,
+      "session_id": "ef5732b74c22863ac5fefb78dd20b3e1",
+      "artifacts": "target/test-runs/lease-live-fozj__kk/case-00-commands",
+      "configuration": {
+        "version": 1,
+        "launch": {
+          "manifest_path": "test_app/Cargo.toml",
+          "package": "test_app",
+          "features": [
+            "automation"
+          ],
+          "arguments": [
+            "--settings-seed",
+            "../tests/settings.json",
+            "--start-unfocused",
+            "--fixed-window",
+            "--scale-factor",
+            "1"
+          ],
+          "target": {
+            "kind": "binary",
+            "name": "test_app"
+          },
+          "executable": "target/test-products/6c39619c7bcf061f3f07fb08b59fb976739e2716176732cc8474897f9b2ae3e7/test_app"
+        },
+        "tick": {
+          "pace": {
+            "kind": "as_fast_as_possible"
+          },
+          "clock": {
+            "kind": "fixed",
+            "seconds_per_tick": 0.016666667
+          }
+        },
+        "startup": {
+          "kind": "manual"
+        },
+        "report": {
+          "tracing_errors": false,
+          "output": "reports",
+          "provider": {
+            "kind": "local"
+          }
+        }
+      },
+      "configuration_sha256": "6fccfc5669407a7be5c4aa8e1e24c9816e2aac2aa4af8741d44dd8b1eb82d150",
+      "activity_bytes": 4194304,
+      "headless": false,
+      "cursor_start": {
+        "session_id": "ef5732b74c22863ac5fefb78dd20b3e1",
+        "position": 1
+      },
+      "joined": true,
+      "cursor_end": {
+        "session_id": "ef5732b74c22863ac5fefb78dd20b3e1",
+        "position": 45
+      }
+    },
+    {
+      "test": "tests.recording.barriers.RecordingBarriersTest.test_controls_reject_open_work_and_delimit_commands_around_header_and_footer",
+      "profile": "live",
+      "phase": "live",
+      "app_pid": 64545,
+      "server_pid": 64362,
+      "session_id": "ef5732b74c22863ac5fefb78dd20b3e1",
+      "artifacts": "target/test-runs/lease-live-fozj__kk/case-01-barriers",
+      "configuration": {
+        "version": 1,
+        "launch": {
+          "manifest_path": "test_app/Cargo.toml",
+          "package": "test_app",
+          "features": [
+            "automation"
+          ],
+          "arguments": [
+            "--settings-seed",
+            "../tests/settings.json",
+            "--start-unfocused",
+            "--fixed-window",
+            "--scale-factor",
+            "1"
+          ],
+          "target": {
+            "kind": "binary",
+            "name": "test_app"
+          },
+          "executable": "target/test-products/6c39619c7bcf061f3f07fb08b59fb976739e2716176732cc8474897f9b2ae3e7/test_app"
+        },
+        "tick": {
+          "pace": {
+            "kind": "as_fast_as_possible"
+          },
+          "clock": {
+            "kind": "fixed",
+            "seconds_per_tick": 0.016666667
+          }
+        },
+        "startup": {
+          "kind": "manual"
+        },
+        "report": {
+          "tracing_errors": false,
+          "output": "reports",
+          "provider": {
+            "kind": "local"
+          }
+        }
+      },
+      "configuration_sha256": "6fccfc5669407a7be5c4aa8e1e24c9816e2aac2aa4af8741d44dd8b1eb82d150",
+      "activity_bytes": 4194304,
+      "headless": false,
+      "cursor_start": {
+        "session_id": "ef5732b74c22863ac5fefb78dd20b3e1",
+        "position": 49
+      },
+      "joined": true,
+      "cursor_end": {
+        "session_id": "ef5732b74c22863ac5fefb78dd20b3e1",
+        "position": 97
+      }
+    },
+    {
+      "test": "tests.inspect.entity_query.EntityQueryTest.test_filters_and_all_listed_projections_exclude_resource_entities_and_preserve_world",
+      "profile": "reflection",
+      "phase": "zero",
+      "app_pid": 64892,
+      "server_pid": 64820,
+      "session_id": "193b888a78b796f9a71d4236a04ae6d9",
+      "artifacts": "target/test-runs/lease-reflection-6e1kqwnv/case-00-entity_query",
+      "configuration": {
+        "version": 1,
+        "launch": {
+          "manifest_path": "test_app/Cargo.toml",
+          "package": "test_app",
+          "features": [
+            "automation"
+          ],
+          "arguments": [
+            "--woodpecker-diagnostics",
+            "--woodpecker-reflection",
+            "--settings-seed",
+            "../tests/settings.json",
+            "--start-unfocused",
+            "--fixed-window",
+            "--scale-factor",
+            "1"
+          ],
+          "target": {
+            "kind": "binary",
+            "name": "test_app"
+          },
+          "executable": "target/test-products/6c39619c7bcf061f3f07fb08b59fb976739e2716176732cc8474897f9b2ae3e7/test_app"
+        },
+        "tick": {
+          "pace": {
+            "kind": "as_fast_as_possible"
+          },
+          "clock": {
+            "kind": "fixed",
+            "seconds_per_tick": 0.016666667
+          }
+        },
+        "startup": {
+          "kind": "manual"
+        },
+        "report": {
+          "tracing_errors": false,
+          "output": "reports",
+          "provider": {
+            "kind": "local"
+          }
+        }
+      },
+      "configuration_sha256": "c9bc0e6414cb36624e113d34232f3238e4afc3155a8968a82b843a1870c3360f",
+      "activity_bytes": 4194304,
+      "headless": false,
+      "cursor_start": {
+        "session_id": "193b888a78b796f9a71d4236a04ae6d9",
+        "position": 1
+      },
+      "joined": true,
+      "cursor_end": {
+        "session_id": "193b888a78b796f9a71d4236a04ae6d9",
+        "position": 45
+      }
+    },
+    {
+      "test": "tests.inspect.reflection_values.ReflectionValuesTest.test_reflection_shapes_and_unavailable_reasons_are_lossless_and_explicit",
+      "profile": "reflection",
+      "phase": "zero",
+      "app_pid": 64892,
+      "server_pid": 64820,
+      "session_id": "193b888a78b796f9a71d4236a04ae6d9",
+      "artifacts": "target/test-runs/lease-reflection-6e1kqwnv/case-01-reflection_values",
+      "configuration": {
+        "version": 1,
+        "launch": {
+          "manifest_path": "test_app/Cargo.toml",
+          "package": "test_app",
+          "features": [
+            "automation"
+          ],
+          "arguments": [
+            "--woodpecker-diagnostics",
+            "--woodpecker-reflection",
+            "--settings-seed",
+            "../tests/settings.json",
+            "--start-unfocused",
+            "--fixed-window",
+            "--scale-factor",
+            "1"
+          ],
+          "target": {
+            "kind": "binary",
+            "name": "test_app"
+          },
+          "executable": "target/test-products/6c39619c7bcf061f3f07fb08b59fb976739e2716176732cc8474897f9b2ae3e7/test_app"
+        },
+        "tick": {
+          "pace": {
+            "kind": "as_fast_as_possible"
+          },
+          "clock": {
+            "kind": "fixed",
+            "seconds_per_tick": 0.016666667
+          }
+        },
+        "startup": {
+          "kind": "manual"
+        },
+        "report": {
+          "tracing_errors": false,
+          "output": "reports",
+          "provider": {
+            "kind": "local"
+          }
+        }
+      },
+      "configuration_sha256": "c9bc0e6414cb36624e113d34232f3238e4afc3155a8968a82b843a1870c3360f",
+      "activity_bytes": 4194304,
+      "headless": false,
+      "cursor_start": {
+        "session_id": "193b888a78b796f9a71d4236a04ae6d9",
+        "position": 51
+      },
+      "joined": true,
+      "cursor_end": {
+        "session_id": "193b888a78b796f9a71d4236a04ae6d9",
+        "position": 79
+      }
+    },
+    {
+      "test": "tests.inspect.resource_metadata.ResourceMetadataTest.test_all_and_type_resource_metadata_are_sorted_and_do_not_serialize_values",
+      "profile": "reflection-metadata",
+      "phase": "zero",
+      "app_pid": 65068,
+      "server_pid": 64997,
+      "session_id": "939364716ab2bbbeb5594a3626933551",
+      "artifacts": "target/test-runs/lease-reflection-metadata-mh8j5hh1/case-00-resource_metadata",
+      "configuration": {
+        "version": 1,
+        "launch": {
+          "manifest_path": "test_app/Cargo.toml",
+          "package": "test_app",
+          "features": [
+            "automation"
+          ],
+          "arguments": [
+            "--woodpecker-diagnostics",
+            "--woodpecker-reflection",
+            "--settings-seed",
+            "../tests/settings.json",
+            "--start-unfocused",
+            "--fixed-window",
+            "--scale-factor",
+            "1"
+          ],
+          "target": {
+            "kind": "binary",
+            "name": "test_app"
+          },
+          "executable": "target/test-products/6c39619c7bcf061f3f07fb08b59fb976739e2716176732cc8474897f9b2ae3e7/test_app"
+        },
+        "tick": {
+          "pace": {
+            "kind": "as_fast_as_possible"
+          },
+          "clock": {
+            "kind": "fixed",
+            "seconds_per_tick": 0.016666667
+          }
+        },
+        "startup": {
+          "kind": "manual"
+        },
+        "report": {
+          "tracing_errors": false,
+          "output": "reports",
+          "provider": {
+            "kind": "local"
+          }
+        }
+      },
+      "configuration_sha256": "c9bc0e6414cb36624e113d34232f3238e4afc3155a8968a82b843a1870c3360f",
+      "activity_bytes": 16777216,
+      "headless": false,
+      "cursor_start": {
+        "session_id": "939364716ab2bbbeb5594a3626933551",
+        "position": 1
+      },
+      "joined": true,
+      "cursor_end": {
+        "session_id": "939364716ab2bbbeb5594a3626933551",
+        "position": 35
+      }
+    },
+    {
+      "test": "tests.inspect.hierarchy_handles.HierarchyHandlesTest.test_hierarchy_depth_children_order_and_replaced_handles_are_not_retargeted",
+      "profile": "reflection",
+      "phase": "hierarchy",
+      "app_pid": 64892,
+      "server_pid": 64820,
+      "session_id": "193b888a78b796f9a71d4236a04ae6d9",
+      "artifacts": "target/test-runs/lease-reflection-6e1kqwnv/case-02-hierarchy_handles",
+      "configuration": {
+        "version": 1,
+        "launch": {
+          "manifest_path": "test_app/Cargo.toml",
+          "package": "test_app",
+          "features": [
+            "automation"
+          ],
+          "arguments": [
+            "--woodpecker-diagnostics",
+            "--woodpecker-reflection",
+            "--settings-seed",
+            "../tests/settings.json",
+            "--start-unfocused",
+            "--fixed-window",
+            "--scale-factor",
+            "1"
+          ],
+          "target": {
+            "kind": "binary",
+            "name": "test_app"
+          },
+          "executable": "target/test-products/6c39619c7bcf061f3f07fb08b59fb976739e2716176732cc8474897f9b2ae3e7/test_app"
+        },
+        "tick": {
+          "pace": {
+            "kind": "as_fast_as_possible"
+          },
+          "clock": {
+            "kind": "fixed",
+            "seconds_per_tick": 0.016666667
+          }
+        },
+        "startup": {
+          "kind": "manual"
+        },
+        "report": {
+          "tracing_errors": false,
+          "output": "reports",
+          "provider": {
+            "kind": "local"
+          }
+        }
+      },
+      "configuration_sha256": "c9bc0e6414cb36624e113d34232f3238e4afc3155a8968a82b843a1870c3360f",
+      "activity_bytes": 4194304,
+      "headless": false,
+      "cursor_start": {
+        "session_id": "193b888a78b796f9a71d4236a04ae6d9",
+        "position": 85
+      },
+      "joined": true,
+      "cursor_end": {
+        "session_id": "193b888a78b796f9a71d4236a04ae6d9",
+        "position": 129
+      }
+    },
+    {
+      "test": "tests.cli.script_validation.ScriptValidationTest.test_bad_tail_version_and_shutdown_position_reject_the_entire_script",
+      "profile": "validation",
+      "phase": "zero",
+      "app_pid": 65265,
+      "server_pid": 65194,
+      "session_id": "097b5a050a5fbfc39de6ea7a1e0bb796",
+      "artifacts": "target/test-runs/lease-validation-9p6f4qv_/case-00-script_validation",
+      "configuration": {
+        "version": 1,
+        "launch": {
+          "manifest_path": "test_app/Cargo.toml",
+          "package": "test_app",
+          "features": [
+            "automation"
+          ],
+          "arguments": [
+            "--settings-seed",
+            "../tests/settings.json",
+            "--start-unfocused",
+            "--fixed-window",
+            "--scale-factor",
+            "1"
+          ],
+          "target": {
+            "kind": "binary",
+            "name": "test_app"
+          },
+          "executable": "target/test-products/6c39619c7bcf061f3f07fb08b59fb976739e2716176732cc8474897f9b2ae3e7/test_app"
+        },
+        "tick": {
+          "pace": {
+            "kind": "as_fast_as_possible"
+          },
+          "clock": {
+            "kind": "fixed",
+            "seconds_per_tick": 0.016666667
+          }
+        },
+        "startup": {
+          "kind": "manual"
+        },
+        "report": {
+          "tracing_errors": false,
+          "output": "reports",
+          "provider": {
+            "kind": "local"
+          }
+        }
+      },
+      "configuration_sha256": "6fccfc5669407a7be5c4aa8e1e24c9816e2aac2aa4af8741d44dd8b1eb82d150",
+      "activity_bytes": 4194304,
+      "headless": false,
+      "cursor_start": {
+        "session_id": "097b5a050a5fbfc39de6ea7a1e0bb796",
+        "position": 1
+      },
+      "joined": true,
+      "cursor_end": {
+        "session_id": "097b5a050a5fbfc39de6ea7a1e0bb796",
+        "position": 117
+      },
+      "terminal_phase_complete": true
+    },
+    {
+      "test": "tests.replay.invalid_recording.InvalidRecordingTest.test_invalid_files_paths_and_symlinks_never_execute_a_valid_looking_prefix",
+      "profile": "validation",
+      "phase": "zero",
+      "app_pid": 65265,
+      "server_pid": 65194,
+      "session_id": "097b5a050a5fbfc39de6ea7a1e0bb796",
+      "artifacts": "target/test-runs/lease-validation-9p6f4qv_/case-01-invalid_recording",
+      "configuration": {
+        "version": 1,
+        "launch": {
+          "manifest_path": "test_app/Cargo.toml",
+          "package": "test_app",
+          "features": [
+            "automation"
+          ],
+          "arguments": [
+            "--settings-seed",
+            "../tests/settings.json",
+            "--start-unfocused",
+            "--fixed-window",
+            "--scale-factor",
+            "1"
+          ],
+          "target": {
+            "kind": "binary",
+            "name": "test_app"
+          },
+          "executable": "target/test-products/6c39619c7bcf061f3f07fb08b59fb976739e2716176732cc8474897f9b2ae3e7/test_app"
+        },
+        "tick": {
+          "pace": {
+            "kind": "as_fast_as_possible"
+          },
+          "clock": {
+            "kind": "fixed",
+            "seconds_per_tick": 0.016666667
+          }
+        },
+        "startup": {
+          "kind": "manual"
+        },
+        "report": {
+          "tracing_errors": false,
+          "output": "reports",
+          "provider": {
+            "kind": "local"
+          }
+        }
+      },
+      "configuration_sha256": "6fccfc5669407a7be5c4aa8e1e24c9816e2aac2aa4af8741d44dd8b1eb82d150",
+      "activity_bytes": 4194304,
+      "headless": false,
+      "cursor_start": {
+        "session_id": "097b5a050a5fbfc39de6ea7a1e0bb796",
+        "position": 123
+      },
+      "joined": true,
+      "cursor_end": {
+        "session_id": "097b5a050a5fbfc39de6ea7a1e0bb796",
+        "position": 539
+      },
+      "terminal_phase_complete": true
+    }
+  ],
+  "products_manifest": "target/headless-l3-proof/products-122-native-preserved.json",
+  "selection_status": "Bestanden",
+  "external_github": "Unvollständig",
+  "status": "Bestanden",
+  "headless_status": "Unvollständig",
+  "headless_l3_status": "Unvollständig",
+  "native_local_status": "Bestanden",
+  "all_features_status": "Unvollständig",
+  "exit_status": "Bestanden",
+  "missing_local_evidence": [],
+  "features": {
+    "cli": {
+      "tests": [
+        "tests.cli.command_errors.CommandErrorsTest.test_invalid_json_utf8_and_command_shapes_do_not_send_even_a_valid_prefix",
+        "tests.cli.config_errors.ConfigErrorsTest.test_file_and_toml_errors_never_create_a_session_or_invoke_cargo",
+        "tests.cli.script_pipeline.ScriptPipelineTest.test_pipeline_boundaries_rejection_and_shutdown_keep_full_indexed_results",
+        "tests.cli.script_unknown.ScriptUnknownTest.test_connection_correlation_and_gap_abort_without_losing_known_results_or_retrying",
+        "tests.cli.script_validation.ScriptValidationTest.test_bad_tail_version_and_shutdown_position_reject_the_entire_script"
+      ],
+      "status": "Bestanden",
+      "artifacts": [
+        "target/test-runs/cli-command-errors-9hrc52hz",
+        "target/test-runs/cli-config-errors-xb3ybiy7",
+        "target/test-runs/cli-config-server-isoog0g0",
+        "target/test-runs/cli-script-pipeline-6z0mga5u",
+        "target/test-runs/script-drop-submit-33mjcj_1",
+        "target/test-runs/script-wrong-submit-call-p3eohumr",
+        "target/test-runs/script-wrong-poll-call-bg78kfjb",
+        "target/test-runs/script-gap-4zea9o_x",
+        "target/test-runs/script-wrong-command-y5a_kcbl",
+        "target/test-runs/lease-validation-9p6f4qv_/case-00-script_validation",
+        "target/test-runs/lease-validation-9p6f4qv_"
+      ]
+    },
+    "headless": {
+      "tests": [
+        "tests.headless.basis.HeadlessBasisTest.test_signalstation_image_ready_capture_and_pause_close_cleanly",
+        "tests.headless.startup.HeadlessStartupTest.test_original_startup_owners_keep_their_readiness_failure_and_tick_contracts",
+        "tests.headless.terminal.HeadlessTerminalTest.test_real_app_device_loss_is_typed_and_its_owned_process_is_reaped"
+      ],
+      "status": "Unvollständig",
+      "artifacts": []
+    },
+    "inspect": {
+      "tests": [
+        "tests.inspect.entity_query.EntityQueryTest.test_filters_and_all_listed_projections_exclude_resource_entities_and_preserve_world",
+        "tests.inspect.hierarchy_handles.HierarchyHandlesTest.test_hierarchy_depth_children_order_and_replaced_handles_are_not_retargeted",
+        "tests.inspect.reflection_values.ReflectionValuesTest.test_reflection_shapes_and_unavailable_reasons_are_lossless_and_explicit",
+        "tests.inspect.resource_metadata.ResourceMetadataTest.test_all_and_type_resource_metadata_are_sorted_and_do_not_serialize_values",
+        "tests.inspect.resource_value.ResourceValueTest.test_resource_value_matches_the_settings_seed",
+        "control::3.18"
+      ],
+      "status": "Bestanden",
+      "artifacts": [
+        "target/test-runs/lease-reflection-6e1kqwnv/case-00-entity_query",
+        "target/test-runs/lease-reflection-6e1kqwnv",
+        "target/test-runs/lease-reflection-6e1kqwnv/case-02-hierarchy_handles",
+        "target/test-runs/lease-reflection-6e1kqwnv",
+        "target/test-runs/lease-reflection-6e1kqwnv/case-01-reflection_values",
+        "target/test-runs/lease-reflection-6e1kqwnv",
+        "target/test-runs/lease-reflection-metadata-mh8j5hh1/case-00-resource_metadata",
+        "target/test-runs/lease-reflection-metadata-mh8j5hh1",
+        "target/test-runs/resource-value-ewau63b8",
+        "target/test-runs/resource-value-6q9_na9u"
+      ]
+    },
+    "keyboard": {
+      "tests": [
+        "tests.keyboard.invalid_transitions.InvalidTransitionsTest.test_invalid_tokens_and_transitions_preserve_queued_held_and_released_state",
+        "tests.keyboard.movement.KeyboardMovementTest.test_press_hold_and_release_control_player_movement",
+        "tests.keyboard.single_action.SingleActionTest.test_map_toggle_runs_once_while_held_and_again_only_after_repress"
+      ],
+      "status": "Bestanden",
+      "artifacts": [
+        "target/test-runs/shared-game-gh34ab6b/case-00-keyboard-invalid-transitions",
+        "target/test-runs/shared-game-gh34ab6b",
+        "target/test-runs/shared-game-gh34ab6b/case-01-keyboard-movement",
+        "target/test-runs/shared-game-gh34ab6b",
+        "target/test-runs/shared-game-gh34ab6b/case-02-keyboard-single-action",
+        "target/test-runs/shared-game-gh34ab6b"
+      ]
+    },
+    "pointer": {
+      "tests": [
+        "tests.pointer.buttons.PointerButtonsTest.test_three_buttons_hold_and_release_independently_on_the_virtual_pointer",
+        "tests.pointer.invalid_input.InvalidPointerInputTest.test_bad_positions_buttons_and_transitions_do_not_damage_queued_or_applied_state",
+        "tests.pointer.relative_motion.RelativeMotionTest.test_relative_motion_moves_fpv_and_clamps_only_the_virtual_position",
+        "tests.pointer.scroll.PointerScrollTest.test_signed_horizontal_vertical_zero_and_batched_scroll_are_line_deltas",
+        "tests.pointer.ui_click.UiClickTest.test_absolute_pointer_picks_the_real_map_button_without_early_effects"
+      ],
+      "status": "Bestanden",
+      "artifacts": [
+        "target/test-runs/shared-game-gh34ab6b/case-03-pointer-buttons",
+        "target/test-runs/shared-game-gh34ab6b",
+        "target/test-runs/shared-game-gh34ab6b/case-04-pointer-invalid-input",
+        "target/test-runs/shared-game-gh34ab6b",
+        "target/test-runs/shared-game-gh34ab6b/case-05-pointer-relative-motion",
+        "target/test-runs/shared-game-gh34ab6b",
+        "target/test-runs/shared-game-gh34ab6b/case-06-pointer-scroll",
+        "target/test-runs/shared-game-gh34ab6b",
+        "target/test-runs/shared-game-gh34ab6b/case-07-pointer-ui-click",
+        "target/test-runs/shared-game-gh34ab6b"
+      ]
+    },
+    "providers": {
+      "tests": [
+        "tests.providers.github_live.GithubLiveTest.test_real_provider_creates_one_issue_and_finds_it_on_repeat"
+      ],
+      "status": "Unvollständig",
+      "artifacts": []
+    },
+    "recording": {
+      "tests": [
+        "tests.recording.barriers.RecordingBarriersTest.test_controls_reject_open_work_and_delimit_commands_around_header_and_footer",
+        "tests.recording.file_contract.RecordingFileContractTest.test_jsonl_has_exact_boundaries_acceptance_order_and_typed_uncut_outcomes",
+        "tests.recording.io_failure.RecordingIoFailureTest.test_start_active_write_and_unexpected_end_failures_keep_their_own_outcomes"
+      ],
+      "status": "Bestanden",
+      "artifacts": [
+        "target/test-runs/lease-live-fozj__kk/case-01-barriers",
+        "target/test-runs/lease-live-fozj__kk",
+        "target/test-runs/recording-file-contract-613ayloo",
+        "target/test-runs/recording-io-controls-w16ui1_4",
+        "target/test-runs/recording-active-io-2o54mfum",
+        "target/test-runs/recording-healthy-end-15qlxbfo",
+        "target/test-runs/recording-failed-end-bb3_m2c4"
+      ]
+    },
+    "repl": {
+      "tests": [
+        "tests.repl.commands.ReplCommandsTest.test_help_parse_errors_and_long_and_short_forms_share_the_public_command_contract",
+        "tests.repl.disconnect.ReplDisconnectTest.test_client_exit_keeps_work_but_shutdown_ends_session_and_technical_end_errors",
+        "tests.repl.terminal.ReplTerminalTest.test_pending_work_unicode_editing_and_normal_and_error_exits_restore_the_pty"
+      ],
+      "status": "Bestanden",
+      "artifacts": [
+        "target/test-runs/lease-live-fozj__kk/case-00-commands",
+        "target/test-runs/lease-live-fozj__kk",
+        "target/test-runs/repl-disconnect-sbwmde4x",
+        "target/test-runs/repl-end-fixture-dhkcksll",
+        "target/test-runs/repl-technical-end-jezpgybt",
+        "target/test-runs/repl-terminal-ospds6yz"
+      ]
+    },
+    "replay": {
+      "tests": [
+        "tests.replay.blocked.BlockedReplayTest.test_new_protocol_failure_blocks_tail_but_historical_failure_does_not_predict_new_outcomes",
+        "tests.replay.exclusivity.ReplayExclusivityTest.test_external_work_cannot_enter_the_plan_or_change_inputs_during_replay",
+        "tests.replay.invalid_recording.InvalidRecordingTest.test_invalid_files_paths_and_symlinks_never_execute_a_valid_looking_prefix",
+        "tests.replay.recording_roundtrip.RecordingRoundtripTest.test_recording_replays_intermediate_and_final_positions_in_a_fresh_session",
+        "tests.replay.stop.StopReplayTest.test_stop_drains_the_active_warp_keeps_prefix_and_never_submits_tail"
+      ],
+      "status": "Bestanden",
+      "artifacts": [
+        "target/test-runs/replay-blocked-fixture-c361f1r3",
+        "target/test-runs/replay-blocked-bad-output-0tuu8mkc",
+        "target/test-runs/replay-blocked-replay-ok-4efpmpdv",
+        "target/test-runs/replay-exclusivity-vtmtpafh",
+        "target/test-runs/lease-validation-9p6f4qv_/case-01-invalid_recording",
+        "target/test-runs/lease-validation-9p6f4qv_",
+        "target/test-runs/recording-roundtrip-h_r05k6r",
+        "target/test-runs/replay-stop-4aaqc4s3"
+      ]
+    },
+    "reports": {
+      "tests": [
+        "tests.reports.before_ready.BeforeReadyTest.test_markers_bad_handshake_and_exit_before_ready_have_no_report_or_command_context",
+        "tests.reports.caught_panic.CaughtPanicTest.test_caught_panics_keep_payload_location_and_backtrace_separate_and_process_alive",
+        "tests.reports.invalid_marker.InvalidMarkerTest.test_fragmented_valid_marker_and_invalid_frames_preserve_nonmarker_bytes_through_eof",
+        "tests.reports.panic_abort.PanicAbortTest.test_abort_build_reports_panic_once_and_not_process_exit",
+        "tests.reports.panic_exit.PanicExitTest.test_panic_fails_the_tick_and_reports_once_before_process_cleanup",
+        "tests.reports.process_exit.ProcessExitTest.test_unexpected_exit_zero_and_nonzero_are_not_shutdown_or_panic",
+        "tests.reports.slow_provider.SlowProviderTest.test_owned_gh_can_wait_while_game_activity_and_other_clients_progress",
+        "tests.reports.tracing_config.TracingConfigTest.test_opt_in_filter_missing_layer_and_handled_error_have_distinct_observation",
+        "tests.reports.tracing_report.TracingReportTest.test_tracing_error_writes_a_report_and_session_remains_usable"
+      ],
+      "status": "Bestanden",
+      "artifacts": [
+        "target/test-runs/report-before-fixture-n6r71_q3",
+        "target/test-runs/before-ready-panic-ssrexdl2",
+        "target/test-runs/before-ready-tracing-96olmpo4",
+        "target/test-runs/before-ready-invalid-28w40hfw",
+        "target/test-runs/before-ready-exit-0-4b1iumd9",
+        "target/test-runs/before-ready-exit-17-8m7intgh",
+        "target/test-runs/caught-system-ltz_pxsf",
+        "target/test-runs/caught-task-r3_seuja",
+        "target/test-runs/caught-worker-g4l8srhe",
+        "target/test-runs/caught-any-a7nbi7hm",
+        "target/test-runs/report-marker-fixture-8t0h8bbg",
+        "target/test-runs/marker-valid-m2wbatbb",
+        "target/test-runs/marker-json-5j2qdm7h",
+        "target/test-runs/marker-checksum-85sjloqk",
+        "target/test-runs/marker-base64-2xjeleyn",
+        "target/test-runs/marker-duplicate-ue487azw",
+        "target/test-runs/marker-missing-l71c0gx0",
+        "target/test-runs/marker-truncated-hp9dhlc1",
+        "target/test-runs/marker-process-payload-iuyajmug",
+        "target/test-runs/panic-abort-run-obw8c2o8",
+        "target/test-runs/panic-exit-z20i12xz",
+        "target/test-runs/process-exit-0-t91elr6s",
+        "target/test-runs/process-exit-17-nxy5h7pv",
+        "target/test-runs/slow-gh-fixture-1snvmke3",
+        "target/test-runs/slow-provider-pa3ib3nq",
+        "target/test-runs/tracing-disabled-vyxlgsqq",
+        "target/test-runs/tracing-filtered-d4hcgndr",
+        "target/test-runs/tracing-enabled-0m5o8_a5",
+        "target/test-runs/tracing-handled-9tmg8rr5",
+        "target/test-runs/tracing-missing-layer-9pvoqei3",
+        "target/test-runs/tracing-report-prwa7ay8"
+      ]
+    },
+    "screenshot": {
+      "tests": [
+        "tests.screenshot.before_first_tick.ScreenshotBeforeFirstTickTest.test_capture_before_first_tick_preserves_files_time_and_simulation",
+        "tests.screenshot.capture.ScreenshotCaptureTest.test_capture_contains_the_scene_without_advancing_simulation",
+        "tests.screenshot.invalid_path.InvalidScreenshotPathTest.test_bad_paths_and_escaping_symlinks_leave_all_owned_targets_unchanged",
+        "tests.screenshot.overwrite.ScreenshotOverwriteTest.test_two_captures_report_overwrite_and_replace_existing_bytes_with_valid_png"
+      ],
+      "status": "Bestanden",
+      "artifacts": [
+        "target/test-runs/screenshot-before-first-tick-5z6nph3u",
+        "target/test-runs/screenshot-capture-g_jihnvi",
+        "target/test-runs/screenshot-invalid-path-7n2xvded",
+        "target/test-runs/screenshot-overwrite-7sx9raxk"
+      ]
+    },
+    "session": {
+      "tests": [
+        "tests.session.activity_gap.ActivityGapTest.test_gap_preserves_open_work_and_explicit_cursor_resumes_observation",
+        "tests.session.disconnect.DisconnectTest.test_accepted_warp_progresses_without_clients_and_is_observed_without_resubmission",
+        "tests.session.file_isolation.FileIsolationTest.test_editing_settings_writes_only_the_addressed_session_file",
+        "tests.session.input_isolation.InputIsolationTest.test_keyboard_pointer_and_player_state_do_not_leak_into_the_other_session",
+        "tests.session.invalid_launch_config.InvalidLaunchConfigTest.test_invalid_launch_config_is_rejected_before_session_creation",
+        "tests.session.invalid_session_id.InvalidSessionIdTest.test_invalid_session_ids_are_rejected_without_stopping_server",
+        "tests.session.launch_failure.LaunchFailureTest.test_launch_failure_keeps_session_diagnostics_and_server_available",
+        "tests.session.local_access.LocalAccessTest.test_remote_bind_and_browser_origin_are_rejected_without_disabling_local_access",
+        "tests.session.protocol_faults.ProtocolFaultsTest.test_bad_handshakes_and_responses_are_never_misreported_as_success",
+        "tests.session.request_correlation.RequestCorrelationTest.test_request_ids_and_outcomes_stay_with_their_client_and_session",
+        "tests.session.server_lifecycle.ServerLifecycleTest.test_server_starts_lists_sessions_and_stops",
+        "tests.session.session_binding.SessionBindingTest.test_full_id_and_prefix_bind_to_the_same_retained_session",
+        "tests.session.session_isolation.SessionIsolationTest.test_stopping_one_session_leaves_the_other_ready",
+        "tests.session.session_lifecycle.SessionLifecycleTest.test_session_can_be_created_inspected_and_stopped",
+        "tests.session.unknown_session.UnknownSessionTest.test_unknown_session_is_rejected_without_stopping_server"
+      ],
+      "status": "Bestanden",
+      "artifacts": [
+        "target/test-runs/activity-gap-pvl44_dh",
+        "target/test-runs/session-disconnect-2py6b6au",
+        "target/test-runs/file-isolation-vm_gwvu0",
+        "target/test-runs/input-isolation-dpj8tml2",
+        "target/test-runs/invalid-launch-config-8swcq126",
+        "target/test-runs/invalid-session-id-1tss4w6g",
+        "target/test-runs/launch-failure-kvz21udf",
+        "target/test-runs/local-access-bind-76uuhf7c",
+        "target/test-runs/local-access-zwrec3am",
+        "target/test-runs/protocol-fixture-nfreyvj2",
+        "target/test-runs/protocol-wrong-version-xhupue3y",
+        "target/test-runs/protocol-invalid-capabilities-kfz0n_yg",
+        "target/test-runs/protocol-missing-fixed-clock-ey_ovx5m",
+        "target/test-runs/protocol-missing-engine-startup-n9keul75",
+        "target/test-runs/protocol-missing-headless-wxz0h5rp",
+        "target/test-runs/protocol-wrong-headless-44ec05p7",
+        "target/test-runs/protocol-unrequested-headless-mg9gskkh",
+        "target/test-runs/protocol-headless-no-offscreen-ibjt9unw",
+        "target/test-runs/protocol-headless-no-profile-u1sewj37",
+        "target/test-runs/protocol-headless-wrong-profile-ofqeheon",
+        "target/test-runs/protocol-unrequested-profile-x2068yxu",
+        "target/test-runs/protocol-malformed-known-qfksgqb2",
+        "target/test-runs/protocol-wrong-name-9wsp_8ku",
+        "target/test-runs/protocol-bad-output-9x464p7y",
+        "target/test-runs/protocol-malformed-unassigned-wc6g8svx",
+        "target/test-runs/protocol-unknown-id-uejz0ylb",
+        "target/test-runs/protocol-duplicate-86imkjsx",
+        "target/test-runs/request-correlation-7pm6sr38",
+        "target/test-runs/server-lifecycle-cznuukkb",
+        "target/test-runs/session-binding-wpblcdaw",
+        "target/test-runs/session-isolation-5kc2pr51",
+        "target/test-runs/session-lifecycle-owlxef6q",
+        "target/test-runs/unknown-session-x2qrj25x"
+      ]
+    },
+    "shutdown": {
+      "tests": [
+        "tests.shutdown.command.ShutdownCommandTest.test_preconditions_do_not_allocate_shutdown_id_and_final_shutdown_is_terminal",
+        "tests.shutdown.deadline.ShutdownDeadlineTest.test_one_deadline_kills_only_remaining_owned_work_without_claiming_complete_output",
+        "tests.shutdown.server_stop.ServerStopTest.test_stopped_slow_session_does_not_block_other_session_or_report_and_admission_closes",
+        "tests.shutdown.session_stop.SessionStopTest.test_management_stop_drains_replay_warp_and_recording_without_running_tail",
+        "tests.shutdown.signals.ShutdownSignalsTest.test_first_interrupt_or_term_drains_second_interrupt_forces_and_kill_is_not_graceful",
+        "tests.shutdown.starting.StartingStopTest.test_stopping_a_proven_live_start_reaps_it_without_late_ready_or_report"
+      ],
+      "status": "Bestanden",
+      "artifacts": [
+        "target/test-runs/shutdown-command-mzu9pifw",
+        "target/test-runs/deadline-fixture-cyc_g5k3",
+        "target/test-runs/server-deadline-vcjlo28j",
+        "target/test-runs/server-stop-fixture-fbwb9hax",
+        "target/test-runs/server-stop-multiple-4__8qa20",
+        "target/test-runs/management-session-stop-7cvdcr3d",
+        "target/test-runs/shutdown-signal-2-69bxsmcl",
+        "target/test-runs/shutdown-signal-15-b0s2jkmg",
+        "target/test-runs/second-interrupt-fixture-ejxpca_q",
+        "target/test-runs/second-interrupt-0j8bj40r",
+        "target/test-runs/server-sigkill-i5cw17ra",
+        "target/test-runs/stop-starting-fixture-5f66xie5",
+        "target/test-runs/stop-starting-hnak9cmz"
+      ]
+    },
+    "startup": {
+      "tests": [
+        "tests.startup.engine_startup.EngineStartupTest.test_engine_startup_reports_ticks_and_then_stays_idle",
+        "tests.startup.invalid_config.InvalidStartupTickConfigTest.test_invalid_startup_and_tick_values_are_rejected_before_launch",
+        "tests.startup.manual_startup.ManualStartupTest.test_manual_startup_stays_at_zero_ticks_and_time",
+        "tests.startup.startup_failures.StartupFailuresTest.test_startup_prerequisites_and_budgets_fail_with_their_own_diagnostics"
+      ],
+      "status": "Bestanden",
+      "artifacts": [
+        "target/test-runs/engine-startup-6z3zx_yv",
+        "target/test-runs/invalid-startup-tick-guard-l6l0vzco",
+        "target/test-runs/invalid-startup-tick-config-gdxf8tot",
+        "target/test-runs/manual-startup-tk3fjvy5",
+        "target/test-runs/startup-failure-missing-scope-wzvydps1",
+        "target/test-runs/startup-failure-pending-eqgwipb9",
+        "target/test-runs/startup-failure-missing-asset-8iny5qel",
+        "target/test-runs/startup-failure-no-camera-fxyjipd9"
+      ]
+    },
+    "text": {
+      "tests": [
+        "tests.text.input_limits.TextInputLimitsTest.test_focus_empty_text_utf8_byte_boundary_and_widget_limit_are_distinct",
+        "tests.text.unicode_input.UnicodeInputTest.test_unicode_and_newlines_reach_pointer_focused_notes_only_after_ticks"
+      ],
+      "status": "Bestanden",
+      "artifacts": [
+        "target/test-runs/shared-game-gh34ab6b/case-08-text-input-limits",
+        "target/test-runs/shared-game-gh34ab6b",
+        "target/test-runs/shared-game-gh34ab6b/case-09-text-unicode",
+        "target/test-runs/shared-game-gh34ab6b"
+      ]
+    },
+    "tick": {
+      "tests": [
+        "tests.tick.application_clock.ApplicationClockTest.test_application_clock_keeps_its_step_speed_and_pause",
+        "tests.tick.exact_ticks.ExactTicksTest.test_exact_ticks_advance_fixed_time_only_while_warping",
+        "tests.tick.set_pace.SetPaceTest.test_request_override_and_runtime_pace_change_preserve_fixed_time",
+        "tests.tick.stop_warp.StopWarpTest.test_stop_finishes_active_warps_and_freezes_simulation",
+        "tests.tick.warp_errors.WarpErrorsTest.test_invalid_work_preserves_active_warp_and_idle_stop_is_noop"
+      ],
+      "status": "Bestanden",
+      "artifacts": [
+        "target/test-runs/application-clock-steady-64kgqac9",
+        "target/test-runs/application-clock-double-o9fhj6_j",
+        "target/test-runs/application-clock-paused-24rhdl9d",
+        "target/test-runs/exact-ticks-2g73g1kc",
+        "target/test-runs/set-pace-jjbhqszg",
+        "target/test-runs/stop-warp-2wdcu6z9",
+        "target/test-runs/warp-errors-qaicz3bl"
+      ]
+    },
+    "rust": {
+      "tests": [
+        "rust::event_overflow",
+        "rust::github_provider",
+        "rust::handle_encoding",
+        "rust::history",
+        "rust::local_provider",
+        "rust::pending_drop",
+        "rust::pending_ownership",
+        "rust::report_signature",
+        "rust::report_snapshot",
+        "rust::session_shutdown"
+      ],
+      "status": "Bestanden",
+      "artifacts": [
+        "target/test-runs/rust-event-overflow-65987-1794055542521101000",
+        "target/test-runs/rust-github-provider-66079-1794055542918940000",
+        "target/test-runs/rust-history-66168-1794055543950804000",
+        "target/test-runs/rust-local-provider-66240-1794055545634856000",
+        "target/test-runs/rust-pending-drop-66310-1794055546040382000",
+        "target/test-runs/rust-pending-ownership-66409-1794055552182284000",
+        "target/test-runs/rust-report-signature-66551-1794055553599582000",
+        "target/test-runs/rust-report-snapshot-66621-1794055553947986000",
+        "target/test-runs/rust-session-shutdown-67464-1794055580335493000"
+      ]
+    },
+    "internal": {
+      "tests": [
+        "internal::report_completion_joins_all_jobs_before_server_done",
+        "internal::session_identity_collisions_preserve_roots_and_reject_ambiguous_prefixes",
+        "internal::exhausted_ids_never_admit_work_or_lose_pending_and_reserved_shutdown",
+        "internal::requested_viewport_has_hidpi_geometry_image_identity_and_no_native_handle",
+        "internal::native_input_cannot_enter_controlled_ticks_or_release_virtual_holds",
+        "internal::accepted_text_stays_bound_across_focus_despawn_and_editability_changes",
+        "internal::offscreen_terminal_cut_rejects_deadline_stop_fatal_and_render_unwind",
+        "internal::recording_and_replay_pin_parents_and_reject_swapped_final_entries",
+        "internal::failed_or_expired_readbacks_never_write_or_complete_a_new_request",
+        "internal::screenshot_path_replacement_never_reaches_the_outside_sentinel",
+        "internal::terminal_check_after_staging_preserves_existing_file_and_cleans_temporary",
+        "internal::native_ready_remains_unchanged_and_render_failure_has_no_request_id",
+        "internal::transition_races_obey_real_file_barriers_and_never_release_cancelled_plans",
+        "internal::render_asset_messages_survive_tick_aging_without_changing_application_readers"
+      ],
+      "status": "Bestanden",
+      "artifacts": [
+        "target/test-runs/internal-report-completion-submitted-59095-0",
+        "target/test-runs/internal-report-completion-interrupted-59095-1",
+        "target/test-runs/internal-report-completion-panic-59095-2",
+        "target/test-runs/internal-session-identity-59101-0",
+        "target/test-runs/internal-request-ids-external-59071-0",
+        "target/test-runs/internal-request-ids-internal-replay-59071-1",
+        "target/test-runs/internal-recording-path-swap-59093-0",
+        "target/test-runs/internal-readback-59076-0",
+        "target/test-runs/internal-writer-drop-draft-59076-1",
+        "target/test-runs/internal-screenshot-path-swap-59100-0",
+        "target/test-runs/internal-screenshot-final-check-59103-0",
+        "target/test-runs/internal-recording-transition-success-59104-0",
+        "target/test-runs/internal-recording-transition-header-failed-59104-1",
+        "target/test-runs/internal-recording-transition-footer-failed-59104-2",
+        "target/test-runs/internal-recording-transition-render-failed-59104-3",
+        "target/test-runs/internal-replay-transition-cancel-success-59104-4",
+        "target/test-runs/internal-replay-transition-cancel-racing-io-error-59104-5",
+        "target/test-runs/internal-replay-transition-error-before-stop-59104-6"
+      ]
+    }
+  },
+  "seconds": 235.267928
+}

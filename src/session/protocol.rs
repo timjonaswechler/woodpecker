@@ -5,10 +5,59 @@ use serde_json::Value;
 
 pub const VERSION: u32 = 3;
 
+/// Requested and acknowledged image geometry. Dimensions are physical pixels;
+/// input coordinates and UI layout use dimensions divided by `scale_factor`.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Headless {
+    pub width: u32,
+    pub height: u32,
+    pub scale_factor: f32,
+}
+
+/// Actual headless device and final image descriptor. This is admission
+/// metadata, not a promise that future frames or the physical device are healthy.
+/// Strings keep the host/CLI codec independent of renderer and window backends.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RenderProfile {
+    pub backend: String,
+    pub device_type: String,
+    pub adapter: String,
+    pub format: String,
+    pub width: u32,
+    pub height: u32,
+    pub scale_factor: f32,
+    pub sample_count: u32,
+    pub ui: bool,
+}
+
+impl RenderProfile {
+    pub(crate) fn acknowledges(&self, requested: &Headless) -> bool {
+        self.backend == "metal"
+            && matches!(self.device_type.as_str(), "integrated_gpu" | "discrete_gpu")
+            && !self.adapter.is_empty()
+            && self.format == "rgba8_unorm_srgb"
+            && self.width == requested.width
+            && self.height == requested.height
+            && self.scale_factor == requested.scale_factor
+            && self.sample_count == 1
+    }
+}
+
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Capabilities {
     pub screenshot: bool,
+    /// Opt-in image capture and RenderFailed transport; absent for native sessions.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub offscreen: bool,
+    /// Confirmed logical viewport; absent for native and image-capture-only apps.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub headless: Option<Headless>,
+    /// Actual device/target admission metadata, only for explicit headless mode.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub render_profile: Option<Box<RenderProfile>>,
     /// The bridge accepted this session's requested fixed Bevy clock.
     /// Omitted for application time, preserving the existing Ready envelope.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
@@ -36,6 +85,9 @@ impl Diagnostic {
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(tag = "status", rename_all = "snake_case", deny_unknown_fields)]
 pub enum Message {
+    RenderFailed {
+        error: Diagnostic,
+    },
     EngineReady {
         ticks: u64,
     },
@@ -70,7 +122,10 @@ impl Message {
                 Some(*request_id)
             }
             Self::ProtocolError { request_id, .. } => *request_id,
-            Self::Ready { .. } | Self::EngineReady { .. } | Self::StartupFailed { .. } => None,
+            Self::Ready { .. }
+            | Self::EngineReady { .. }
+            | Self::StartupFailed { .. }
+            | Self::RenderFailed { .. } => None,
         }
     }
 }
@@ -110,6 +165,10 @@ pub fn decode(line: &str) -> Result<(u64, Command), Message> {
     })?;
     Ok((envelope.request_id, command))
 }
+
+#[cfg(test)]
+#[path = "tests/test_render_protocol.rs"]
+mod test_render_protocol;
 
 pub fn completed(id: u64, command: &str, output: impl Serialize) -> Message {
     Message::Completed {

@@ -1,0 +1,57 @@
+    Checking woodpecker_host v0.1.0 (crates/host)
+    Checking woodpecker v0.1.0 (${REPO})
+    Checking test_app v0.1.0 (test_app)
+error: manual implementation of `Option::map`
+   --> test_app/src/diagnostics/assets.rs:357:24
+    |
+357 |                   } else if let Some(shader) = asset.downcast_ref::<Shader>() {
+    |  ________________________^
+358 | |                     Some(
+359 | |                         shader
+360 | |                             .source
+...   |
+366 | |                     None
+367 | |                 }
+    | |_________________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#manual_map
+    = note: `-D clippy::manual-map` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::manual_map)]`
+help: try
+    |
+357 ~                 } else { asset.downcast_ref::<Shader>().map(|shader| shader
+358 +                             .source
+359 +                             .as_str()
+360 +                             .rsplit_once("// woodpecker-l3-version:")
+361 +                             .map_or(0, |(_, version)| version.trim().parse().unwrap())) }
+    |
+
+error: using `chunks_exact_mut` with a constant chunk size
+   --> test_app/src/diagnostics/assets.rs:480:32
+    |
+480 |             for pixel in bytes.chunks_exact_mut(4) {
+    |                                ^^^^^^^^^^^^^^^^^^^ help: consider using `as_chunks_mut` instead: `as_chunks_mut::<4>().0`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#chunks_exact_to_as_chunks
+    = note: `-D clippy::chunks-exact-to-as-chunks` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::chunks_exact_to_as_chunks)]`
+
+error: this function has too many arguments (8/7)
+  --> test_app/src/player/model.rs:82:1
+   |
+82 | / pub fn update_model(
+83 | |     player: Res<Player>,
+84 | |     nav: Res<Navigation>,
+85 | |     view: Res<ViewState>,
+...  |
+90 | |     #[cfg(feature = "automation")] variant: Option<Res<crate::diagnostics::assets::GizmoVariant>>,
+91 | | ) {
+   | |_^
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#too_many_arguments
+   = note: `-D clippy::too-many-arguments` implied by `-D warnings`
+   = help: to override `-D warnings` add `#[allow(clippy::too_many_arguments)]`
+
+error: could not compile `test_app` (lib) due to 3 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `test_app` (lib test) due to 3 previous errors

@@ -4,7 +4,8 @@ import os
 import time
 import unittest
 
-from tests._support import app_binary, ROOT, WINDOW_POSITIONS, start_server, load_config, write_app_config
+from tests._support import (app_binary, ROOT, WINDOW_POSITIONS, start_server, load_config, write_app_config,
+                            owned_process, wait_process_gone)
 
 
 class RequestCorrelationTest(unittest.TestCase):
@@ -19,6 +20,7 @@ class RequestCorrelationTest(unittest.TestCase):
         self.assertTrue(app_binary().is_file(), "Build the automation app first")
         server = start_server(self, "request-correlation")
         sessions = []
+        processes = []
         for label, (x, y) in zip(("A", "B"), WINDOW_POSITIONS):
             config = server.artifacts / f"session-{label}.toml"
             configuration = load_config()
@@ -27,7 +29,7 @@ class RequestCorrelationTest(unittest.TestCase):
             sessions.append(server.cli("session", "create", "--config", str(config))["id"])
         session_a, session_b = sessions
         self.assertNotEqual(session_a, session_b)
-        for session_id in sessions:
+        for session_id, (x, y) in zip(sessions, WINDOW_POSITIONS):
             deadline = time.monotonic() + 30
             while True:
                 detail = server.cli("session", "inspect", session_id)
@@ -38,6 +40,11 @@ class RequestCorrelationTest(unittest.TestCase):
                 if time.monotonic() >= deadline:
                     self.fail(f"Session did not become ready; see {server.artifacts}")
                 time.sleep(0.05)
+            identity = owned_process(server, None, arguments=["--window-position", f"{x},{y}"])
+            processes.append(identity)
+            server.record(["observation", "owned-session"], session_id=session_id, **identity)
+        self.assertEqual(len({identity["pid"] for identity in processes}), 2)
+        self.assertEqual(len({identity["group"] for identity in processes}), 2)
 
         # Management queries above consume no command IDs. Each submit below
         # comes from a fresh CLI process and therefore a different connection.
@@ -140,3 +147,5 @@ class RequestCorrelationTest(unittest.TestCase):
                           pending_ids=pending_ids, completed_ids=completed_ids)
         server.cli("server", "stop")
         self.assertEqual(server.process.wait(timeout=5), 0)
+        for identity in processes:
+            wait_process_gone(identity)

@@ -1,0 +1,38 @@
+
+running 1 test
+test report_signature::report_signature_contract ...
+running 1 test
+test report_signature::report_signature_contract ... Artefakte: target/test-runs/rust-report-signature-43993-1794038713867718000
+[2m2026-11-07T08:05:14.709961Z[0m [32m INFO[0m [2mbevy_render::renderer[0m[2m:[0m AdapterInfo { name: "Apple M1 Pro", vendor: 0, device: 0, device_type: IntegratedGpu, device_pci_bus_id: "", driver: "", driver_info: "", backend: Metal, subgroup_min_size: 4, subgroup_max_size: 64, transient_saves_memory: Some(true), limit_bucket: None }
+[2m2026-11-07T08:05:14.726977Z[0m [32m INFO[0m [2mbevy_pbr::cluster[0m[2m:[0m GPU clustering is supported on this device.
+[2m2026-11-07T08:05:14.726997Z[0m [32m INFO[0m [2mbevy_render::batching::gpu_preprocessing[0m[2m:[0m GPU preprocessing is fully supported on this device.
+Artefakte: target/test-runs/rust-pending-drop-43993-1794038715440872000
+Artefakte: target/test-runs/rust-history-43993-1794038722621936000
+Artefakte: target/test-runs/rust-local-provider-43993-1794038724847547000
+
+thread 'report_signature::report_signature_contract' (24023543) panicked at target/headless-l3-proof/../../tests/rust/test_local_provider.rs:167:5:
+assertion `left == right` failed: post-join outside file set
+  left: ["late-after-join", "sentinel"]
+ right: ["sentinel"]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    report_signature::report_signature_contract
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 3 filtered out; finished in 12.52s
+
+
+thread 'report_signature::report_signature_contract' (24023541) panicked at target/headless-l3-proof/../../tests/rust/support/mod.rs:41:5:
+isolated contract report_signature::report_signature_contract failed: exit status: 101
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    report_signature::report_signature_contract
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 3 filtered out; finished in 12.52s

@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "tests/headless/reuse_l3.py", line 107, in <module>
+    run(parser.parse_args())
+  File "tests/headless/reuse_l3.py", line 83, in run
+    _shared.finish_rows(rows,objects)
+  File "tests/_shared.py", line 507, in finish_rows
+    elif (rows[key].get("awaiting_join") and getattr(test, "l2_join_pending", None) is False
+          ~~~~^^^^^
+KeyError: 'tests.cli.command_errors.CommandErrorsTest.test_invalid_json_utf8_and_command_shapes_do_not_send_even_a_valid_prefix'

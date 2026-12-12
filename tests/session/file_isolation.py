@@ -6,7 +6,8 @@ from pathlib import Path
 import time
 import unittest
 
-from tests._support import app_binary, ROOT, WINDOW_POSITIONS, start_server, load_config, write_app_config
+from tests._support import (app_binary, ROOT, WINDOW_POSITIONS, start_server, load_config, write_app_config,
+                            owned_process, wait_process_gone)
 
 
 class FileIsolationTest(unittest.TestCase):
@@ -37,6 +38,7 @@ class FileIsolationTest(unittest.TestCase):
         self.assertNotIn("!", seed["player_name"])
         server = start_server(self, "file-isolation")
         sessions = []
+        processes = []
         files = []
         roots = []
         settings_type = "test_app::app::settings::Settings"
@@ -58,6 +60,9 @@ class FileIsolationTest(unittest.TestCase):
                 if time.monotonic() >= deadline:
                     self.fail(f"{label}: EngineReady missing; see {server.artifacts}")
                 time.sleep(0.05)
+            identity = owned_process(server, None, exclude=processes)
+            processes.append(identity)
+            server.record(["observation", "owned-session"], session_id=session_id, **identity)
             deadline = time.monotonic() + 10
             for additional in range(121):
                 load = server.read_resource(session_id, "test_app::level::LevelLoad")
@@ -80,6 +85,8 @@ class FileIsolationTest(unittest.TestCase):
             roots.append(root)
             files.append(path)
         session_a, session_b = sessions
+        self.assertEqual(len({identity["pid"] for identity in processes}), 2)
+        self.assertEqual(len({identity["group"] for identity in processes}), 2)
         self.assertNotEqual(roots[0].resolve(), roots[1].resolve())
         self.assertFalse(os.path.samefile(files[0], files[1]))
         bytes_b = files[1].read_bytes()
@@ -113,5 +120,7 @@ class FileIsolationTest(unittest.TestCase):
                       personal_settings_unchanged=self._fingerprint(personal) == personal_before)
         server.cli("server", "stop")
         self.assertEqual(server.process.wait(timeout=5), 0)
+        for identity in processes:
+            wait_process_gone(identity)
         self.assertEqual(json.loads(files[0].read_text()), changed)
         self.assertEqual(files[1].read_bytes(), bytes_b)

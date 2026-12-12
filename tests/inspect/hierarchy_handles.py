@@ -1,10 +1,10 @@
 """Hierarchy depth/order and stale handles follow real opt-in Bevy entity replacement."""
 import json
 import os
-import time
 import unittest
 
-from tests._support import app_binary, ROOT, start_server, load_config, write_app_config
+from tests._shared import app_session, finish_app
+from tests._support import app_binary
 
 
 class HierarchyHandlesTest(unittest.TestCase):
@@ -29,22 +29,8 @@ class HierarchyHandlesTest(unittest.TestCase):
                          "replaces a four-entity hierarchy, then release/tick; exactly two ticks, no panic. "
                          "Permission for this run is required: WOODPECKER_TEST_RENDERED=1")
         self.assertTrue(app_binary().is_file(), "Build the automation app first")
-        server = start_server(self, "hierarchy-handles")
-        config = server.artifacts / "reflection.toml"
-        configuration = load_config()
-        configuration["launch"]["arguments"][:0] = ["--woodpecker-diagnostics", "--woodpecker-reflection"]
-        write_app_config(config, configuration)
-        session_id = server.cli("session", "create", "--config", str(config))["id"]
-        deadline = time.monotonic() + 30
-        while True:
-            detail = server.cli("session", "inspect", session_id)
-            self.assertIsNone(detail["error"], detail)
-            if detail["state"] == "SessionReady":
-                break
-            self.assertEqual(detail["state"], "Starting", detail)
-            if time.monotonic() >= deadline:
-                self.fail("SessionReady deadline exceeded")
-            time.sleep(0.05)
+        server, session_id = app_session(self, "hierarchy_handles", profile="reflection")
+        detail = server.l2_group.detail
         old = self._nodes(server, session_id)
         self.assertGreater(old["child-z"]["index"], old["child-a"]["index"])
         names = {"root": "Inspect root", "child-a": "Inspect child A", "child-z": "Inspect child Z", "leaf": None}
@@ -97,5 +83,6 @@ class HierarchyHandlesTest(unittest.TestCase):
         self.assertEqual(server.read_resource(session_id, "test_app::woodpecker::SimulationTicks"), {"ticks": 2})
         server.record(["observation", "hierarchy-handles"], previous=previous, replacement=replacement,
                       depths=[0, 1, 2, 255], replacement_tree=tree)
-        server.cli("server", "stop")
-        self.assertEqual(server.process.wait(timeout=5), 0)
+        def after_join():
+            self.assertEqual(server.process.wait(timeout=5), 0)
+        finish_app(self, server, after_join)

@@ -1,0 +1,29 @@
+   Compiling woodpecker v0.1.0 (target/headless-l3-proof/atomic-checks/02-integration/tree)
+   Compiling test_app v0.1.0 (target/headless-l3-proof/atomic-checks/02-integration/tree/test_app)
+    Finished `test` profile [optimized + debuginfo] target(s) in 19.71s
+     Running unittests src/lib.rs (target/headless-app/debug/deps/test_app-8f8e0038c10bd247)
+
+running 21 tests
+test level::layout_tests::world_pick_stops_at_a_foreground_post_instead_of_the_floor_behind_it ... ok
+test level::layout_tests::all_six_stairs_join_their_floors_and_allow_body_travel_both_ways ... ok
+test level::passage_tests::moving_portal_waits_for_the_body_and_invalidates_an_active_route ... ok
+test level::passage_tests::being_below_g2_does_not_discover_the_upper_passage ... ok
+test level::passage_tests::closed_secrets_have_no_hidden_floor_click_or_route_and_reverse_exits_stay_locked ... ok
+test level::placement_tests::stair_connects_both_landings_by_route_and_body_movement ... ok
+test level::passage_tests::jumping_through_an_open_portal_discovers_the_correct_floor_after_crossing ... ok
+test level::placement_tests::workshop_gallery_edges_block_walking_but_leave_connections_open ... ok
+test level::placement_tests::workshop_guidance_reaches_the_actual_interaction_for_each_stage ... ok
+test performance::tests::no_ticks_or_frames_are_invented_before_the_sample_interval ... ok
+test level::placement_tests::decoration_colliders_can_keep_submetre_positions ... ok
+test player::camera::tests::reset_restores_camera_pose_and_projection_without_idle_drift ... ok
+test performance::tests::render_sampling_counts_real_frames_and_ticks_without_advancing_time ... ok
+test level::passage_tests::overview_cutaway_restores_in_fpv_and_never_removes_body_or_shot_blockers ... ok
+test level::placement_tests::workshop_front_aisle_and_all_three_approaches_are_clear ... ok
+test level::layout_tests::every_task_approach_is_clear_and_reachable_without_a_secret ... ok
+test level::placement_tests::malformed_pilot_metadata_is_rejected ... ok
+test level::passage_tests::every_exit_can_be_unlocked_from_inside_before_taking_its_blueprint ... ok
+test level::passage_tests::g1_can_be_opened_from_both_sides_but_is_not_a_global_shortcut_until_entered ... ok
+test level::passage_tests::opening_entering_collecting_returning_and_restart_are_independent_for_all_three_passages ... ok
+test level::layout_tests::three_cells_and_signal_work_in_two_orders_without_optional_content ... ok
+
+test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.43s

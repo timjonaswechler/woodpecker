@@ -22,6 +22,8 @@ use std::{
 };
 
 mod surface;
+#[cfg(feature = "offscreen")]
+use super::observation::{CaptureObservation, CapturePhase, Observer};
 
 #[cfg(test)]
 #[path = "capture/tests/test_readback_lifecycle.rs"]
@@ -30,10 +32,56 @@ mod test_readback_lifecycle;
 const READBACK_TIMEOUT: Duration = Duration::from_secs(30);
 const COMMAND: &str = "screenshot.capture";
 
+type WriteTask = Box<dyn FnOnce() + Send>;
+
+// One lazy encoder per Service: Control only submits serial work. Teardown
+// closes intake and joins the actual worker, including its thread-local tail.
+// A completion receipt is deliberately not used as that lifetime barrier.
+struct Writer {
+    intake: Option<mpsc::Sender<WriteTask>>,
+    worker: Option<std::thread::JoinHandle<()>>,
+}
+
+impl Writer {
+    fn new() -> Self {
+        let (sender, receiver) = mpsc::channel::<WriteTask>();
+        let worker = std::thread::spawn(move || {
+            while let Ok(task) = receiver.recv() {
+                task();
+            }
+        });
+        Self {
+            intake: Some(sender),
+            worker: Some(worker),
+        }
+    }
+
+    fn submit(&self, task: impl FnOnce() + Send + 'static) -> Result<(), Diagnostic> {
+        self.intake
+            .as_ref()
+            .unwrap()
+            .send(Box::new(task))
+            .map_err(|_| Diagnostic::new("screenshot_failed", "PNG writer is no longer available"))
+    }
+}
+
+impl Drop for Writer {
+    fn drop(&mut self) {
+        drop(self.intake.take());
+        if let Some(worker) = self.worker.take() {
+            // Even Err establishes physical termination; each encoding task
+            // independently converts its unwind into a typed command failure.
+            let _ = worker.join();
+        }
+    }
+}
+
 struct Job {
     id: u64,
     path: String,
     window: Entity,
+    #[cfg(feature = "offscreen")]
+    image: Option<Handle<Image>>,
 }
 
 struct Active {
@@ -49,14 +97,39 @@ pub(super) struct Service {
     root: Arc<Dir>,
     queue: VecDeque<Job>,
     active: Option<Active>,
-    sender: mpsc::Sender<Result<Output, Diagnostic>>,
-    receiver: Mutex<mpsc::Receiver<Result<Output, Diagnostic>>>,
+    sender: mpsc::Sender<(Entity, Result<Output, Diagnostic>)>,
+    receiver: Mutex<mpsc::Receiver<(Entity, Result<Output, Diagnostic>)>>,
+    writer: Option<Writer>,
 }
 
 impl Service {
+    pub(super) fn pending_any(&self) -> bool {
+        self.active.is_some() || !self.queue.is_empty()
+    }
+
     pub(super) fn pending(&self, id: u64) -> bool {
         self.active.as_ref().is_some_and(|a| a.job.id == id)
             || self.queue.iter().any(|job| job.id == id)
+    }
+
+    fn completions(&mut self) -> Vec<Message> {
+        let completed: Vec<_> = self.receiver.lock().unwrap().try_iter().collect();
+        completed
+            .into_iter()
+            .filter_map(|(entity, result)| {
+                if !self
+                    .active
+                    .as_ref()
+                    .is_some_and(|a| a.entity == entity && a.writing)
+                {
+                    return None;
+                }
+                let active = self.active.take().unwrap();
+                // The worker crossed the final publication guard. A delayed Control
+                // receipt cannot retroactively invalidate its already-published frame.
+                Some(response(active.job.id, result))
+            })
+            .collect()
     }
 }
 
@@ -91,8 +164,31 @@ pub(super) fn install(app: &mut App, root: &Path) {
         active: None,
         sender,
         receiver: Mutex::new(receiver),
+        writer: None,
     });
     surface::install(app);
+}
+
+#[cfg(feature = "offscreen")]
+pub(super) fn finish(world: &mut World) -> Vec<Message> {
+    if let Some(service) = world.get_resource::<Service>()
+        && let Some(active) = &service.active
+        && let Some(observer) = world.get_resource::<Observer>()
+    {
+        observer.notify(
+            observation(observer, &active.job, active.entity),
+            CapturePhase::Terminating,
+        );
+    }
+    let writer = world
+        .get_resource_mut::<Service>()
+        .and_then(|mut service| service.writer.take());
+    // A host may kill immediately after RenderFailed. The known fatal guard
+    // must remove staged bytes and the actual encoder/TLS tail must join first.
+    drop(writer);
+    world
+        .get_resource_mut::<Service>()
+        .map_or_else(Vec::new, |mut service| service.completions())
 }
 
 fn window(world: &World) -> Result<Entity, Diagnostic> {
@@ -118,12 +214,28 @@ pub(super) fn start(world: &mut World, id: u64, path: String) -> Result<(), Diag
             "renderer and screenshot service are not installed",
         )
     })?;
+    #[cfg(feature = "offscreen")]
+    let image = if world.contains_resource::<super::super::offscreen::OffscreenTarget>() {
+        Some(super::super::offscreen::target(world)?)
+    } else {
+        None
+    };
+    #[cfg(feature = "offscreen")]
+    let window = if image.is_some() {
+        Entity::PLACEHOLDER
+    } else {
+        window(world)?
+    };
+    #[cfg(not(feature = "offscreen"))]
     let window = window(world)?;
     destination::prepare(&service.root, &path)?;
-    world
-        .resource_mut::<Service>()
-        .queue
-        .push_back(Job { id, path, window });
+    world.resource_mut::<Service>().queue.push_back(Job {
+        id,
+        path,
+        window,
+        #[cfg(feature = "offscreen")]
+        image,
+    });
     Ok(())
 }
 
@@ -138,7 +250,32 @@ fn response(id: u64, result: Result<Output, Diagnostic>) -> Message {
     }
 }
 
-fn encode(root: &Dir, path: String, image: Image) -> Result<Output, Diagnostic> {
+#[cfg(feature = "offscreen")]
+fn observation(observer: &Observer, job: &Job, entity: Entity) -> CaptureObservation {
+    CaptureObservation {
+        phase: CapturePhase::ReadbackQueued,
+        request_id: job.id,
+        entity_bits: entity.to_bits(),
+        world: observer.world.clone(),
+        path: job.path.clone(),
+        target: job.image.as_ref().map_or_else(
+            || format!("window:{:?}", job.window),
+            |image| format!("image:{:?}", image.id()),
+        ),
+    }
+}
+
+fn encode(
+    root: &Dir,
+    path: String,
+    image: Image,
+    #[cfg(feature = "offscreen")] guard: Option<super::super::offscreen::Guard>,
+    #[cfg(feature = "offscreen")] observed: Option<(Observer, CaptureObservation)>,
+) -> Result<Output, Diagnostic> {
+    #[cfg(feature = "offscreen")]
+    if let Some((observer, event)) = &observed {
+        observer.notify(event.clone(), CapturePhase::Encoding);
+    }
     let image = image
         .try_into_dynamic()
         .map_err(destination::failed)?
@@ -151,6 +288,22 @@ fn encode(root: &Dir, path: String, image: Image) -> Result<Output, Diagnostic> 
     image
         .write_to(&mut bytes, image::ImageFormat::Png)
         .map_err(destination::failed)?;
+    #[cfg(feature = "offscreen")]
+    let overwritten = if guard.is_none() && observed.is_none() {
+        destination::write(root, &path, bytes.get_ref())?
+    } else {
+        destination::write_checked(root, &path, bytes.get_ref(), || {
+            if let Some((observer, event)) = &observed {
+                observer.notify(event.clone(), CapturePhase::Staged);
+            }
+            if let Some(guard) = guard {
+                guard.check()
+            } else {
+                Ok(())
+            }
+        })?
+    };
+    #[cfg(not(feature = "offscreen"))]
     let overwritten = destination::write(root, &path, bytes.get_ref())?;
     Ok(Output {
         path,
@@ -170,7 +323,14 @@ pub(super) fn poll(world: &mut World) -> Vec<Message> {
         .lock()
         .unwrap()
         .try_iter()
+        .map(|(entity, image)| (entity, Ok(image)))
         .collect();
+    #[cfg(feature = "offscreen")]
+    let images = {
+        let mut images = images;
+        images.extend(super::super::offscreen::deliveries(world));
+        images
+    };
     world.resource_scope(|world, mut service: Mut<Service>| {
         let mut responses = Vec::new();
         if service
@@ -208,6 +368,15 @@ pub(super) fn poll(world: &mut World) -> Vec<Message> {
                 .as_mut()
                 .filter(|a| a.entity == entity && !a.writing)
             {
+                let image = match image {
+                    Ok(image) => image,
+                    Err(error) => {
+                        responses.push(response(active.job.id, Err(error)));
+                        world.despawn(entity);
+                        service.active = None;
+                        continue;
+                    }
+                };
                 if active.surface.get() != Some(&true) {
                     responses.push(response(
                         active.job.id,
@@ -221,27 +390,67 @@ pub(super) fn poll(world: &mut World) -> Vec<Message> {
                     continue;
                 }
                 active.writing = true;
+                #[cfg(feature = "offscreen")]
+                let guard = active
+                    .job
+                    .image
+                    .as_ref()
+                    .and_then(|_| world.get_resource::<super::super::offscreen::Status>())
+                    .map(|s| s.guard(active.since));
+                #[cfg(feature = "offscreen")]
+                let observed = world.get_resource::<Observer>().cloned().map(|observer| {
+                    let event = observation(&observer, &active.job, entity);
+                    (observer, event)
+                });
                 let path = active.job.path.clone();
                 let root = service.root.clone();
                 let sender = service.sender.clone();
                 world.despawn(entity);
                 // Encoding and disk IO must not block Control, command intake, or rendering.
-                std::thread::spawn(move || {
-                    let _ = sender.send(encode(&root, path, image));
-                });
-            } else if let Ok(mut entity_mut) = world.get_entity_mut(entity) {
+                #[cfg(all(test, feature = "offscreen"))]
+                let writer_probe = test_readback_lifecycle::writer_ownership_draft::claim(&root);
+                let task = move || {
+                    #[cfg(all(test, feature = "offscreen"))]
+                    if let Some(probe) = writer_probe {
+                        probe.enter(root.clone());
+                    }
+                    let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+                        encode(
+                            &root,
+                            path,
+                            image,
+                            #[cfg(feature = "offscreen")]
+                            guard,
+                            #[cfg(feature = "offscreen")]
+                            observed,
+                        )
+                    }))
+                    .unwrap_or_else(|_| {
+                        Err(Diagnostic::new("screenshot_failed", "PNG writer panicked"))
+                    });
+                    let _ = sender.send((entity, result));
+                    #[cfg(all(test, feature = "offscreen"))]
+                    test_readback_lifecycle::writer_ownership_draft::encoded();
+                };
+                if let Err(error) = service.writer.get_or_insert_with(Writer::new).submit(task) {
+                    let active = service.active.take().unwrap();
+                    responses.push(response(active.job.id, Err(error)));
+                }
+            } else if let Ok(image) = image
+                && let Ok(mut entity_mut) = world.get_entity_mut(entity)
+            {
                 entity_mut.insert(Captured);
                 world.trigger(ScreenshotCaptured { entity, image });
             }
         }
-        let completion = service.receiver.lock().unwrap().try_recv().ok();
-        if let Some(result) = completion {
-            let active = service.active.take().expect("one active writer");
-            responses.push(response(active.job.id, result));
-        }
+        responses.extend(service.completions());
         if service.active.is_none() {
             while let Some(job) = service.queue.pop_front() {
-                if window(world).ok() != Some(job.window) {
+                #[cfg(feature = "offscreen")]
+                let offscreen = job.image.is_some();
+                #[cfg(not(feature = "offscreen"))]
+                let offscreen = false;
+                if !offscreen && window(world).ok() != Some(job.window) {
                     responses.push(response(
                         job.id,
                         Err(Diagnostic::new(
@@ -252,14 +461,38 @@ pub(super) fn poll(world: &mut World) -> Vec<Message> {
                     continue;
                 }
                 // Bevy drops concurrent screenshots for the same render target. Serialize them.
+                #[cfg(feature = "offscreen")]
+                let entity = if offscreen {
+                    world.spawn_empty().id()
+                } else {
+                    world.spawn(Screenshot::window(job.window)).id()
+                };
+                #[cfg(not(feature = "offscreen"))]
                 let entity = world.spawn(Screenshot::window(job.window)).id();
+                let surface = Arc::default();
+                #[cfg(feature = "offscreen")]
+                if let Some(image) = &job.image {
+                    super::super::offscreen::request(
+                        world,
+                        entity,
+                        image.clone(),
+                        Arc::clone(&surface),
+                    );
+                }
                 service.active = Some(Active {
                     job,
                     entity,
                     since: Instant::now(),
                     writing: false,
-                    surface: Arc::default(),
+                    surface,
                 });
+                #[cfg(feature = "offscreen")]
+                if let Some(observer) = world.get_resource::<Observer>() {
+                    observer.notify(
+                        observation(observer, &service.active.as_ref().unwrap().job, entity),
+                        CapturePhase::ReadbackQueued,
+                    );
+                }
                 break;
             }
         }

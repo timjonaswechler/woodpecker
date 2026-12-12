@@ -1,0 +1,23 @@
+FF
+======================================================================
+FAIL: test_recorded_images_and_log_carriers_are_bound_to_actual_bytes (tests.runner_checks.headless_l3_evidence.L3EvidenceTest.test_recorded_images_and_log_carriers_are_bound_to_actual_bytes) (field='images')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/runner_checks/headless_l3_evidence.py", line 27, in test_recorded_images_and_log_carriers_are_bound_to_actual_bytes
+    with self.assertRaisesRegex(AssertionError, pattern):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: AssertionError not raised
+
+======================================================================
+FAIL: test_recorded_images_and_log_carriers_are_bound_to_actual_bytes (tests.runner_checks.headless_l3_evidence.L3EvidenceTest.test_recorded_images_and_log_carriers_are_bound_to_actual_bytes) (field='carriers')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/runner_checks/headless_l3_evidence.py", line 27, in test_recorded_images_and_log_carriers_are_bound_to_actual_bytes
+    with self.assertRaisesRegex(AssertionError, pattern):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: AssertionError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.010s
+
+FAILED (failures=2)

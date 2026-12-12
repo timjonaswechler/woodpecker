@@ -1,13 +1,13 @@
 """One app: press right, check each of four held ticks, release, then stay still."""
 import time
 
-from _cli import CONFIG, LEVEL, PLAYER, TICKS, Run, arguments
+from _cli import LEVEL, PLAYER, TICKS, Run, arguments
 
 
 def main():
     args = arguments(__doc__)
     with Run(args, "movement") as game:
-        session = game.own(game.cli("session", "create", "--config", str(CONFIG))["id"])
+        session = game.own(game.cli("session", "create", "--config", str(game.config))["id"])
         game.wait_engine(session)
         startup_ticks = game.resource(session, TICKS)["ticks"]
 

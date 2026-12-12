@@ -1,0 +1,11 @@
+{
+  "status": "verified recorded integrity",
+  "new_gpu_execution": false,
+  "acceptance_complete": false,
+  "integrity_only": true,
+  "headless_originals": 102,
+  "native_passed": 0,
+  "native_not_executed": 99,
+  "images": 32,
+  "source_files": 474
+}

@@ -4,13 +4,41 @@ version = "0.1.0"
 edition = "2024"
 rust-version = "1.97.1"
 publish = false
+default-run = "test_zoo"
+
+[features]
+default = ["native"]
+native = ["test_app/native", "bevy/bevy_winit", "bevy/x11"]
 
 [dependencies]
-test_app = { path = "../test_app" }
+test_app = { path = "../test_app", default-features = false }
+cap-std = "3"
+cap-fs-ext = "3"
+libc = "0.2"
+async-channel = "2"
+raw-window-handle = "0.6"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+sha2 = "0.10"
+image = { version = "0.25", default-features = false, features = ["png"] }
+wgpu = { version = "=30.0.1", default-features = false, features = ["metal"] }
 bevy = { version = "=0.20.0", default-features = false, features = [
     "std", "async_executor", "multi_threaded", "bevy_asset", "bevy_window",
     "bevy_camera", "bevy_render", "bevy_core_pipeline", "bevy_ui", "bevy_ui_render",
     "bevy_ui_widgets", "ui_picking", "bevy_input_focus",
-    "bevy_winit", "bevy_log", "mouse", "keyboard", "default_font", "png", "x11",
+    "bevy_log", "mouse", "keyboard", "default_font", "png",
     "bevy_pbr", "bevy_light",
 ] }
+
+[[bin]]
+name = "zoo_native_reference"
+path = "tests/support/native_reference.rs"
+required-features = ["native"]
+
+[[bin]]
+name = "zoo_p19_probe"
+path = "tests/support/p19_probe.rs"
+
+[[bin]]
+name = "zoo_shots_probe"
+path = "tests/support/shots_probe.rs"

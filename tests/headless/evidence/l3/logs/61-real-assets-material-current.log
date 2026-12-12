@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "tests/headless/assets.py", line 118, in <module>
+    run(parser.parse_args())
+  File "tests/headless/assets.py", line 98, in run
+    assert result["before"]["live_gizmo_vertices"] == 0, "Unexpected visible gizmos require their actual geometry oracle"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Unexpected visible gizmos require their actual geometry oracle

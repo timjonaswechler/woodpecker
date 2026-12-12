@@ -18,13 +18,16 @@ inputs with the supplied Python programs](game_tests/README.md).
 
 For repeatable rendered Warp measurements and the native FPS check, use
 [`performance.py`](performance.py) with the [performance guide](../docs/performance.md).
-It starts real windows directly through the game protocol, not the server,
-and is separate from acceptance.
+It starts the real app directly through the game protocol, not the server,
+and is separate from acceptance. Native remains the default; explicit
+`--headless` uses prepared, build-bound M1-Pro/Metal inputs without OS focus/display
+calls. See the [headless measurement procedure](../docs/performance.md#headless-metal-direkt-messen).
 
 ## Before you start
 
 [Build the game and start a local server](game_tests/README.md#prepare-the-game-and-server).
-The how-tos use real game windows and isolated settings. They do not replace
+The how-tos use real game windows and isolated settings by default. The four Python
+programs also have an explicit [prepared headless mode](game_tests/README.md#run-without-a-native-window). They do not replace
 Signalstation's movement, UI or other gameplay with test logic.
 
 To connect your own game first, follow the

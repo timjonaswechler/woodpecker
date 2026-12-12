@@ -4,29 +4,37 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import sys
 import tempfile
 import time
 
 ROOT = Path(__file__).resolve().parents[2]
 CLI = ROOT / "target/debug/woodpecker"
 CONFIG = Path(__file__).with_name("app.toml")
+HEADLESS_CONFIG = Path(__file__).with_name("app-headless.toml")
 SEED = Path(__file__).with_name("settings.json")
 TICKS = "test_app::woodpecker::SimulationTicks"
+TIME = "bevy_time::time::Time<()>"
 LEVEL = "test_app::level::LevelLoad"
 PLAYER = "test_app::player::Player"
 SETTINGS = "test_app::app::settings::Settings"
 
 
-def arguments(description):
+def arguments(description, argv=None):
     parser = argparse.ArgumentParser(description=description)
     parser.add_argument("--address", required=True, help="Prestarted local server, e.g. 127.0.0.1:4100")
-    parser.add_argument(
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument(
         "--rendered", action="store_true",
         help="Acknowledge real windows; scoped permission is still required before running",
     )
-    args = parser.parse_args()
-    if not args.rendered:
-        parser.error("--rendered is required; obtain scoped graphical permission first")
+    mode.add_argument("--headless", action="store_true", help="Explicit image-target variant; GPU permission is still required")
+    parser.add_argument("--products", type=Path,
+                        help="Explicit prepared headless app/CLI manifest; no build or replacement")
+    args = parser.parse_args(argv)
+    if args.headless != (args.products is not None):
+        parser.error("--headless requires --products; native mode keeps its original build contract")
+    args.config = HEADLESS_CONFIG if args.headless else CONFIG
     if not __debug__:
         parser.error("Run without -O: these examples use assertions")
     return args
@@ -36,13 +44,46 @@ class Run:
     """Journal CLI calls and clean up only IDs confirmed by this example's creates."""
 
     def __init__(self, args, label):
-        for binary in (CLI, ROOT / "target/debug/test_app"):
-            if not binary.is_file():
+        self.headless, self.config = args.headless, args.config
+        self.cli_binary, self.app_binary = CLI, ROOT / "target/debug/test_app"
+        self.preparation = None
+        if self.headless:
+            # Share admission/provenance with the direct tool, not suite helpers.
+            sys.path.insert(0, str(ROOT / "examples"))
+            from direct_headless import AdmissionError, decode_json, digest, prepared_build, tree_hashes
+            try:
+                data = decode_json(args.products.read_text())
+                app = data["products"]["bin:test_app"]
+                client = data["products"]["bin:woodpecker"]
+                self.app_binary, self.cli_binary = Path(app["path"]), Path(client["path"])
+                sources = tree_hashes([ROOT / "Cargo.toml", ROOT / "Cargo.lock", ROOT / "src", ROOT / "crates",
+                                      ROOT / "test_app/Cargo.toml", ROOT / "test_app/src"])
+                self.preparation = prepared_build(self.app_binary, args.products, sources,
+                                                 tree_hashes([ROOT / "test_app/asset"]))
+                if set(client) != {"path", "sha256"} or digest(self.cli_binary) != client["sha256"]:
+                    raise AdmissionError("Prepared CLI binary changed")
+            except (OSError, KeyError, TypeError, ValueError) as error:
+                raise ValueError(f"Headless prepared roles rejected before any server/app action: {error}") from error
+        for binary in (self.cli_binary, self.app_binary):
+            if binary.is_symlink() or not binary.is_file():
                 raise FileNotFoundError(f"Build first (see README): {binary}")
         self.address = args.address
+        self.roots = {}
         runs = ROOT / "target/game-example-runs"
         runs.mkdir(parents=True, exist_ok=True)
         self.artifacts = Path(tempfile.mkdtemp(prefix=f"{label}-", dir=runs))
+        if self.headless:
+            template = self.config.read_text()
+            for key, value in (("manifest_path", str(ROOT / "test_app/Cargo.toml")),
+                               ("executable", str(self.app_binary))):
+                template, count = re.subn(rf"^{key}\s*=.*$",
+                    lambda _: f"{key} = {json.dumps(value, ensure_ascii=False)}", template, flags=re.M)
+                if count != 1:
+                    raise ValueError(f"Headless config needs exactly one explicit {key}")
+            self.config = self.artifacts / "app-headless.toml"
+            self.config.write_text(template)
+            self.note(prepared_build=self.preparation, cli_binary=str(self.cli_binary),
+                      app_binary=str(self.app_binary), config=str(self.config))
         self.cursors = {}
         self.stop_attempted = set()
         self.stopped = set()
@@ -54,7 +95,7 @@ class Run:
 
     def cli(self, *args, timeout=10):
         """Invoke the public CLI once. A timeout/error is never resubmitted."""
-        command = [str(CLI), "--address", self.address, *args]
+        command = [str(self.cli_binary), "--address", self.address, *args]
         self.note(command=command, status="invoking")
         try:
             result = subprocess.run(
@@ -103,6 +144,11 @@ class Run:
                 root = Path(detail["artifact_dir"])
                 if not root.is_absolute() or root.name != session_id:
                     raise RuntimeError(f"Unexpected public artifact_dir: {detail}")
+                if root in self.roots.values() and self.roots.get(session_id) != root:
+                    raise RuntimeError("Fresh sessions must not share an artifact workspace")
+                self.roots[session_id] = root
+                self.note(profile="headless" if self.headless else "native", config=str(self.config),
+                          session_id=session_id, artifact_dir=str(root), startup_state="EngineReady")
                 print(f"Session artifacts: {root}", flush=True)
                 return detail
             if detail["state"] not in ("Starting", "SessionReady"):
@@ -177,6 +223,18 @@ class Run:
                 or result["type_path"] != type_path or result["value"]["status"] != "readable"):
             raise RuntimeError(f"Resource is not readable: {item}")
         return result["value"]["value"]
+
+    def capture(self, session_id, path):
+        """Capture without simulation effects; return only our confirmed public path."""
+        if Path(path).is_absolute() or ".." in Path(path).parts:
+            raise ValueError("Capture path must stay within the owned artifact root")
+        before = (self.resource(session_id, TICKS), self.resource(session_id, TIME))
+        output = self.call(session_id, "screenshot.capture", {"path": path}, timeout=45)
+        assert output == {"path": path, "width": 1440, "height": 900, "overwritten": False}, output
+        assert (self.resource(session_id, TICKS), self.resource(session_id, TIME)) == before
+        result = self.roots[session_id] / path
+        result.resolve().relative_to(self.roots[session_id].resolve())
+        return result
 
     def stop(self, session_id):
         """One public management stop, then bounded read-only Ended observation."""

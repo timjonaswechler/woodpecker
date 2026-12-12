@@ -1,0 +1,14 @@
+F
+======================================================================
+FAIL: test_native_counts_do_not_replace_original_rows_or_final_acceptance_review (tests.runner_checks.headless_l3_evidence.L3EvidenceTest.test_native_counts_do_not_replace_original_rows_or_final_acceptance_review)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/runner_checks/headless_l3_evidence.py", line 85, in test_native_counts_do_not_replace_original_rows_or_final_acceptance_review
+    with self.assertRaisesRegex(AssertionError, "native"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: AssertionError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.006s
+
+FAILED (failures=1)

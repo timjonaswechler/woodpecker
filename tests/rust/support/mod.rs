@@ -6,6 +6,13 @@ use std::{
 };
 use woodpecker::{report, session};
 
+mod sdk_group;
+pub mod snapshot_fixtures;
+pub use sdk_group::{
+    config as sdk_config, finish as sdk_finish, history_prefix as sdk_history_prefix,
+    settled as sdk_settled, start as sdk_start, track as sdk_track,
+};
+
 /// Serialize the parent harness; each original contract runs in an exact fresh child.
 pub fn isolated(qualified: &str) -> bool {
     static WORKER: std::sync::Mutex<()> = std::sync::Mutex::new(());
@@ -20,11 +27,17 @@ pub fn isolated(qualified: &str) -> bool {
         return true;
     }
     let _worker = WORKER.lock().unwrap_or_else(|poison| poison.into_inner());
-    let status = std::process::Command::new(std::env::current_exe().unwrap())
+    let mut command = std::process::Command::new(std::env::current_exe().unwrap());
+    command
         .args(["--exact", name, "--nocapture", "--test-threads=1"])
-        .env("WOODPECKER_CONTRACT_WORKER", name)
-        .status()
-        .expect("start isolated contract worker");
+        .env("WOODPECKER_CONTRACT_WORKER", name);
+    if std::env::var_os("WOODPECKER_SDK_GROUP").is_some() {
+        command.env(
+            "WOODPECKER_SDK_GROUP_HARNESS_PID",
+            std::process::id().to_string(),
+        );
+    }
+    let status = command.status().expect("start isolated contract worker");
     assert!(
         status.success(),
         "isolated contract {name} failed: {status}"
@@ -39,6 +52,16 @@ pub fn rendered() {
         "One real manual-startup window, zero ticks. Fresh permission required: WOODPECKER_TEST_RENDERED=1"
     );
 }
+/// Only the four explicitly selected L2 SDK owners may enter the shared chain.
+/// Keep the original standalone worker mechanism independent and probeable.
+pub fn sdk_isolated(qualified: &str) -> bool {
+    let name = qualified
+        .split_once("::")
+        .expect("qualified contract name")
+        .1;
+    sdk_group::worker(name) || isolated(qualified)
+}
+
 pub fn root() -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR"))
 }
@@ -63,8 +86,25 @@ pub fn config(path: &Path) -> session::Config {
         startup: session::startup::Config,
         report: report::Config,
     }
-    let mut file: File =
-        toml::from_str(&std::fs::read_to_string(root().join("tests/app.toml")).unwrap()).unwrap();
+    let source = std::env::var_os("WOODPECKER_TEST_APP_CONFIG")
+        .map(PathBuf::from)
+        .unwrap_or_else(|| root().join("tests/app.toml"));
+    let mut file: File = toml::from_str(&std::fs::read_to_string(source).unwrap()).unwrap();
+    if std::env::var("WOODPECKER_TEST_HEADLESS").as_deref() == Ok("1") {
+        assert_eq!(
+            file.launch.headless,
+            Some(session::launch::Headless {
+                width: 1440,
+                height: 900,
+                scale_factor: 1.0,
+            }),
+            "Explicit L2 config must request the qualified headless geometry"
+        );
+        assert!(
+            file.launch.no_default_features,
+            "Headless app must exclude native features"
+        );
+    }
     file.launch.manifest_path = root().join(file.launch.manifest_path);
     file.launch.executable = Some(
         std::env::var_os("WOODPECKER_TEST_APP")
@@ -86,6 +126,7 @@ pub fn receive<T: serde::de::DeserializeOwned>(
     let until = Instant::now() + Duration::from_secs(30);
     loop {
         if let Some(value) = session.try_receive(&mut pending).unwrap() {
+            sdk_group::settled(pending.request_id().as_u64());
             return value;
         }
         assert!(Instant::now() < until, "Pending deadline; no retry");
@@ -100,6 +141,7 @@ pub fn take_once<T: serde::de::DeserializeOwned>(
     let until = Instant::now() + Duration::from_secs(30);
     loop {
         if let Some(value) = session.try_receive(pending).unwrap() {
+            sdk_group::settled(pending.request_id().as_u64());
             return value;
         }
         assert!(Instant::now() < until, "Pending deadline; no retry");

@@ -1,0 +1,14 @@
+F
+======================================================================
+FAIL: test_byte_identical_workspace_parent_redirect_is_rejected_before_f9_without_reading_outside (tests.runner_checks.headless_l3.SharedInputBoundaryTest.test_byte_identical_workspace_parent_redirect_is_rejected_before_f9_without_reading_outside)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/runner_checks/headless_l3.py", line 433, in test_byte_identical_workspace_parent_redirect_is_rejected_before_f9_without_reading_outside
+    with self.assertRaisesRegex(AssertionError, "Files/symlinks|symlinks"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: AssertionError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.009s
+
+FAILED (failures=1)

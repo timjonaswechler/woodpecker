@@ -1,0 +1,91 @@
+   Compiling woodpecker v0.1.0 (${REPO})
+    Finished `test` profile [optimized + debuginfo] target(s) in 3.17s
+     Running unittests src/lib.rs (target/debug/deps/woodpecker-e99bcbc1c41397ac)
+
+running 1 test
+
+thread 'session::headless::test_viewport::requested_viewport_has_hidpi_geometry_image_identity_and_no_native_handle' (22135607) panicked at src/session/headless.rs:54:9:
+headless requires WindowPlugin.primary_window = None
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+thread 'session::headless::test_viewport::requested_viewport_has_hidpi_geometry_image_identity_and_no_native_handle' (22135607) panicked at src/session/headless/tests/lifecycle.rs:256:9:
+Idle outer frames cleared/aged a main-world tracker or advanced simulation: [
+    Snapshot {
+        updates: 0,
+        fixed: 0,
+        startup: 1,
+        messages: 0,
+        removals: 0,
+        batch_app_removals: 0,
+        changes: 0,
+        changed: true,
+        last_clear: 0,
+        queued_messages: 0,
+        queued_removals: 0,
+        real: 0ns,
+        virtual_time: 0ns,
+        default_time: 0ns,
+        fixed_time: 0ns,
+        fixed_step: 15.625ms,
+    },
+    Snapshot {
+        updates: 0,
+        fixed: 0,
+        startup: 1,
+        messages: 0,
+        removals: 0,
+        batch_app_removals: 0,
+        changes: 0,
+        changed: false,
+        last_clear: 5,
+        queued_messages: 0,
+        queued_removals: 0,
+        real: 0ns,
+        virtual_time: 0ns,
+        default_time: 0ns,
+        fixed_time: 0ns,
+        fixed_step: 15.625ms,
+    },
+    Snapshot {
+        updates: 0,
+        fixed: 0,
+        startup: 1,
+        messages: 0,
+        removals: 0,
+        batch_app_removals: 0,
+        changes: 0,
+        changed: false,
+        last_clear: 8,
+        queued_messages: 0,
+        queued_removals: 0,
+        real: 0ns,
+        virtual_time: 0ns,
+        default_time: 0ns,
+        fixed_time: 0ns,
+        fixed_step: 15.625ms,
+    },
+    Snapshot {
+        updates: 0,
+        fixed: 0,
+        startup: 1,
+        messages: 0,
+        removals: 0,
+        batch_app_removals: 0,
+        changes: 0,
+        changed: false,
+        last_clear: 11,
+        queued_messages: 0,
+        queued_removals: 0,
+        real: 0ns,
+        virtual_time: 0ns,
+        default_time: 0ns,
+        fixed_time: 0ns,
+        fixed_step: 15.625ms,
+    },
+]
+
+thread 'session::headless::test_viewport::requested_viewport_has_hidpi_geometry_image_identity_and_no_native_handle' (22135607) panicked at src/session/headless/tests/lifecycle.rs:213:9:
+Unexpected application tick beyond requested milestone
+test session::headless::test_viewport::requested_viewport_has_hidpi_geometry_image_identity_and_no_native_handle ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.05s

@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "tests/headless/assets.py", line 118, in <module>
+    run(parser.parse_args())
+  File "tests/headless/assets.py", line 21, in run
+    assert args.output.is_absolute() and not args.output.exists() and not args.output.is_symlink()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

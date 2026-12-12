@@ -1,0 +1,7 @@
+   Compiling test_app v0.1.0 (test_app)
+    Finished `test` profile [optimized + debuginfo] target(s) in 2.80s
+     Running unittests src/main.rs (target/headless-app/debug/deps/test_app-73822372cd834960)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

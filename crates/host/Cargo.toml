@@ -5,6 +5,11 @@ edition = "2024"
 rust-version = "1.97.1"
 publish = false
 
+[[example]]
+name = "headless-l3-sdk"
+path = "../../tests/headless/sdk_l3.rs"
+required-features = ["cli"]
+
 [features]
 default = []
 server = ["dep:axum", "dep:tokio", "dep:getrandom"]

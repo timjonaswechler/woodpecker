@@ -4929,8 +4929,18 @@ dependencies = [
 name = "test_zoo"
 version = "0.1.0"
 dependencies = [
+ "async-channel",
  "bevy",
+ "cap-fs-ext",
+ "cap-std",
+ "image",
+ "libc",
+ "raw-window-handle",
+ "serde",
+ "serde_json",
+ "sha2",
  "test_app",
+ "wgpu",
 ]
 
 [[package]]
@@ -6107,6 +6117,7 @@ dependencies = [
  "tungstenite",
  "unicode-width",
  "ureq",
+ "wgpu",
 ]
 
 [[package]]

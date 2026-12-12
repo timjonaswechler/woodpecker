@@ -5,7 +5,8 @@ from pathlib import Path
 import time
 import unittest
 
-from tests._support import app_binary, ROOT, load_config, start_server, write_app_config
+from tests._support import (app_binary, ROOT, load_config, start_server, write_app_config,
+                            owned_process, file_snapshot, assert_final_files)
 
 TICKS = "test_app::woodpecker::SimulationTicks"
 
@@ -38,6 +39,7 @@ class ScreenshotOverwriteTest(unittest.TestCase):
             if time.monotonic() >= deadline:
                 self.fail("EngineReady deadline exceeded")
             time.sleep(0.05)
+        owned_process(server, None)
         startup_ticks = server.read_resource(session_id, TICKS)["ticks"]
         deadline = time.monotonic() + 10
         for additional in range(121):
@@ -69,6 +71,7 @@ class ScreenshotOverwriteTest(unittest.TestCase):
             }, timeout=45)
             self.assertEqual(output, {"path": relative, "width": 1440, "height": 900,
                                       "overwritten": overwritten})
+            captured_bytes = destination.read_bytes()
             with Image.open(destination) as image:
                 self.assertEqual(image.format, "PNG")
                 self.assertEqual(image.size, (1440, 900))
@@ -76,6 +79,7 @@ class ScreenshotOverwriteTest(unittest.TestCase):
             with Image.open(destination) as image:
                 image.load()  # Fully decode, not just the signature/IHDR.
             data = destination.read_bytes()
+            self.assertEqual(data, captured_bytes, "Published PNG changed during its original image oracle")
             self.assertNotEqual(data, sentinel)
             self.assertEqual(server.read_resource(session_id, TICKS), before_ticks)
             self.assertEqual(server.read_resource(session_id, time_type), before_time)
@@ -89,5 +93,8 @@ class ScreenshotOverwriteTest(unittest.TestCase):
         self.assertEqual(list((root / "screenshots").iterdir()), [destination])
         server.record(["observation", "screenshot-overwrite"], captures=captures, action_ticks=0,
                       test_owned_sentinel_replaced=True)
+        expected = {".": ("directory",), "repeated.png": ("file", data)}
+        self.assertEqual(file_snapshot(root / "screenshots"), expected, "No extra/temp files or symlinks")
         server.cli("server", "stop")
         self.assertEqual(server.process.wait(timeout=5), 0)
+        assert_final_files(self, server, {root / "screenshots": expected})

@@ -1,0 +1,14 @@
+F
+======================================================================
+FAIL: test_archived_ignored_inputs_require_exact_bytes_without_runtime_fallback (tests.runner_checks.headless_l3_evidence.L3EvidenceTest.test_archived_ignored_inputs_require_exact_bytes_without_runtime_fallback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/runner_checks/headless_l3_evidence.py", line 62, in test_archived_ignored_inputs_require_exact_bytes_without_runtime_fallback
+    with self.assertRaises(AssertionError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: AssertionError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (failures=1)

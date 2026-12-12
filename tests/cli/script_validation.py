@@ -1,10 +1,10 @@
 """The whole script is checked before its apparently executable prefix is submitted."""
 import json
 import os
-import time
 import unittest
 
-from tests._support import app_binary, base_config, ROOT, start_server
+from tests._shared import app_session, finish_app
+from tests._support import app_binary
 
 
 class ScriptValidationTest(unittest.TestCase):
@@ -24,18 +24,8 @@ class ScriptValidationTest(unittest.TestCase):
                          "g press/release without ticks check recovery. No OS input. "
                          "Permission required: WOODPECKER_TEST_RENDERED=1")
         self.assertTrue(app_binary().is_file(), "Build the automation app first")
-        server = start_server(self, "cli-script-validation")
-        session_id = server.cli("session", "create", "--config", str(base_config(server)))["id"]
-        deadline = time.monotonic() + 30
-        while True:
-            detail = server.cli("session", "inspect", session_id)
-            self.assertIsNone(detail["error"], detail)
-            if detail["state"] == "SessionReady":
-                break
-            self.assertEqual(detail["state"], "Starting", detail)
-            if time.monotonic() >= deadline:
-                self.fail("SessionReady deadline exceeded")
-            time.sleep(0.05)
+        server, session_id = app_session(self, "script_validation", profile="validation")
+        detail = server.l2_group.detail
         before = self._state(server, session_id)
         self.assertEqual(before["ticks"], {"ticks": 0})
         prefix = [
@@ -87,11 +77,18 @@ class ScriptValidationTest(unittest.TestCase):
         self.assertEqual(server.cli("session", "poll", session_id,
                                     "--cursor", json.dumps(cursor))["entries"], [])
         self.assertEqual(self._state(server, session_id), before)
-        # If a rejected prefix leaked into the logical queue, this fresh press fails.
-        self.assertIsNone(server.call(session_id, {
-            "command": "input.keyboard.press", "arguments": {"key": "g"}}))
-        self.assertIsNone(server.call(session_id, {
-            "command": "input.keyboard.release", "arguments": {"key": "g"}}))
-        self.assertEqual(self._state(server, session_id), before)
-        self.assertEqual(server.cli("session", "inspect", session_id)["state"], "SessionReady")
-        (server.artifacts / "observations.json").write_text(json.dumps(observations, indent=2) + "\n")
+        def before_join():
+            # These original no-tick recovery controls leave queued edges. Run
+            # at the actual terminal phase, never contaminate a successor or add a tick.
+            # If a rejected prefix leaked into the logical queue, this fresh press fails.
+            self.assertIsNone(server.call(session_id, {
+                "command": "input.keyboard.press", "arguments": {"key": "g"}}))
+            self.assertIsNone(server.call(session_id, {
+                "command": "input.keyboard.release", "arguments": {"key": "g"}}))
+            self.assertEqual(self._state(server, session_id), before)
+            self.assertEqual(server.cli("session", "inspect", session_id)["state"], "SessionReady")
+            (server.artifacts / "observations.json").write_text(json.dumps(observations, indent=2) + "\n")
+
+        def after_join():
+            self.assertEqual(server.process.wait(timeout=5), 0)
+        finish_app(self, server, after_join, before_join=before_join)

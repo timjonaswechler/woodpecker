@@ -80,13 +80,13 @@ pub(crate) fn pose_part(
 }
 
 pub fn update_model(
-    player: Res<Player>,
-    nav: Res<Navigation>,
+    (player, nav): (Res<Player>, Res<Navigation>),
     view: Res<ViewState>,
     settings: Res<Settings>,
     mut model: Single<(&mut Transform, &mut Visibility), With<PlayerModel>>,
     mut bodies: Query<(&BodyMotion, &mut Transform), Without<PlayerModel>>,
     mut gizmos: Gizmos,
+    #[cfg(feature = "automation")] variant: Option<Res<crate::diagnostics::assets::GizmoVariant>>,
 ) {
     let (ref mut player_transform, ref mut visibility) = *model;
     player_transform.translation = ground(player.position, player.height + MODEL_BOB - BODY_BOB);
@@ -127,13 +127,24 @@ pub fn update_model(
         }
     }
     if !view.first_person() {
+        let (radius, color) = (0.65, level::TEAL);
+        #[cfg(feature = "automation")]
+        let (radius, color) =
+            variant
+                .filter(|variant| variant.generation > 0)
+                .map_or((radius, color), |variant| {
+                    (
+                        0.65 * (2. + variant.generation as f32 / 1024.),
+                        Color::linear_rgb(0.8, 0.02, 0.8),
+                    )
+                });
         gizmos.circle(
             Isometry3d::new(
                 ground(player.position, player.height + 0.1),
                 Quat::from_rotation_x(-std::f32::consts::FRAC_PI_2),
             ),
-            0.65,
-            level::TEAL,
+            radius,
+            color,
         );
     }
 }

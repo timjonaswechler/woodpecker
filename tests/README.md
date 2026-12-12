@@ -13,16 +13,17 @@ Produktsuite oder Gesamtabnahme.
 
 - Vom Repository-Root auf Unix ausführen; Rust gemäß `Cargo.toml`, Cargo, Git
   und Python **3.11+** müssen verfügbar sein.
-- Nur die PNG-Tests `screenshot/capture.py` und `screenshot/overwrite.py` benötigen
-  Pillow: bei Bedarf `python3 -m pip install Pillow`. Andere Tests und Discovery
-  benötigen es nicht.
+- Die PNG-Tests `screenshot/capture.py`, `screenshot/overwrite.py` und
+  `headless/basis.py` benötigen Pillow: bei Bedarf `python3 -m pip install Pillow`.
+  Andere Tests und Discovery benötigen es nicht.
 - Grafische Läufe einschließlich Wiederholungen zuerst mit Tests, Appstarts,
   Fenstern, Eingriffen und Tickbudgets freigeben. Die konkreten Varianten und
   Aktionen stehen im jeweiligen Test. `WOODPECKER_TEST_RENDERED=1` und
   `--rendered` bestätigen nur technisch eine bereits erteilte Freigabe.
-- Desktop wach halten, Spielfenster zumindest teilweise sichtbar lassen.
-  Größe, Skalierung und Bildschirmzuordnung während einer Session nicht ändern.
-  Kein Headless-/Offscreen-Ersatz, keine OS-Eingaben oder persönlichen Settings.
+- Native bleibt Default: Desktop wach halten, Spielfenster zumindest teilweise
+  sichtbar lassen. Größe, Skalierung und Bildschirmzuordnung während einer Session
+  nicht ändern. Kein stiller Headless-/Offscreen-Ersatz; der explizite L1-Modus
+  steht unten. Keine OS-Eingaben oder persönlichen Settings.
 - Einige Fälle erzeugen absichtlich Panics, Abort, Exit, Prozesssignale,
   Dateigrößenfehler und Symlinkwechsel. Nur testeigene Prozesse und Dateien
   betroffen; normale Läufe veröffentlichen keine echten GitHub-Issues.
@@ -39,7 +40,7 @@ python3 -m tests.acceptance --list
 # Vollständigen lokalen Umfang nur bauen; keine Spielfenster. Erwarteter Exit: 2.
 python3 -m tests.acceptance --build-only
 
-# Fensterlos: 15 Python-, zehn interne Rust- und ein öffentlicher Rust-Fall.
+# Fensterlos: 15 Python-, 14 interne Rust- und ein öffentlicher Rust-Fall.
 # Erwarteter Exit auch bei bestandener Auswahl: 2, da lokale Grafiknachweise fehlen.
 python3 -m tests.acceptance --non-graphical
 
@@ -53,7 +54,7 @@ python3 -m unittest discover -s tests/runner_checks -t . -p '*.py'
 **Erst nach passender Grafikfreigabe:**
 
 ```sh
-# Gesamter lokaler Sollumfang: 94 Produkttests plus Kontrolle 3.18, kein echtes gh.
+# Nativer lokaler Sollumfang: 98 Produkttests plus Kontrolle 3.18, kein echtes gh.
 WOODPECKER_TEST_RENDERED=1 python3 -m tests.acceptance --rendered
 
 # Pilot: 16 Produkttests, keine Gesamtabnahme.
@@ -63,7 +64,7 @@ WOODPECKER_TEST_RENDERED=1 python3 -m tests.acceptance --pilot --rendered
 WOODPECKER_TEST_RENDERED=1 python3 -m tests.acceptance --negative-control --rendered
 ```
 
-Der vollständige lokale Lauf bereitet zwölf Schritte einschließlich Feature-Matrix
+Der vollständige native lokale Lauf bereitet 13 Schritte einschließlich Feature-Matrix
 und separatem Abort-Build vor.
 Teilumfänge bauen nur ihre benötigten Abhängigkeiten; `--feature-matrix` ergänzt
 explizit die Library-Kombinationen und die normale App. `--list` und `--build-only`
@@ -97,7 +98,7 @@ WOODPECKER_TEST_RENDERED=1 python3 -m tests.acceptance \
   --test tests.keyboard.movement --rendered --artifacts MANIFEST
 ```
 
-Ohne Auswahlflag gilt die gesamte lokale Suite. Ein dafür vorbereitetes Manifest
+Ohne Auswahlflag gilt die native lokale Suite. Ein dafür vorbereitetes Manifest
 muss sämtliche benötigten Programme und die Feature-Matrix abdecken. `--artifacts`
 prüft kompilierte Quellen und Assets einschließlich uncommitteter Dateien,
 Manifeste/Lockfiles, Build-Rezepte, Toolchain, Plattform und relevante
@@ -107,6 +108,202 @@ Die Programme liegen inhaltadressiert unter `target/test-products/`; gleiche
 Programme werden nicht pro Test kopiert. Auf macOS werden die zugehörigen
 Debug-Symbole beim Vorbereiten gesichert. Der Projektcheckout bleibt für Assets
 und Cargo-Metadaten erforderlich; Metadaten-/Versionsabfragen sind keine Builds.
+
+### L1: expliziter Headless-Teilumfang mit GPU
+
+Headless ist **nicht** `--non-graphical`: Dieser Modus benötigt die echte GPU,
+aktuell das vereinbarte Metalprofil, aber kein natives Fenster. Erst nach eigener
+Freigabe dieses Umfangs ausführen; Flags erteilen keine Freigabe.
+
+```sh
+python3 -m tests.acceptance --headless --list
+# Nur vorbereiten, keine App-/GPUausführung; erwarteter Exit 2.
+python3 -m tests.acceptance --headless --build-only
+# MANIFEST durch den ausgegebenen products.json-Pfad ersetzen.
+WOODPECKER_TEST_RENDERED=1 python3 -m tests.acceptance \
+  --headless --rendered --artifacts MANIFEST
+```
+
+`--headless` wählt 13 Fälle: die zehn ursprünglichen Keyboard-/Pointer-/Textowner
+mit unveränderten Assertions und drei eigene Headlessowner. [basis.py](headless/basis.py)
+prüft echten Appstart, Image-Ready, RGB-/Pause-/UI-/Unicode-/Overlaybilder und einen
+PID-gefilterten OS-Audit ohne native Fenster. Für `Time<Real>` liest der Owner
+einen ausdrücklich aktivierten Snapshot tatsächlicher Skalare/Updatezeitpunkte:
+bei jeder Extraction, auch während Pause, und mit Fortschrittskontrolle nach
+expliziten Ticks; kein Eingriff in den Clock oder zusätzliche Anwendungsschedules. [startup.py](headless/startup.py)
+führt die ursprünglichen Manual-/Engine-/vier Fehler-Startupvarianten mit lediglich
+geänderter Konfiguration aus. [terminal.py](headless/terminal.py) zerstört nach
+healthy Capture nur das eigene logische Gerät und verlangt typisiertes Ende und
+vollständiges Reaping. Die zehn Inputowner teilen eine
+zurücksetzbare Signalstation: Manual-Handshake, maximal 120 Spielbereitschaftsticks
+in zehn Sekunden, dann vor jedem Owner F9 plus drei Reset-Ticks. Aktionsticks
+bleiben unverändert zusätzlich. Der Basisfall besitzt eine eigene Session und
+seinen eigenen Engine-Startupvertrag. Zusätzlich zu den Startup-Ticks verwendet
+Basis genau drei Map-, acht Fokus-/Text- und zwei Overlay-Aktionsticks; keine
+Reparaturticks. Startup- und Terminalowner besitzen getrennte Sessions und
+Fehlerbudgets. Das ist **keine Gesamtabnahme**; auch ein vollständig bestandener
+L1-Teilumfang endet mit Exit **2**. Native Standardläufe wählen die drei eigenen
+Headlessowner nicht aus. Öffentliche Konfiguration: [headless/app.toml](headless/app.toml).
+
+Die Vorbereitung baut die rendererfreie CLI separat und `test_app` ausschließlich
+mit `--no-default-features --features automation`, ohne den nativen gemeinsamen
+Cargo-Featuregraph. Cargo-Artefakte müssen die passende Appvariante belegen;
+`--artifacts` lehnt vertauschte native/Headless-Manifeste ab. Ohne `--artifacts`
+bereitet der Runner selbst dieselben inhaltgeprüften Programme vor. Die gemeinsame
+Appkonfiguration setzt `launch.no_default_features = true`,
+`launch.headless = { width = 1440, height = 900, scale_factor = 1.0 }` und die
+vorbereitete ausführbare Datei; `tests/app.toml` bleibt unverändert.
+Quellen-, Asset-, Toolchain- und Programm-Hashprüfungen gelten unverändert.
+Andere Auswahlflags, interaktiver Host und Feature-Matrix sind nicht Teil dieses
+begrenzten L1-Modus. Der Liefervertrag steht in [L1.md](../docs/headless-plan/L1.md).
+
+### L2: Persistenz und lokale Einstiegspunkte
+
+Der ausdrückliche Modus `--headless-l2` wählt **90 Einträge**: 63 ursprüngliche
+Persistenz-/Client-/Kontrollowner, 14 interne Owner und alle 13 L1-Fälle. Kein
+externer Provider und keine Gesamtabnahme. GPUrechte müssen vorher für diesen
+Umfang erteilt sein; Native bleibt Default.
+
+```sh
+python3 -m tests.acceptance --headless-l2 --list
+CARGO_NET_OFFLINE=true python3 -m tests.acceptance --headless-l2 --build-only
+# MANIFEST auf den ausgegebenen absoluten products.json-Pfad setzen.
+WOODPECKER_TEST_RENDERED=1 CARGO_NET_OFFLINE=true python3 -m tests.acceptance \
+  --headless-l2 --rendered --artifacts "$MANIFEST"
+```
+
+Vorbereitung und bestandener Teilumfang enden mit **Exit 2**. Quellen/Assets,
+Toolchain, isolierter Automation-Build und Programmbytes müssen zum Manifest
+passen; es gibt keinen stillen Build- oder Nativefallback. `--test ID` begrenzt
+den L2-Umfang auf ursprüngliche Owner. Einzelläufe bleiben eigenständig.
+Kompatible Gruppen führen dieselben Funktionen aus; Ergebnisse werden erst nach
+wirklichem Join final. Die vier SDKowner teilen Signature → Pending-Drop → History
+→ Local-Provider, nicht Shutdown-/Eventlimit-/Snapshot-/Fake-gh-Sonderprofile.
+Nulltick-, Live- und Terminalphasen sowie abweichende Serverlimits bleiben getrennt.
+Kontamination sperrt Wiederverwendung statt Reset-/Reparaturticks oder Ersatzapp.
+
+Die vier eigenständigen Beispiele samt eigenem Server und finalen Dateihashes:
+
+```sh
+WOODPECKER_TEST_RENDERED=1 CARGO_NET_OFFLINE=true python3 -m tests.headless.examples \
+  --products "$MANIFEST" --output "$PWD/target/test-runs/l2-examples-01" --rendered
+```
+
+Die Ausgabe darf noch nicht existieren. [Direkte Messung](../docs/performance.md#headless-metal-direkt-messen)
+verwendet denselben Buildnachweis, benötigt aber keinen Server. Zusätzliche,
+ausdrücklich nicht als neue Originalfälle gezählte Lebensdauerbeweise:
+
+```sh
+# APP auf products["bin:test_app"]["path"] aus MANIFEST setzen.
+for phase in warp capture pause; do
+  WOODPECKER_TEST_RENDERED=1 python3 -m tests.headless.direct_faults \
+    --binary "$APP" --products "$MANIFEST" --phase "$phase" --rendered \
+    --output "$PWD/target/test-runs/l2-fault-$phase-01"
+done
+for mode in order queued-input owned-input; do
+  WOODPECKER_TEST_RENDERED=1 python3 -m tests.headless.reuse \
+    --products "$MANIFEST" --mode "$mode" --rendered \
+    --output "$PWD/target/test-runs/l2-reuse-$mode-01"
+done
+```
+
+Jede Phase besitzt ihre eigene vorher benannte Lebensdauer; die Schleifen sind
+keine Wiederholungen fehlgeschlagener Versuche. Der Gerätefehler zerstört nur das
+eigene logische Gerät. Er verlangt typisiertes Ende, keine Fehlbildpublikation
+und reales Reader-/Writer-/Kind-/Prozessgruppenende. Erzwungenes Beenden bleibt
+Fehler. `owned-input` ist nur eine Kontaminationsfixture, kein bestandener Originalowner.
+
+[Aktuelle Evidenz und Grenzen](headless/evidence/l2/README.md),
+[Originalowner-/Profilmatrix](../docs/headless-plan/L2.md). CPU-Audit ohne neue GPUausführung:
+
+```sh
+python3 -B -m tests.headless.audit_l2
+```
+
+**L2 lokal abgenommen:** 90/90 headless und 99/99 im vollständigen
+nativen lokalen Lauf bestanden, gleiche aktuelle Verhaltensquellen. Nach zugesagter
+Fenstersichtbarkeit bestand zuerst der unveränderte native Replay-Einzelfall,
+danach der vollständige Lauf. Keine eigenen Fokus-/Displayaktionen, versteckten
+Wiederholungen oder gelockerten Orakel. Frühere 66/1/32- und 80/1/18-Fehlversuche
+bleiben erhalten. Drei Sol-Runden: Implementationsnachprüfung und finale
+Evidenz-/Abnahmeprüfung APPROVE, S1–S3 erledigt. Kein Push oder CI-Neustart.
+L1/L2-Evidenz wird nicht überschrieben. L3 ist separat lokal abgeschlossen, L4/L5 bleiben unbegonnen.
+
+### L3: vollständiger lokaler Headless-Scope und Lebensdauer
+
+`--headless-l3` wählt **102 aktuelle lokale Original-/Kontrollzeilen** aus103:
+alle78 Python-/10 öffentlichen Rust-/14 internen Rust-/Kontrollowner bis auf den
+separat freizugebenden echten externen Provider. Originalfunktionen, Unterfälle,
+Clocks, Limits und besondere Config-/Providerprofile bleiben erhalten. L1 bleibt13,
+L2 bleibt90, nativer Full-local99. Auch vollständiger Headlesserfolg bleibt **Exit2**;
+kein nativer, externer oder globaler Ersatz-PASS.
+
+```sh
+# Plan: keine Prozesse oder Builds.
+python3 -B -m tests.acceptance --headless-l3 --list
+# Explizite Offlinevorbereitung, gültiger Build-only-Abschluss bleibt Exit2.
+CARGO_NET_OFFLINE=true python3 -B -m tests.acceptance --headless-l3 --build-only
+# MANIFEST ist der tatsächlich veröffentlichte absolute products.json-Pfad.
+WOODPECKER_TEST_RENDERED=1 CARGO_NET_OFFLINE=true python3 -B -m tests.acceptance \
+  --headless-l3 --rendered --artifacts "$MANIFEST"
+```
+
+Vor App-/GPUausführung ist eigene passende Freigabe erforderlich; Flags allein
+erteilen sie nicht. `--test`/`--category` dürfen L3 einschränken, belegen dann aber
+nicht die ungewählten Originale. `--headless-l3 --feature-matrix` ist absichtlich
+ungültig: native Feature-/Buildprüfung bleibt separat. Ein Exit2 **allein** beweist
+keinen Vorbereitungserfolg: Report auf bestandene Buildzeilen und veröffentlichte
+Produkte prüfen; Parserfehler oder unvollständige Symbole sind kein Produktmanifest.
+Vollständige Mach-O-Symbole werden atomar mit unveränderten300s veröffentlicht;
+explizit paralleler Link mit zwei Threads ist keine Laufzeitgarantie.
+
+Der Cache hält pro Rolle das aktuelle vorbereitete Produkt. Native Vorbereitung
+kann unbenutzte Headlessprogramme verdrängen: erst benötigte Headlessläufe ausführen,
+danach Native vorbereiten, oder vorhandene Read-Leases eines aktiven Verbrauchers
+verwenden. Eine kopierte JSON-Datei konserviert keine gelöschten Programme.
+Fehlende/geänderte Produkte werden vor Appstart abgelehnt, nie still ersetzt,
+neu gebaut oder mit frischen Hashes als alte Ausführung ausgegeben.
+
+Zusatzproben sind keine zusätzlichen Original-ID-Gutschriften. Die [L3-Matrix](../docs/headless-plan/L3.md)
+beschreibt tatsächliche SDK-A/B-Geräteisolation, frischen PreReady-Abbruch,
+Capture-/Map-/Writer-/Stop-/Drop-/Deadline-/Fatalverbund, unabhängige Main-/Render-
+Reader und64/512-Assetwarps sowie Wiederverwendung/vergiftete Handoffs. SDKprobe
+nur ausdrücklich offline vorbereiten; neue Outputverzeichnisse dürfen nicht existieren:
+
+```sh
+CARGO_NET_OFFLINE=true python3 -B -m tests.headless.build_sdk_l3 \
+  --output "$PWD/target/l3-sdk-01"
+# Beispiel einer echten Zusatzprobe, nach derselben passenden App-/GPUfreigabe:
+WOODPECKER_TEST_RENDERED=1 CARGO_NET_OFFLINE=true python3 -B -m tests.headless.isolation \
+  --rendered --phase capture --products "$MANIFEST" \
+  --sdk-products "$PWD/target/l3-sdk-01/products.json" \
+  --output "$PWD/target/l3-isolation-capture-01"
+```
+
+**L3 lokal abgenommen:**102/102 Scope,22 eigenständige Shared-Owner,
+Verbund-/Negativproben, acht SDK-GPUfälle und direkte Einstiege bestehen.
+Implementationsnachprüfung nach zwei Sol-Runden APPROVE, S1–S3 erledigt.
+Nach frischer ausdrücklicher Zusicherung von entsperrtem Mac und wenigstens
+teilweise sichtbaren Fenstern während des ganzen Laufs bestehen auch aktuelle
+Native99/99, Exit0 in235s. Keine kontinuierliche Sichtbarkeitsmessung oder
+kausale Surfacekorrektur behauptet; keine Fokus-/Fensteraktionen. Native Builds,
+SDK-Windowlesskontrollen und L2-Historie waren kein Ersatz. Runde3 bestätigt finale
+Evidenz-/Abnahmereife APPROVE. Die danach im eigenen Archiv entdeckte Inputverlustlücke
+S4 ist durch exakte Carrier behoben und in einer gezielten vierten Runde unabhängig
+APPROVE. 162 Harnesschecks einschließlich sieben CPU-Evidenzkontrollen bestehen;
+keine offenen Findings, ausschließlich lokale Commits.
+Keine OS-Fokus-/Displayaktionen, kein Push/CI/L4/L5.
+
+[Separate portable L3-Evidenz](headless/evidence/l3/README.md), ohne neue GPUausführung:
+
+```sh
+python3 -B -m tests.headless.audit_l3                  # Exit0: aufgezeichnete lokale L3-Abnahme
+python3 -B -m tests.headless.audit_l3 --integrity-only # nur aufgezeichnete Integrität, keine neue Ausführung
+```
+
+Der Auditor kontrolliert Source-/Carrier-/RGB-/Oracle-/Joinquittungen, qualifiziert
+aber keinen neuen App-/GPUlauf. `--integrity-only` bestätigt keine fehlende Native-
+oder Reviewabnahme. Persönliche Pfade und interne Threadkennungen bleiben privat.
 
 ### Gemeinsame laufende Anwendung
 
@@ -200,8 +397,8 @@ wiederverwendbarer Cache, kein anderes normales Buildprofil. Die kleine enginefr
 Abort-Fixture verwendet das Produktionsprotokoll und echte Panic-Hooks. Feature-
 Audits bauen in eigenen temporären Bäumen; ihre vollständigen Logs bleiben erhalten,
 ihre Compilerbäume nicht. Unveränderte Audits dürfen ihren inhaltgeprüften Nachweis
-wiederverwenden. CLI, Spiel und Rust-Verträge verwenden gemeinsam aufgelöste
-Dependency-Features statt dauerhaft mehrfacher Renderer-Varianten.
+wiederverwenden. Native Spiel- und Rust-Verträge verwenden gemeinsam aufgelöste
+Dependency-Features; der explizite Headless-Appbuild bleibt davon getrennt.
 Vorbereitete Programme behalten nur den neuesten vorbereiteten
 Quellstand mit einer Programmversion je Rolle;
 auch erneutes Linken desselben Codes darf nicht unbegrenzt Kopien erzeugen.
@@ -261,7 +458,7 @@ Varianten und packt die verbleibenden Cargo-Ausgaben verlustfrei. Es zählt dana
 macOS-Symbole bleiben unverpackt, laufende Verbraucher behalten ihre Leases.
 Weder Profile noch Compilerflags werden dafür umgestellt. Der gemessene Ruhebestand
 liegt nach freigegebener Bereinigung alter Logs unter dieser Grenze; den genauen
-Stand dokumentiert der [Testsuite-Plan](../docs/testing-plan.md#aktuelle-erweiterung-vorbereitete-programme-und-kleinerer-buildgraph).
+Stand dokumentiert der [Testsuite-Plan](../docs/testing-plan.md#frühere-erweiterung-vorbereitete-programme-und-kleinerer-buildgraph).
 
 Das ist **kein 5-GB-Spitzenlimit beim Bauen**. Vor neuem Kompilieren braucht der
 Cache seinen normalen entpackten Platz. Die Vorbereitung stellt ihn automatisch
@@ -299,8 +496,8 @@ python3 -m unittest discover -s tests/session -t . -p 'invalid_launch_config.py'
 # Öffentlicher Rust-Vertrag ohne Session oder Fenster.
 cargo test --locked --features cli --test contracts handle_encoding::handle_encoding_contract -- --exact --nocapture
 
-# Alle zehn internen Owner-Tests ohne Spielfenster.
-cargo test --locked --features cli,ui,screenshot --lib -- --nocapture --test-threads=1
+# Alle 14 internen Owner-Tests ohne Spielfenster.
+cargo test --locked --features cli,ui,screenshot,offscreen --lib -- --nocapture --test-threads=1
 ```
 
 **Grafische Einzelfälle erst freigeben und mit denselben App-Features bauen:**
@@ -360,8 +557,9 @@ baut nur Driver und Automation-App ohne GitHub-Anfrage oder Spielstart.
 
 ## Inventar und Zuständigkeiten
 
-95 Produkttests: **75 Python + zehn öffentliche Rust + zehn interne Rust**.
-94 sind lokal, einer extern. Mit Kontrolle 3.18 enthält das Inventar 96 Einträge;
+102 Produkttests: **78 Python + zehn öffentliche Rust + 14 interne Rust**.
+101 sind lokal (davon drei zusätzliche Headlessowner), einer extern.
+Mit Kontrolle 3.18 enthält das Inventar 103 Einträge;
 `runner_checks/` gehört nicht zu den Produkttests. Das tatsächliche Inventar
 und die Buildauswahl kommen aus `acceptance.py --list`, nicht aus Laufchroniken.
 
@@ -374,6 +572,7 @@ und die Buildauswahl kommen aus `acceptance.py --list`, nicht aus Laufchroniken.
 | [keyboard](keyboard/) | 3 | Bewegung, einmalige Aktion und Übergänge; 3.12, 4.20–4.21 |
 | [pointer](pointer/) | 5 | UI-Picking, relative Bewegung, Buttons, Scroll und Ablehnungen; 4.22–4.26 |
 | [text](text/) | 2 | Unicode, Fokus und UTF-8-/Widget-Grenzen; 4.27–4.28 |
+| [headless](headless/) | 3 | Echte App-/UI-/Text-/Capturebilder, ursprüngliche Startup-/Fehlerowner und realer typisierter Geräteverlust; nur explizit `--headless` / `--headless-l2` / `--headless-l3` |
 | [screenshot](screenshot/) | 4 | Bild-Fixture, erster Tick, Overwrite und sichere Pfade; 3.13, 4.29–4.31 |
 | [recording](recording/) | 3 | Dateivertrag, Barrieren und I/O-Fehler; 4.32–4.34 |
 | [replay](replay/) | 5 | Frische Session, Vorvalidierung, Stop, Exklusivität und Blockierung; 3.14, 4.35–4.38 |
@@ -391,11 +590,16 @@ seriell gestarteten Prozess; globale Hooks und Lifecycle-Zustand werden nicht
 geteilt. Nur der letzte läuft ohne Spielfenster; Rust-Ownership,
 Pending-Drop und direkte Session-Lebensdauer sind keine doppelten CLI-Tests.
 
-Die zehn internen Tests liegen bei ihren tatsächlichen Ownern unter `src/`
+Die 14 internen Tests liegen bei ihren tatsächlichen Ownern unter `src/`
 (`cfg(test)`): native Inputs, Textzielbindung, Readback-Lebensdauer, Screenshot-
 und Recording-/Replay-Pfadaustausch, Session-Identität, Request-ID-Erschöpfung,
 Übergangsrennen, Reportabschluss (4.71–4.78, 4.82) und die getrennten Asset-
-Nachrichtenströme für Tick und Renderframe. Sie steuern reale
+Nachrichtenströme für Tick und Renderframe. Dazu kommen drei fensterlose Ownerfälle
+für den finalen Publicationcheck, Offscreen-Terminalguards und den Renderfehler-
+Wirevertrag sowie ein CPUcheck des öffentlichen Headless-Viewporthelpers für
+HiDPI, Imageidentität und Ablehnung vorhandener Windows. Der
+[achtfache lokale GPU-/SDK-Nachweis](fixtures/offscreen/README.md)
+ist separat und zählt nicht als automatische Standardausführung. Sie steuern reale
 World-/Datei-/Koordinatorgrenzen instanzlokal, keine nachgebaute Produktlogik,
 keine Winit-/GPU-Abnahme oder neue öffentliche API.
 

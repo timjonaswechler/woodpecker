@@ -1,0 +1,34 @@
+version = 1
+
+[launch]
+manifest_path = "test_app/Cargo.toml"
+package = "test_app"
+features = ["automation"]
+no_default_features = true
+# Prepared separately by the caller. No cargo-run fallback for this variant.
+executable = "../target/debug/test_app"
+headless = { width = 1440, height = 900, scale_factor = 1.0 }
+arguments = ["--settings-seed", "../examples/game_tests/settings.json"]
+
+[launch.target]
+kind = "binary"
+name = "test_app"
+
+[tick.pace]
+kind = "as_fast_as_possible"
+
+[tick.clock]
+kind = "fixed"
+seconds_per_tick = 0.016666667
+
+[startup]
+kind = "engine"
+timeout_seconds = 60
+max_ticks = 3600
+
+[report]
+tracing_errors = false
+output = "reports"
+
+[report.provider]
+kind = "local"

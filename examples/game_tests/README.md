@@ -45,6 +45,33 @@ list the app starts and actions for each program.
    extra commands. Choose **one** task below. Its Python program creates and
    prepares its own sessions, so do not create one manually for it.
 
+## Run without a native window
+
+This opt-in uses the same game, assets, actions and assertions on the qualified
+Apple M1 Pro/Metal profile (1440×900 physical pixels, scale 1). It still needs
+explicit GPU permission, but no display activation or clipboard access. Native
+commands above remain unchanged.
+
+1. Prepare the isolated app and renderer-free CLI with
+   `python3 -m tests.acceptance --headless-l2 --build-only` (expected exit 2).
+   Set `MANIFEST` to the emitted absolute `products.json` path. Do not reuse a
+   manifest after changing its compiled sources/assets or build environment.
+2. Start your own loopback server using that manifest's `bin:woodpecker` executable,
+   as above. Set `ADDRESS` to its address.
+3. Choose one program and pass the explicit prepared products:
+
+   ```sh
+   python3 examples/game_tests/movement.py --address "$ADDRESS" --headless --products "$MANIFEST"
+   # The same flags work for feedback.py, text.py and replay.py.
+   ```
+
+The helper checks both executable hashes and headless build provenance and writes
+an owned config with an absolute prepared app path. It never builds or falls back
+to a native app. Each program stops its own sessions; your server remains yours.
+For a bounded run of all four with an owned server and final file hashes after
+server join, use the [L2 verification entry point](../../tests/README.md#l2-persistenz-und-lokale-einstiegspunkte).
+L2 is locally accepted for that profile; this mode is not general hardware/platform support.
+
 ## Check movement while a key is held
 
 **Goal:** verify that a single key press keeps moving the player until release.

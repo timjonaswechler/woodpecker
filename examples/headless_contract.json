@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "ready": {
+    "status": "ready", "version": 3,
+    "capabilities": {
+      "screenshot": true, "offscreen": true, "fixed_clock": true,
+      "headless": {"width": 1440, "height": 900, "scale_factor": 1.0},
+      "render_profile": {
+        "backend": "metal", "device_type": "integrated_gpu", "adapter": "Apple M1 Pro",
+        "format": "rgba8_unorm_srgb", "width": 1440, "height": 900,
+        "scale_factor": 1.0, "sample_count": 1, "ui": true
+      }
+    }
+  },
+  "outputs": [
+    {"command":"tick.warp.start","arguments":{"ticks":3,"pace":null},"output":{"requested_ticks":3,"executed_ticks":3,"outcome":"completed"},"valid":true},
+    {"command":"tick.warp.start","arguments":{"ticks":3,"pace":null},"output":{"requested_ticks":3,"executed_ticks":1,"outcome":"stopped"},"valid":true},
+    {"command":"tick.warp.start","arguments":{"ticks":3,"pace":null},"output":{"requested_ticks":4,"executed_ticks":3,"outcome":"completed"},"valid":false},
+    {"command":"tick.warp.start","arguments":{"ticks":3,"pace":null},"output":{"requested_ticks":3,"outcome":"completed"},"valid":false},
+    {"command":"tick.warp.start","arguments":{"ticks":3,"pace":null},"output":{"requested_ticks":true,"executed_ticks":1,"outcome":"completed"},"valid":false},
+    {"command":"tick.warp.start","arguments":{"ticks":3,"pace":null},"output":{"requested_ticks":3,"executed_ticks":3,"outcome":"completed","extra":0},"valid":false},
+    {"command":"tick.warp.stop","arguments":{},"output":{"was_running":false},"valid":true},
+    {"command":"tick.warp.stop","arguments":{},"output":{"was_running":"false"},"valid":false},
+    {"command":"inspect.query","arguments":{"source":"resources","selector":{"kind":"all"},"projection":{"kind":"value"}},"output":{"items":[{"kind":"resource","result":{"kind":"value","type_path":"test_app::woodpecker::SimulationTicks","value":{"status":"readable","value":{"ticks":0}}}}]},"valid":true},
+    {"command":"inspect.query","arguments":{"source":"resources","selector":{"kind":"all"},"projection":{"kind":"value"}},"output":{"wrong":true},"valid":false},
+    {"command":"inspect.query","arguments":{"source":"resources","selector":{"kind":"all"},"projection":{"kind":"value"}},"output":{"items":[{"kind":"resource","result":{"kind":"value","type_path":"test_app::woodpecker::SimulationTicks"}}]},"valid":false},
+    {"command":"inspect.query","arguments":{"source":"resources","selector":{"kind":"all"},"projection":{"kind":"value"}},"output":{"items":[{"kind":"resource","result":{"kind":"value","type_path":"opaque","value":{"status":"unavailable","reason":"not_serializable"}}}]},"valid":true},
+    {"command":"inspect.query","arguments":{"source":"resources","selector":{"kind":"all"},"projection":{"kind":"value"}},"output":{"items":[{"kind":"resource","result":{"kind":"value","type_path":"opaque","value":{"status":"unavailable","reason":"invented"}}}]},"valid":false},
+    {"command":"inspect.query","arguments":{"source":"resources","selector":{"kind":"all"},"projection":{"kind":"metadata"}},"output":{"items":[{"kind":"resource","result":{"kind":"metadata","type_path":"opaque"}}]},"valid":true},
+    {"command":"inspect.query","arguments":{"source":"entities","entity":null,"with":[],"without":[],"projection":{"kind":"summary"}},"output":{"items":[{"kind":"entity","entity":{"index":1,"generation":0},"result":{"kind":"summary","name":null,"component_count":2}}]},"valid":true},
+    {"command":"screenshot.capture","arguments":{"path":"frame.png"},"output":{"path":"frame.png","width":1440,"height":900,"overwritten":false},"valid":true},
+    {"command":"screenshot.capture","arguments":{"path":"frame.png"},"output":{"path":"wrong.png","width":1440,"height":900,"overwritten":false},"valid":false},
+    {"command":"screenshot.capture","arguments":{"path":"frame.png"},"output":{"path":"frame.png","width":0,"height":900,"overwritten":false},"valid":false},
+    {"command":"screenshot.capture","arguments":{"path":"frame.png"},"output":{"path":"frame.png","width":1440,"height":900,"overwritten":false,"extra":0},"valid":false},
+    {"command":"input.keyboard.press","arguments":{"key":"f8"},"output":null,"valid":true},
+    {"command":"input.keyboard.press","arguments":{"key":"f8"},"output":{},"valid":false},
+    {"command":"shutdown","arguments":{},"output":null,"valid":true},
+    {"command":"shutdown","arguments":{},"output":{},"valid":false},
+    {"command":"input.pointer.move_by","arguments":{"delta":[1.0,2.0]},"output":null,"valid":true},
+    {"command":"tick.warp.set_pace","arguments":{"pace":{"kind":"ticks_per_second","target":2.0}},"output":{"pace":{"kind":"ticks_per_second","target":2.0}},"valid":true},
+    {"command":"tick.warp.set_pace","arguments":{"pace":{"kind":"as_fast_as_possible"}},"output":{"pace":{"kind":"as_fast_as_possible","extra":0}},"valid":true,
+     "compatibility":"existing v3 serde unit-variant acceptance; native behavior is not migrated"}
+  ]
+}

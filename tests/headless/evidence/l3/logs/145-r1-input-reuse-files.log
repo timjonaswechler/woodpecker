@@ -1,0 +1,1 @@
+{"validated": true, "joined": true, "mode": "files", "fixture_only": true, "expected_contamination_rejection": true, "completed_original_bodies": ["tests.text.unicode_input.UnicodeInputTest.test_unicode_and_newlines_reach_pointer_focused_notes_only_after_ticks"]}

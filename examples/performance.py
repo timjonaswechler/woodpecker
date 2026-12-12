@@ -2,7 +2,8 @@
 
 Run from the repository root: python3 examples/performance.py --help.
 The direct game protocol removes CLI startup/polling from Warp timing. It uses
-real windows, explicit counted ticks, fixed time, and the game's own counters.
+explicit counted ticks, fixed time, and the game's own counters. Native window
+measurements and explicitly selected headless RenderFPS have separate profiles.
 """
 import argparse
 import json
@@ -15,13 +16,18 @@ import subprocess
 import threading
 import time
 
+try:
+    from .direct_headless import CONFIG as HEADLESS_CONFIG, Game, admit, fresh_workspace, json_digest
+except ImportError:
+    from direct_headless import CONFIG as HEADLESS_CONFIG, Game, admit, fresh_workspace, json_digest
+
 ROOT = Path(__file__).resolve().parents[1]
 TICKS = "test_app::woodpecker::SimulationTicks"
 TIME = "bevy_time::time::Time<()>"
 METRICS = "test_app::performance::Metrics"
 
 
-class Game:
+class NativeGame:
     def __init__(self, binary, directory, extra):
         self.directory = directory.resolve()
         self.directory.mkdir(parents=True, exist_ok=False)
@@ -131,6 +137,9 @@ class Game:
 
 
 def run(args):
+    # Select the adapter before even collecting native display metadata.
+    if args.headless:
+        return run_headless(args)
     args.output.mkdir(parents=True, exist_ok=False)
     manifest = dict(binary=str(args.binary.resolve()), arguments=args.app_arg,
         ticks=args.ticks, repeats=args.repeats, warmup_ticks=120,
@@ -151,20 +160,68 @@ def run(args):
     (args.output / "manifest.json").write_text(json.dumps(manifest, indent=2))
     if args.native:
         return native(args, manifest)
-    game = Game(args.binary, args.output / "session", args.app_arg)
+    game = NativeGame(args.binary, args.output / "session", args.app_arg)
+    return controlled(args, manifest, game)
+
+
+def run_headless(args):
+    fresh_workspace(args.output)
+    _, profile, config = admit(args.binary, args.output / "session", args.profile, args.config)
+    if args.compare:
+        reference = json.loads(args.compare.with_name("manifest.json").read_text())
+        if (not isinstance(reference, dict) or reference.get("mode") != "headless"
+                or not isinstance(reference.get("profile"), dict)
+                or reference["profile"].get("runtime_platform") != profile["runtime_platform"]):
+            raise ValueError("Headless reference driver/platform profile does not match")
+    args.output.mkdir(parents=True, exist_ok=False)
+    manifest = dict(mode="headless", binary=str(args.binary.absolute()),
+        binary_sha256=profile["binary"]["sha256"], profile=profile, ticks=args.ticks,
+        repeats=args.repeats, warmup_ticks=120, setup_tick_limit=120, setup_seconds_limit=10,
+        fixed_seconds_per_tick=0.016666667, window_pixels=[1440, 900], scale_factor=1,
+        raise_owned_window=False, target_descriptor=config["render_profile"],
+        fps_axis="RenderFPS", monitor_presents=False, arguments=config["arguments"],
+        input_profile_sha256=json_digest(profile))
+    (args.output / "manifest.json").write_text(json.dumps(manifest, indent=2))
+    game = Game(args.binary, args.output / "session", profile=args.profile, config=args.config)
+    manifest["pid"] = game.process.pid
+    return controlled(args, manifest, game)
+
+
+def controlled(args, manifest, game):
     rows = []
     try:
+        if args.headless:
+            (args.output / "manifest.json").write_text(json.dumps(manifest, indent=2))
         game.ready()
+        if args.headless:
+            manifest["render_profile"] = game.render_profile
+            manifest["render_profile_sha256"] = game.render_profile_sha256
+            (args.output / "manifest.json").write_text(json.dumps(manifest, indent=2))
+        setup_deadline = time.monotonic() + 10
         for setup_ticks in range(121):
-            if game.resource("test_app::level::LevelLoad") == "Ready":
+            if args.headless:
+                remaining = setup_deadline - time.monotonic()
+                assert remaining > 0, "Level not ready within 120 explicit ticks / 10 s"
+                load = game.resource("test_app::level::LevelLoad", timeout=remaining)
+                assert time.monotonic() <= setup_deadline, "Level readiness exceeded 10 s"
+            else:
+                load = game.resource("test_app::level::LevelLoad")
+            if load == "Ready":
                 break
             assert setup_ticks < 120, "Level did not become ready within the setup tick budget"
-            game.warp(1)
+            if args.headless:
+                assert load == "Loading", load
+                remaining = setup_deadline - time.monotonic()
+                assert remaining > 0, "Level readiness exceeded 10 s"
+                game.warp(1, timeout=remaining)
+            else:
+                game.warp(1)
         game.warp(120)
         game.call("screenshot.capture", {"path": "scene.png"})
         scene(game.directory / "scene.png")
         for repeat in range(args.repeats):
-            game.raise_window()
+            if not args.headless:
+                game.raise_window()
             before = game.resource(TICKS)["ticks"]
             before_time = game.resource(TIME)["elapsed_secs_f64"]
             started = time.monotonic()
@@ -176,9 +233,14 @@ def run(args):
             assert abs(simulated - args.ticks * 0.016666667) < 1e-9, simulated
             row = dict(repeat=repeat, ticks=args.ticks, seconds=elapsed, tps=args.ticks / elapsed,
                        metrics=game.resource(METRICS, optional=True))
+            if args.headless:
+                assert row["metrics"] is not None, "Headless RenderFPS metrics missing"
+                row["render_fps"] = row["metrics"]["fps"]
+                row["pid"] = game.process.pid
             rows.append(row)
             print(json.dumps(row), flush=True)
-        game.raise_window()
+        if not args.headless:
+            game.raise_window()
         frozen_ticks = game.resource(TICKS)
         frozen_time = game.resource(TIME)
         time.sleep(1)
@@ -209,10 +271,11 @@ def run(args):
             paused_metrics=idle, latencies=latencies)
         (args.output / "result.json").write_text(json.dumps(summary, indent=2))
         if args.verify:
-            verify(game, args.capture)
+            verify(game, args.capture, headless=args.headless)
         if args.capture:
             time.sleep(1)
-            game.raise_window()
+            if not args.headless:
+                game.raise_window()
             game.call("screenshot.capture", {"path": "performance.png"})
             scene(game.directory / "performance.png")
     finally:
@@ -221,12 +284,19 @@ def run(args):
     summary["time_channel_warnings"] = log.count("time_system did not receive")
     (args.output / "result.json").write_text(json.dumps(summary, indent=2))
     print(json.dumps(dict(time_channel_warnings=summary["time_channel_warnings"])))
-    assert subprocess.check_output(["system_profiler", "SPDisplaysDataType"], text=True) == manifest["hardware"], "Display configuration changed during measurement; result is invalid"
+    if not args.headless:
+        assert subprocess.check_output(["system_profiler", "SPDisplaysDataType"], text=True) == manifest["hardware"], "Display configuration changed during measurement; result is invalid"
     if args.compare:
         reference = json.loads(args.compare.read_text())
         assert reference.get("validated") is True, "Reference did not complete its validation"
         reference_manifest = json.loads(args.compare.with_name("manifest.json").read_text())
-        for field in ("hardware", "ticks", "repeats", "warmup_ticks", "fixed_seconds_per_tick", "window_pixels", "scale_factor", "window_position", "build_profile"):
+        fields = ("hardware", "ticks", "repeats", "warmup_ticks", "fixed_seconds_per_tick", "window_pixels", "scale_factor", "window_position", "build_profile")
+        if args.headless:
+            assert reference_manifest.get("mode") == "headless", "Headless and native measurements are separate baselines"
+            fields = ("mode", "ticks", "repeats", "warmup_ticks", "fixed_seconds_per_tick", "window_pixels", "scale_factor", "target_descriptor", "render_profile", "render_profile_sha256", "arguments", "fps_axis")
+            for field in ("assets_sha256", "seed", "config", "runtime_platform"):
+                assert manifest["profile"][field] == reference_manifest["profile"][field], f"Measurement inputs differ: {field}"
+        for field in fields:
             assert manifest[field] == reference_manifest[field], f"Measurement conditions differ: {field}"
         assert summary["min_tps"] > reference["max_tps"], "No gain outside reference spread"
         for metric in ("inspect_seconds", "stop_seconds"):
@@ -257,7 +327,7 @@ def scene(path):
             assert fraction >= 0.9, f"Missing {name}: {fraction:.3f} in {path}"
 
 
-def verify(game, capture):
+def verify(game, capture, *, headless=False):
     """Behavior checks run after measurement, never inside its timed workload."""
     before = game.resource(METRICS)
     for expected in (not before["overlay"], before["overlay"]):
@@ -283,7 +353,8 @@ def verify(game, capture):
     assert metrics["warp_running"] and metrics["target_tps"] is None, metrics
     assert metrics["tps"] > 0 and metrics["simulation_speed"] > 0, metrics
     if capture:
-        game.raise_window()
+        if not headless:
+            game.raise_window()
         game.call("screenshot.capture", {"path": "warp.png"})
         scene(game.directory / "warp.png")
     assert game.call("tick.warp.stop", {}) == {"was_running": True}
@@ -341,7 +412,7 @@ def native(args, manifest):
     print(json.dumps(result))
 
 
-if __name__ == "__main__":
+def arguments(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--binary", type=Path, default=ROOT / "target/debug/test_app")
     parser.add_argument("--output", type=Path, required=True)
@@ -350,10 +421,26 @@ if __name__ == "__main__":
     parser.add_argument("--app-arg", action="append", default=[])
     parser.add_argument("--capture", action="store_true")
     parser.add_argument("--verify", action="store_true", help="Exercise overlay toggle, paced/max progress, capture and paused clocks after timing")
-    parser.add_argument("--native", action="store_true", help="Observe the native game for a bounded 8 seconds instead of issuing Warps")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--native", action="store_true", help="Observe the native game for a bounded 8 seconds instead of issuing Warps")
+    mode.add_argument("--headless", action="store_true", help="Explicit strict offscreen adapter; never invokes native focus/display tools")
+    parser.add_argument("--profile", type=Path, help="Pinned prepared inputs from direct_headless.py --write-profile; required for --headless")
+    parser.add_argument("--config", type=Path, default=HEADLESS_CONFIG, help="Explicit headless config; all app arguments must be pinned here")
     parser.add_argument("--compare", type=Path, help="Reference result.json; require gain beyond spread and no Inspect/Stop latency regression")
     parser.add_argument("--require-metrics", action="store_true", help="Require the new counters; omit only for the old reference binary")
-    options = parser.parse_args()
+    options = parser.parse_args(argv)
+    if not __debug__:
+        parser.error("Run without -O: measurement oracles use assertions")
     if options.ticks <= 0 or options.repeats <= 0:
         parser.error("ticks and repeats must be positive")
-    run(options)
+    if options.headless and (options.profile is None or options.app_arg):
+        parser.error("--headless requires --profile and app arguments exclusively from --config")
+    if options.headless:
+        options.require_metrics = True
+    if not options.headless and (options.profile is not None or options.config != HEADLESS_CONFIG):
+        parser.error("--profile/--config are headless-only")
+    return options
+
+
+if __name__ == "__main__":
+    run(arguments())

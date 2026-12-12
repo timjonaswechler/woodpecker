@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "target/headless-l3-proof/atomic-checks/03-evidence/tree/tests/headless/audit_l3.py", line 293, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "target/headless-l3-proof/atomic-checks/03-evidence/tree/tests/headless/audit_l3.py", line 281, in main
+    validate_sources(data)
+  File "target/headless-l3-proof/atomic-checks/03-evidence/tree/tests/headless/audit_l3.py", line 27, in validate_sources
+    assert sha(regular(ROOT, name)) == checksum, f"compiled source/asset changed: {name}"
+               ^^^^^^^^^^^^^^^^^^^
+  File "target/headless-l3-proof/atomic-checks/03-evidence/tree/tests/headless/audit_l3.py", line 48, in regular
+    assert path.is_file(), f"Missing evidence file: {name}"
+           ^^^^^^^^^^^^^^
+AssertionError: Missing evidence file: tests/prototypes/headless-boundary-study/Cargo.lock

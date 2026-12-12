@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "target/headless-l3-proof/study_symbols_2.py", line 12, in <module>
+    try:os.killpg(process.pid,0);absent=False
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted

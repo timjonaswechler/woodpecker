@@ -1,0 +1,8 @@
+test_macho_symbols_keep_the_deadline_and_never_publish_an_incomplete_bundle (tests.runner_checks.artifacts.ArtifactsTest.test_macho_symbols_keep_the_deadline_and_never_publish_an_incomplete_bundle) ... ok
+test_prepared_manifest_reuses_the_same_file_and_rejects_changed_source (tests.runner_checks.artifacts.ArtifactsTest.test_prepared_manifest_reuses_the_same_file_and_rejects_changed_source) ... ok
+test_publication_copies_only_required_roles_and_rejects_missing_ones (tests.runner_checks.artifacts.ArtifactsTest.test_publication_copies_only_required_roles_and_rejects_missing_ones) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.660s
+
+OK

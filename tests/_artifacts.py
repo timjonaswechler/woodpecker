@@ -29,7 +29,8 @@ def inputs(root=ROOT):
             relative = path.relative_to(root)
             if ((path.suffix == ".rs" and relative.parts[0] in ("src", "crates", "test_app", "test_zoo", "tests"))
                     or name in ("Cargo.toml", "Cargo.lock", "build.rs")
-                    or str(relative) in ("tests/_builds.py", "tests/_artifacts.py", "tests/_audits.py")
+                    or str(relative) in ("tests/_builds.py", "tests/_artifacts.py", "tests/_audits.py",
+                                         "examples/headless_contract.json")
                     or relative.parts[:2] == ("test_app", "asset") or relative.parts[0] == ".cargo"):
                 result[str(relative)] = digest(path)
     configs = [Path.home() / ".cargo/config", Path.home() / ".cargo/config.toml"]
@@ -111,7 +112,7 @@ def _publish(logs, destination, *, root, feature_matrix, expected_inputs, roles)
             if not symbols.exists():
                 with tempfile.TemporaryDirectory(prefix=".symbols-", dir=directory) as staging:
                     staged = Path(staging) / symbols.name
-                    subprocess.run(["dsymutil", str(source), "-o", str(staged)], check=True,
+                    subprocess.run(["dsymutil", "--linker", "parallel", "--num-threads", "2", str(source), "-o", str(staged)], check=True,
                                    stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, timeout=300)
                     staged.replace(symbols)
             if symbols.is_symlink() or not (symbols / "Contents/Resources/DWARF" / source.name).is_file():

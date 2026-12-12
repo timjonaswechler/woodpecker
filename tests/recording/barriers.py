@@ -2,10 +2,10 @@
 import json
 import os
 from pathlib import Path
-import time
 import unittest
 
-from tests._support import app_binary, base_config, ROOT, start_server
+from tests._shared import app_session, finish_app
+from tests._support import app_binary
 from tests.recording import read_jsonl
 
 
@@ -17,18 +17,8 @@ class RecordingBarriersTest(unittest.TestCase):
                          "are pipelined around file boundaries. No forced transition timing or retries. "
                          "Permission required: WOODPECKER_TEST_RENDERED=1")
         self.assertTrue(app_binary().is_file(), "Build the automation app first")
-        server = start_server(self, "recording-barriers")
-        session_id = server.cli("session", "create", "--config", str(base_config(server)))["id"]
-        deadline = time.monotonic() + 30
-        while True:
-            detail = server.cli("session", "inspect", session_id)
-            self.assertIsNone(detail["error"], detail)
-            if detail["state"] == "SessionReady":
-                break
-            self.assertEqual(detail["state"], "Starting", detail)
-            if time.monotonic() >= deadline:
-                self.fail("SessionReady deadline exceeded")
-            time.sleep(0.05)
+        server, session_id = app_session(self, "barriers", profile="live")
+        detail = server.l2_group.detail
         root = Path(detail["artifact_dir"])
         pending = server.cli("session", "submit", session_id, "--command", json.dumps({
             "command": "recording.stop", "arguments": {},
@@ -133,6 +123,7 @@ class RecordingBarriersTest(unittest.TestCase):
         self.assertEqual(len(read_jsonl(root / "recordings/recovered.jsonl")), 2)
         server.record(["observation", "recording-barriers"], recorded_commands=3, path_rejections=rejections,
                       transition_races="deferred to 4.78, not claimed by this test")
-        server.cli("server", "stop")
-        self.assertEqual(server.process.wait(timeout=5), 0)
-        self.assertEqual(path.read_bytes(), original_bytes)
+        def after_join():
+            self.assertEqual(server.process.wait(timeout=5), 0)
+            self.assertEqual(path.read_bytes(), original_bytes)
+        finish_app(self, server, after_join)

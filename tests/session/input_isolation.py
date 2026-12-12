@@ -3,7 +3,8 @@ import os
 import time
 import unittest
 
-from tests._support import app_binary, ROOT, WINDOW_POSITIONS, start_server, load_config, write_app_config
+from tests._support import (app_binary, ROOT, WINDOW_POSITIONS, start_server, load_config, write_app_config,
+                            owned_process, wait_process_gone)
 
 
 class InputIsolationTest(unittest.TestCase):
@@ -48,6 +49,7 @@ class InputIsolationTest(unittest.TestCase):
         self.assertTrue(app_binary().is_file(), "Build the automation app first")
         server = start_server(self, "input-isolation")
         sessions = []
+        processes = []
         ticks_type = "test_app::woodpecker::SimulationTicks"
         player_type = "test_app::player::Player"
         keys_type = "bevy_input::button_input::ButtonInput<bevy_input::keyboard::KeyCode>"
@@ -70,6 +72,9 @@ class InputIsolationTest(unittest.TestCase):
                 if time.monotonic() >= deadline:
                     self.fail(f"{label} engine did not become ready; see {server.artifacts}")
                 time.sleep(0.05)
+            identity = owned_process(server, None, exclude=processes)
+            processes.append(identity)
+            server.record(["observation", "owned-session"], session_id=session_id, **identity)
             startup_ticks = server.read_resource(session_id, ticks_type)["ticks"]
             # Read game readiness separately. Every extra tick is explicit here.
             deadline = time.monotonic() + 10
@@ -87,6 +92,8 @@ class InputIsolationTest(unittest.TestCase):
                           startup_ticks=startup_ticks, additional_ticks=additional_ticks)
 
         session_a, session_b = sessions
+        self.assertEqual(len({identity["pid"] for identity in processes}), 2)
+        self.assertEqual(len({identity["group"] for identity in processes}), 2)
         self.assertNotEqual(session_a, session_b)
         initial = {}
         for session_id in sessions:
@@ -164,3 +171,5 @@ class InputIsolationTest(unittest.TestCase):
                       moved_a=moved_a, applied_pointer=active, released_pointer=released[0])
         server.cli("server", "stop")
         self.assertEqual(server.process.wait(timeout=5), 0)
+        for identity in processes:
+            wait_process_gone(identity)

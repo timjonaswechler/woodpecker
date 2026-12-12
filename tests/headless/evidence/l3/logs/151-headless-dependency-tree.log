@@ -1,0 +1,1379 @@
+test_app v0.1.0 (test_app)
+├── bevy v0.20.0
+│   └── bevy_internal v0.20.0
+│       ├── bevy_a11y v0.20.0
+│       │   ├── accesskit v0.24.1
+│       │   │   └── uuid v1.26.1
+│       │   │       ├── getrandom v0.4.3
+│       │   │       │   ├── cfg-if v1.0.4
+│       │   │       │   └── libc v0.2.189
+│       │   │       └── serde_core v1.0.229
+│       │   ├── bevy_app v0.20.0
+│       │   │   ├── bevy_derive v0.20.0 (proc-macro)
+│       │   │   │   ├── bevy_macro_utils v0.20.0
+│       │   │   │   │   ├── proc-macro2 v1.0.107
+│       │   │   │   │   │   └── unicode-ident v1.0.24
+│       │   │   │   │   ├── quote v1.0.47
+│       │   │   │   │   │   └── proc-macro2 v1.0.107 (*)
+│       │   │   │   │   ├── syn v2.0.119
+│       │   │   │   │   │   ├── proc-macro2 v1.0.107 (*)
+│       │   │   │   │   │   ├── quote v1.0.47 (*)
+│       │   │   │   │   │   └── unicode-ident v1.0.24
+│       │   │   │   │   └── toml_edit v0.25.15+spec-1.1.0
+│       │   │   │   │       ├── indexmap v2.14.2
+│       │   │   │   │       │   ├── equivalent v1.0.2
+│       │   │   │   │       │   └── hashbrown v0.17.1
+│       │   │   │   │       ├── toml_datetime v1.1.2+spec-1.1.0
+│       │   │   │   │       ├── toml_parser v1.1.5+spec-1.1.0
+│       │   │   │   │       │   └── winnow v1.0.4
+│       │   │   │   │       └── winnow v1.0.4
+│       │   │   │   ├── quote v1.0.47 (*)
+│       │   │   │   └── syn v2.0.119 (*)
+│       │   │   ├── bevy_ecs v0.20.0
+│       │   │   │   ├── arrayvec v0.7.8
+│       │   │   │   ├── bevy_ecs_macros v0.20.0 (proc-macro)
+│       │   │   │   │   ├── bevy_ecs_macro_logic v0.20.0
+│       │   │   │   │   │   ├── bevy_macro_utils v0.20.0 (*)
+│       │   │   │   │   │   ├── proc-macro2 v1.0.107 (*)
+│       │   │   │   │   │   ├── quote v1.0.47 (*)
+│       │   │   │   │   │   └── syn v2.0.119 (*)
+│       │   │   │   │   ├── bevy_macro_utils v0.20.0 (*)
+│       │   │   │   │   ├── proc-macro2 v1.0.107 (*)
+│       │   │   │   │   ├── quote v1.0.47 (*)
+│       │   │   │   │   └── syn v2.0.119 (*)
+│       │   │   │   ├── bevy_platform v0.20.0
+│       │   │   │   │   ├── bytemuck v1.25.2
+│       │   │   │   │   │   └── bytemuck_derive v1.12.1 (proc-macro)
+│       │   │   │   │   │       ├── proc-macro2 v1.0.107 (*)
+│       │   │   │   │   │       ├── quote v1.0.47 (*)
+│       │   │   │   │   │       └── syn v3.0.5
+│       │   │   │   │   │           ├── proc-macro2 v1.0.107 (*)
+│       │   │   │   │   │           ├── quote v1.0.47 (*)
+│       │   │   │   │   │           └── unicode-ident v1.0.24
+│       │   │   │   │   ├── foldhash v0.2.0
+│       │   │   │   │   ├── futures-lite v2.6.1
+│       │   │   │   │   │   ├── fastrand v2.5.0
+│       │   │   │   │   │   ├── futures-core v0.3.34
+│       │   │   │   │   │   ├── futures-io v0.3.34
+│       │   │   │   │   │   ├── parking v2.2.1
+│       │   │   │   │   │   └── pin-project-lite v0.2.17
+│       │   │   │   │   ├── hashbrown v0.16.1
+│       │   │   │   │   │   ├── equivalent v1.0.2
+│       │   │   │   │   │   └── serde_core v1.0.229
+│       │   │   │   │   ├── serde v1.0.229
+│       │   │   │   │   │   ├── serde_core v1.0.229
+│       │   │   │   │   │   └── serde_derive v1.0.229 (proc-macro)
+│       │   │   │   │   │       ├── proc-macro2 v1.0.107 (*)
+│       │   │   │   │   │       ├── quote v1.0.47 (*)
+│       │   │   │   │   │       └── syn v3.0.5 (*)
+│       │   │   │   │   └── spin v0.12.3
+│       │   │   │   ├── bevy_ptr v0.20.0
+│       │   │   │   ├── bevy_reflect v0.20.0
+│       │   │   │   │   ├── assert_type_match v0.1.1 (proc-macro)
+│       │   │   │   │   │   ├── proc-macro2 v1.0.107 (*)
+│       │   │   │   │   │   ├── quote v1.0.47 (*)
+│       │   │   │   │   │   └── syn v2.0.119 (*)
+│       │   │   │   │   ├── bevy_platform v0.20.0 (*)
+│       │   │   │   │   ├── bevy_ptr v0.20.0
+│       │   │   │   │   ├── bevy_reflect_derive v0.20.0 (proc-macro)
+│       │   │   │   │   │   ├── bevy_macro_utils v0.20.0 (*)
+│       │   │   │   │   │   ├── indexmap v2.14.2 (*)
+│       │   │   │   │   │   ├── proc-macro2 v1.0.107 (*)
+│       │   │   │   │   │   ├── quote v1.0.47 (*)
+│       │   │   │   │   │   └── syn v2.0.119 (*)
+│       │   │   │   │   ├── bevy_utils v0.20.0
+│       │   │   │   │   │   ├── async-channel v2.5.0
+│       │   │   │   │   │   │   ├── concurrent-queue v2.5.0
+│       │   │   │   │   │   │   │   └── crossbeam-utils v0.8.23
+│       │   │   │   │   │   │   ├── event-listener-strategy v0.5.4
+│       │   │   │   │   │   │   │   ├── event-listener v5.4.2
+│       │   │   │   │   │   │   │   │   ├── parking v2.2.1
+│       │   │   │   │   │   │   │   │   └── pin-project-lite v0.2.17
+│       │   │   │   │   │   │   │   └── pin-project-lite v0.2.17
+│       │   │   │   │   │   │   ├── futures-core v0.3.34
+│       │   │   │   │   │   │   └── pin-project-lite v0.2.17
+│       │   │   │   │   │   ├── bevy_platform v0.20.0 (*)
+│       │   │   │   │   │   ├── disqualified v1.0.0
+│       │   │   │   │   │   ├── indexmap v2.14.2
+│       │   │   │   │   │   │   ├── equivalent v1.0.2
+│       │   │   │   │   │   │   ├── hashbrown v0.17.1
+│       │   │   │   │   │   │   │   └── foldhash v0.2.0
+│       │   │   │   │   │   │   └── serde_core v1.0.229
+│       │   │   │   │   │   └── thread_local v1.1.10
+│       │   │   │   │   │       └── cfg-if v1.0.4
+│       │   │   │   │   ├── derive_more v2.1.1
+│       │   │   │   │   │   └── derive_more-impl v2.1.1 (proc-macro)
+│       │   │   │   │   │       ├── convert_case v0.10.0
+│       │   │   │   │   │       │   └── unicode-segmentation v1.13.3
+│       │   │   │   │   │       ├── proc-macro2 v1.0.107 (*)
+│       │   │   │   │   │       ├── quote v1.0.47 (*)
+│       │   │   │   │   │       ├── syn v2.0.119 (*)
+│       │   │   │   │   │       └── unicode-xid v0.2.6
+│       │   │   │   │   │       [build-dependencies]
+│       │   │   │   │   │       └── rustc_version v0.4.1
+│       │   │   │   │   │           └── semver v1.0.28
+│       │   │   │   │   ├── disqualified v1.0.0
+│       │   │   │   │   ├── downcast-rs v2.0.2
+│       │   │   │   │   ├── erased-serde v0.4.10
+│       │   │   │   │   │   ├── serde_core v1.0.229
+│       │   │   │   │   │   └── typeid v1.0.3
+│       │   │   │   │   ├── foldhash v0.2.0
+│       │   │   │   │   ├── glam v0.33.12
+│       │   │   │   │   │   ├── approx v0.5.1
+│       │   │   │   │   │   │   └── num-traits v0.2.19
+│       │   │   │   │   │   │       └── libm v0.2.16
+│       │   │   │   │   │   │       [build-dependencies]
+│       │   │   │   │   │   │       └── autocfg v1.5.1
+│       │   │   │   │   │   ├── bytemuck v1.25.2 (*)
+│       │   │   │   │   │   ├── encase v0.12.1
+│       │   │   │   │   │   │   ├── const_panic v0.2.17
+│       │   │   │   │   │   │   │   └── typewit v1.15.2
+│       │   │   │   │   │   │   ├── encase_derive v0.12.1 (proc-macro)
+│       │   │   │   │   │   │   │   └── encase_derive_impl v0.12.1
+│       │   │   │   │   │   │   │       ├── proc-macro2 v1.0.107 (*)
+│       │   │   │   │   │   │   │       ├── quote v1.0.47 (*)
+│       │   │   │   │   │   │   │       └── syn v2.0.119 (*)
+│       │   │   │   │   │   │   └── thiserror v2.0.20
+│       │   │   │   │   │   │       └── thiserror-impl v2.0.20 (proc-macro)
+│       │   │   │   │   │   │           ├── proc-macro2 v1.0.107 (*)
+│       │   │   │   │   │   │           ├── quote v1.0.47 (*)
+│       │   │   │   │   │   │           └── syn v3.0.5 (*)
+│       │   │   │   │   │   ├── libm v0.2.16
+│       │   │   │   │   │   ├── rand v0.10.2
+│       │   │   │   │   │   │   └── rand_core v0.10.1
+│       │   │   │   │   │   └── serde_core v1.0.229
+│       │   │   │   │   ├── indexmap v2.14.2 (*)
+│       │   │   │   │   ├── inventory v0.3.24
+│       │   │   │   │   ├── serde v1.0.229 (*)
+│       │   │   │   │   ├── smallvec v1.16.1
+│       │   │   │   │   ├── smol_str v0.2.2
+│       │   │   │   │   │   └── serde v1.0.229 (*)
+│       │   │   │   │   ├── thiserror v2.0.20 (*)
+│       │   │   │   │   ├── uuid v1.26.1 (*)
+│       │   │   │   │   ├── variadics_please v2.0.0 (proc-macro)
+│       │   │   │   │   │   ├── quote v1.0.47 (*)
+│       │   │   │   │   │   └── unsynn v0.3.0
+│       │   │   │   │   │       ├── mutants v0.0.3 (proc-macro)
+│       │   │   │   │   │       ├── proc-macro2 v1.0.107 (*)
+│       │   │   │   │   │       └── rustc-hash v2.1.3
+│       │   │   │   │   └── wgpu-types v30.0.1
+│       │   │   │   │       ├── bitflags v2.13.2
+│       │   │   │   │       │   ├── bytemuck v1.25.2 (*)
+│       │   │   │   │       │   └── serde_core v1.0.229
+│       │   │   │   │       ├── bytemuck v1.25.2 (*)
+│       │   │   │   │       ├── log v0.4.34
+│       │   │   │   │       ├── naga-types v30.0.1
+│       │   │   │   │       │   ├── hashbrown v0.17.1 (*)
+│       │   │   │   │       │   ├── indexmap v2.14.2 (*)
+│       │   │   │   │       │   ├── rustc-hash v1.1.0
+│       │   │   │   │       │   ├── serde v1.0.229 (*)
+│       │   │   │   │       │   └── thiserror v2.0.20 (*)
+│       │   │   │   │       ├── raw-window-handle v0.6.2
+│       │   │   │   │       ├── serde v1.0.229 (*)
+│       │   │   │   │       └── static_assertions v1.1.0
+│       │   │   │   ├── bevy_tasks v0.20.0
+│       │   │   │   │   ├── async-channel v2.5.0 (*)
+│       │   │   │   │   ├── async-executor v1.14.0
+│       │   │   │   │   │   ├── async-task v4.7.1
+│       │   │   │   │   │   ├── concurrent-queue v2.5.0 (*)
+│       │   │   │   │   │   ├── fastrand v2.5.0
+│       │   │   │   │   │   ├── futures-lite v2.6.1 (*)
+│       │   │   │   │   │   ├── pin-project-lite v0.2.17
+│       │   │   │   │   │   └── slab v0.4.12
+│       │   │   │   │   ├── async-task v4.7.1
+│       │   │   │   │   ├── atomic-waker v1.1.2
+│       │   │   │   │   ├── bevy_platform v0.20.0 (*)
+│       │   │   │   │   ├── concurrent-queue v2.5.0 (*)
+│       │   │   │   │   ├── crossbeam-queue v0.3.14
+│       │   │   │   │   │   └── crossbeam-utils v0.8.23
+│       │   │   │   │   ├── derive_more v2.1.1 (*)
+│       │   │   │   │   └── futures-lite v2.6.1 (*)
+│       │   │   │   ├── bevy_utils v0.20.0 (*)
+│       │   │   │   ├── bitflags v2.13.2 (*)
+│       │   │   │   ├── bumpalo v3.20.3
+│       │   │   │   ├── concurrent-queue v2.5.0 (*)
+│       │   │   │   ├── derive_more v2.1.1 (*)
+│       │   │   │   ├── fixedbitset v0.5.7
+│       │   │   │   ├── indexmap v2.14.2 (*)
+│       │   │   │   ├── log v0.4.34
+│       │   │   │   ├── nonmax v0.5.5
+│       │   │   │   ├── rand v0.10.2 (*)
+│       │   │   │   ├── serde v1.0.229 (*)
+│       │   │   │   ├── slotmap v1.1.1
+│       │   │   │   │   [build-dependencies]
+│       │   │   │   │   └── version_check v0.9.5
+│       │   │   │   ├── smallvec v1.16.1
+│       │   │   │   ├── thiserror v2.0.20 (*)
+│       │   │   │   └── variadics_please v2.0.0 (proc-macro) (*)
+│       │   │   ├── bevy_platform v0.20.0 (*)
+│       │   │   ├── bevy_reflect v0.20.0 (*)
+│       │   │   ├── bevy_tasks v0.20.0 (*)
+│       │   │   ├── bevy_utils v0.20.0 (*)
+│       │   │   ├── ctrlc v3.5.2
+│       │   │   │   ├── dispatch2 v0.3.1
+│       │   │   │   │   ├── bitflags v2.13.2 (*)
+│       │   │   │   │   ├── block2 v0.6.2
+│       │   │   │   │   │   └── objc2 v0.6.4
+│       │   │   │   │   │       └── objc2-encode v4.1.0
+│       │   │   │   │   ├── libc v0.2.189
+│       │   │   │   │   └── objc2 v0.6.4 (*)
+│       │   │   │   └── nix v0.31.3
+│       │   │   │       ├── bitflags v2.13.2 (*)
+│       │   │   │       ├── cfg-if v1.0.4
+│       │   │   │       └── libc v0.2.189
+│       │   │   │       [build-dependencies]
+│       │   │   │       └── cfg_aliases v0.2.2
+│       │   │   ├── downcast-rs v2.0.2
+│       │   │   ├── log v0.4.34
+│       │   │   ├── thiserror v2.0.20 (*)
+│       │   │   └── variadics_please v2.0.0 (proc-macro) (*)
+│       │   ├── bevy_derive v0.20.0 (proc-macro) (*)
+│       │   ├── bevy_ecs v0.20.0 (*)
+│       │   └── bevy_reflect v0.20.0 (*)
+│       ├── bevy_app v0.20.0 (*)
+│       ├── bevy_asset v0.20.0
+│       │   ├── async-broadcast v0.7.2
+│       │   │   ├── event-listener v5.4.2 (*)
+│       │   │   ├── event-listener-strategy v0.5.4 (*)
+│       │   │   ├── futures-core v0.3.34
+│       │   │   └── pin-project-lite v0.2.17
+│       │   ├── async-channel v2.5.0 (*)
+│       │   ├── async-fs v2.2.0
+│       │   │   ├── async-lock v3.4.2
+│       │   │   │   ├── event-listener v5.4.2 (*)
+│       │   │   │   ├── event-listener-strategy v0.5.4 (*)
+│       │   │   │   └── pin-project-lite v0.2.17
+│       │   │   ├── blocking v1.7.0
+│       │   │   │   ├── async-channel v2.5.0 (*)
+│       │   │   │   ├── async-task v4.7.1
+│       │   │   │   ├── futures-io v0.3.34
+│       │   │   │   ├── futures-lite v2.6.1 (*)
+│       │   │   │   └── piper v0.2.5
+│       │   │   │       ├── atomic-waker v1.1.2
+│       │   │   │       ├── fastrand v2.5.0
+│       │   │   │       └── futures-io v0.3.34
+│       │   │   └── futures-lite v2.6.1 (*)
+│       │   ├── async-io v2.6.0
+│       │   │   ├── cfg-if v1.0.4
+│       │   │   ├── concurrent-queue v2.5.0 (*)
+│       │   │   ├── futures-io v0.3.34
+│       │   │   ├── futures-lite v2.6.1 (*)
+│       │   │   ├── parking v2.2.1
+│       │   │   ├── polling v3.11.0
+│       │   │   │   ├── cfg-if v1.0.4
+│       │   │   │   └── rustix v1.1.4
+│       │   │   │       ├── bitflags v2.13.2 (*)
+│       │   │   │       ├── errno v0.3.14
+│       │   │   │       │   └── libc v0.2.189
+│       │   │   │       └── libc v0.2.189
+│       │   │   ├── rustix v1.1.4 (*)
+│       │   │   └── slab v0.4.12
+│       │   │   [build-dependencies]
+│       │   │   └── autocfg v1.5.1
+│       │   ├── async-lock v3.4.2 (*)
+│       │   ├── atomicow v1.2.0
+│       │   ├── bevy_app v0.20.0 (*)
+│       │   ├── bevy_asset_macros v0.20.0 (proc-macro)
+│       │   │   ├── bevy_macro_utils v0.20.0 (*)
+│       │   │   ├── proc-macro2 v1.0.107 (*)
+│       │   │   ├── quote v1.0.47 (*)
+│       │   │   └── syn v2.0.119 (*)
+│       │   ├── bevy_diagnostic v0.20.0
+│       │   │   ├── atomic-waker v1.1.2
+│       │   │   ├── bevy_app v0.20.0 (*)
+│       │   │   ├── bevy_ecs v0.20.0 (*)
+│       │   │   ├── bevy_platform v0.20.0 (*)
+│       │   │   ├── bevy_tasks v0.20.0 (*)
+│       │   │   ├── bevy_time v0.20.0
+│       │   │   │   ├── bevy_app v0.20.0 (*)
+│       │   │   │   ├── bevy_ecs v0.20.0 (*)
+│       │   │   │   ├── bevy_platform v0.20.0 (*)
+│       │   │   │   ├── bevy_reflect v0.20.0 (*)
+│       │   │   │   ├── crossbeam-channel v0.5.17
+│       │   │   │   │   └── crossbeam-utils v0.8.23
+│       │   │   │   └── log v0.4.34
+│       │   │   ├── const-fnv1a-hash v1.1.0
+│       │   │   └── log v0.4.34
+│       │   ├── bevy_ecs v0.20.0 (*)
+│       │   ├── bevy_platform v0.20.0 (*)
+│       │   ├── bevy_reflect v0.20.0 (*)
+│       │   ├── bevy_tasks v0.20.0 (*)
+│       │   ├── bevy_utils v0.20.0 (*)
+│       │   ├── bitflags v2.13.2 (*)
+│       │   ├── blake3 v1.8.7
+│       │   │   ├── arrayvec v0.7.8
+│       │   │   ├── cfg-if v1.0.4
+│       │   │   └── constant_time_eq v0.4.2
+│       │   │   [build-dependencies]
+│       │   │   └── cc v1.4.6
+│       │   │       ├── find-msvc-tools v0.1.12
+│       │   │       └── shlex v2.0.1
+│       │   ├── crossbeam-channel v0.5.17 (*)
+│       │   ├── derive_more v2.1.1 (*)
+│       │   ├── disqualified v1.0.0
+│       │   ├── downcast-rs v2.0.2
+│       │   ├── either v1.18.0
+│       │   ├── futures-io v0.3.34
+│       │   ├── futures-lite v2.6.1 (*)
+│       │   ├── futures-util v0.3.34
+│       │   │   ├── futures-core v0.3.34
+│       │   │   ├── futures-macro v0.3.34 (proc-macro)
+│       │   │   │   ├── proc-macro2 v1.0.107 (*)
+│       │   │   │   ├── quote v1.0.47 (*)
+│       │   │   │   └── syn v3.0.5 (*)
+│       │   │   ├── futures-task v0.3.34
+│       │   │   ├── pin-project-lite v0.2.17
+│       │   │   └── slab v0.4.12
+│       │   ├── ron v0.12.2
+│       │   │   ├── bitflags v2.13.2 (*)
+│       │   │   ├── once_cell v1.21.4
+│       │   │   ├── serde v1.0.229 (*)
+│       │   │   ├── serde_derive v1.0.229 (proc-macro) (*)
+│       │   │   ├── typeid v1.0.3
+│       │   │   └── unicode-ident v1.0.24
+│       │   ├── serde v1.0.229 (*)
+│       │   ├── stackfuture v0.3.1
+│       │   │   └── const_panic v0.2.17 (*)
+│       │   ├── thiserror v2.0.20 (*)
+│       │   ├── tracing v0.1.44
+│       │   │   ├── pin-project-lite v0.2.17
+│       │   │   ├── tracing-attributes v0.1.31 (proc-macro)
+│       │   │   │   ├── proc-macro2 v1.0.107 (*)
+│       │   │   │   ├── quote v1.0.47 (*)
+│       │   │   │   └── syn v2.0.119 (*)
+│       │   │   └── tracing-core v0.1.36
+│       │   │       └── once_cell v1.21.4
+│       │   └── uuid v1.26.1 (*)
+│       ├── bevy_camera v0.20.0
+│       │   ├── bevy_app v0.20.0 (*)
+│       │   ├── bevy_asset v0.20.0 (*)
+│       │   ├── bevy_color v0.20.0
+│       │   │   ├── bevy_curve v0.20.0
+│       │   │   │   ├── bevy_math v0.20.0
+│       │   │   │   │   ├── approx v0.5.1 (*)
+│       │   │   │   │   ├── bevy_reflect v0.20.0 (*)
+│       │   │   │   │   ├── derive_more v2.1.1 (*)
+│       │   │   │   │   ├── glam v0.33.12 (*)
+│       │   │   │   │   ├── libm v0.2.16
+│       │   │   │   │   ├── rand v0.10.2 (*)
+│       │   │   │   │   ├── serde v1.0.229 (*)
+│       │   │   │   │   ├── thiserror v2.0.20 (*)
+│       │   │   │   │   └── variadics_please v2.0.0 (proc-macro) (*)
+│       │   │   │   ├── itertools v0.14.0
+│       │   │   │   │   └── either v1.18.0
+│       │   │   │   ├── serde v1.0.229 (*)
+│       │   │   │   ├── thiserror v2.0.20 (*)
+│       │   │   │   └── variadics_please v2.0.0 (proc-macro) (*)
+│       │   │   ├── bevy_math v0.20.0 (*)
+│       │   │   ├── bevy_reflect v0.20.0 (*)
+│       │   │   ├── bytemuck v1.25.2 (*)
+│       │   │   ├── derive_more v2.1.1 (*)
+│       │   │   ├── encase v0.12.1 (*)
+│       │   │   ├── serde v1.0.229 (*)
+│       │   │   ├── thiserror v2.0.20 (*)
+│       │   │   └── wgpu-types v30.0.1 (*)
+│       │   ├── bevy_derive v0.20.0 (proc-macro) (*)
+│       │   ├── bevy_ecs v0.20.0 (*)
+│       │   ├── bevy_image v0.20.0
+│       │   │   ├── bevy_app v0.20.0 (*)
+│       │   │   ├── bevy_asset v0.20.0 (*)
+│       │   │   ├── bevy_color v0.20.0 (*)
+│       │   │   ├── bevy_ecs v0.20.0 (*)
+│       │   │   ├── bevy_math v0.20.0 (*)
+│       │   │   ├── bevy_platform v0.20.0 (*)
+│       │   │   ├── bevy_reflect v0.20.0 (*)
+│       │   │   ├── bevy_utils v0.20.0 (*)
+│       │   │   ├── bitflags v2.13.2 (*)
+│       │   │   ├── bytemuck v1.25.2 (*)
+│       │   │   ├── futures-lite v2.6.1 (*)
+│       │   │   ├── guillotiere v0.7.0
+│       │   │   │   └── euclid v0.22.14
+│       │   │   │       └── num-traits v0.2.19 (*)
+│       │   │   ├── half v2.7.1
+│       │   │   │   ├── bytemuck v1.25.2 (*)
+│       │   │   │   ├── cfg-if v1.0.4
+│       │   │   │   ├── num-traits v0.2.19 (*)
+│       │   │   │   ├── serde v1.0.229 (*)
+│       │   │   │   └── zerocopy v0.8.57
+│       │   │   │       └── zerocopy-derive v0.8.57 (proc-macro)
+│       │   │   │           ├── proc-macro2 v1.0.107 (*)
+│       │   │   │           ├── quote v1.0.47 (*)
+│       │   │   │           └── syn v2.0.119 (*)
+│       │   │   ├── image v0.25.10
+│       │   │   │   ├── bytemuck v1.25.2 (*)
+│       │   │   │   ├── byteorder-lite v0.1.0
+│       │   │   │   ├── moxcms v0.8.1
+│       │   │   │   │   ├── num-traits v0.2.19 (*)
+│       │   │   │   │   └── pxfm v0.1.30
+│       │   │   │   ├── num-traits v0.2.19 (*)
+│       │   │   │   └── png v0.18.1
+│       │   │   │       ├── bitflags v2.13.2 (*)
+│       │   │   │       ├── crc32fast v1.5.2
+│       │   │   │       │   └── cfg-if v1.0.4
+│       │   │   │       ├── fdeflate v0.3.7
+│       │   │   │       │   └── simd-adler32 v0.3.10
+│       │   │   │       ├── flate2 v1.1.10
+│       │   │   │       │   ├── crc32fast v1.5.2 (*)
+│       │   │   │       │   └── miniz_oxide v0.9.1
+│       │   │   │       │       ├── adler2 v2.0.1
+│       │   │   │       │       └── simd-adler32 v0.3.10
+│       │   │   │       └── miniz_oxide v0.8.9
+│       │   │   │           ├── adler2 v2.0.1
+│       │   │   │           └── simd-adler32 v0.3.10
+│       │   │   ├── rectangle-pack v0.4.2
+│       │   │   ├── serde v1.0.229 (*)
+│       │   │   ├── thiserror v2.0.20 (*)
+│       │   │   ├── tracing v0.1.44 (*)
+│       │   │   └── wgpu-types v30.0.1 (*)
+│       │   ├── bevy_math v0.20.0 (*)
+│       │   ├── bevy_mesh v0.20.0
+│       │   │   ├── bevy_app v0.20.0 (*)
+│       │   │   ├── bevy_asset v0.20.0 (*)
+│       │   │   ├── bevy_derive v0.20.0 (proc-macro) (*)
+│       │   │   ├── bevy_ecs v0.20.0 (*)
+│       │   │   ├── bevy_encase_derive v0.20.0 (proc-macro)
+│       │   │   │   ├── bevy_macro_utils v0.20.0 (*)
+│       │   │   │   └── encase_derive_impl v0.12.1 (*)
+│       │   │   ├── bevy_math v0.20.0 (*)
+│       │   │   ├── bevy_mikktspace v1.0.0
+│       │   │   ├── bevy_platform v0.20.0 (*)
+│       │   │   ├── bevy_reflect v0.20.0 (*)
+│       │   │   ├── bevy_shape v0.20.0
+│       │   │   │   ├── arrayvec v0.7.8
+│       │   │   │   ├── bevy_math v0.20.0 (*)
+│       │   │   │   ├── bevy_reflect v0.20.0 (*)
+│       │   │   │   ├── derive_more v2.1.1 (*)
+│       │   │   │   ├── rand v0.10.2 (*)
+│       │   │   │   ├── rand_distr v0.6.0
+│       │   │   │   │   ├── num-traits v0.2.19 (*)
+│       │   │   │   │   └── rand v0.10.2 (*)
+│       │   │   │   └── thiserror v2.0.20 (*)
+│       │   │   ├── bevy_transform v0.20.0
+│       │   │   │   ├── bevy_app v0.20.0 (*)
+│       │   │   │   ├── bevy_ecs v0.20.0 (*)
+│       │   │   │   ├── bevy_math v0.20.0 (*)
+│       │   │   │   ├── bevy_reflect v0.20.0 (*)
+│       │   │   │   ├── bevy_tasks v0.20.0 (*)
+│       │   │   │   ├── bevy_utils v0.20.0 (*)
+│       │   │   │   ├── derive_more v2.1.1 (*)
+│       │   │   │   └── thiserror v2.0.20 (*)
+│       │   │   ├── bitflags v2.13.2 (*)
+│       │   │   ├── bytemuck v1.25.2 (*)
+│       │   │   ├── derive_more v2.1.1 (*)
+│       │   │   ├── encase v0.12.1 (*)
+│       │   │   ├── glam v0.33.12 (*)
+│       │   │   ├── half v2.7.1 (*)
+│       │   │   ├── hexasphere v19.0.0
+│       │   │   │   ├── constgebra v0.1.4
+│       │   │   │   │   └── const_soft_float v0.1.4
+│       │   │   │   └── glam v0.33.12 (*)
+│       │   │   ├── serde v1.0.229 (*)
+│       │   │   ├── thiserror v2.0.20 (*)
+│       │   │   ├── tracing v0.1.44 (*)
+│       │   │   └── wgpu-types v30.0.1 (*)
+│       │   ├── bevy_reflect v0.20.0 (*)
+│       │   ├── bevy_shape v0.20.0 (*)
+│       │   ├── bevy_transform v0.20.0 (*)
+│       │   ├── bevy_utils v0.20.0 (*)
+│       │   ├── bevy_window v0.20.0
+│       │   │   ├── bevy_app v0.20.0 (*)
+│       │   │   ├── bevy_ecs v0.20.0 (*)
+│       │   │   ├── bevy_input v0.20.0
+│       │   │   │   ├── bevy_app v0.20.0 (*)
+│       │   │   │   ├── bevy_ecs v0.20.0 (*)
+│       │   │   │   ├── bevy_math v0.20.0 (*)
+│       │   │   │   ├── bevy_platform v0.20.0 (*)
+│       │   │   │   ├── bevy_reflect v0.20.0 (*)
+│       │   │   │   ├── derive_more v2.1.1 (*)
+│       │   │   │   ├── log v0.4.34
+│       │   │   │   ├── smol_str v0.2.2 (*)
+│       │   │   │   └── thiserror v2.0.20 (*)
+│       │   │   ├── bevy_math v0.20.0 (*)
+│       │   │   ├── bevy_platform v0.20.0 (*)
+│       │   │   ├── bevy_reflect v0.20.0 (*)
+│       │   │   ├── log v0.4.34
+│       │   │   └── raw-window-handle v0.6.2
+│       │   ├── derive_more v2.1.1 (*)
+│       │   ├── downcast-rs v2.0.2
+│       │   ├── serde v1.0.229 (*)
+│       │   ├── smallvec v1.16.1
+│       │   ├── thiserror v2.0.20 (*)
+│       │   └── wgpu-types v30.0.1 (*)
+│       ├── bevy_color v0.20.0 (*)
+│       ├── bevy_core_pipeline v0.20.0
+│       │   ├── bevy_app v0.20.0 (*)
+│       │   ├── bevy_asset v0.20.0 (*)
+│       │   ├── bevy_camera v0.20.0 (*)
+│       │   ├── bevy_color v0.20.0 (*)
+│       │   ├── bevy_derive v0.20.0 (proc-macro) (*)
+│       │   ├── bevy_diagnostic v0.20.0 (*)
+│       │   ├── bevy_ecs v0.20.0 (*)
+│       │   ├── bevy_extract v0.20.0
+│       │   │   ├── bevy_app v0.20.0 (*)
+│       │   │   ├── bevy_camera v0.20.0 (*)
+│       │   │   ├── bevy_derive v0.20.0 (proc-macro) (*)
+│       │   │   ├── bevy_ecs v0.20.0 (*)
+│       │   │   ├── bevy_extract_macros v0.20.0 (proc-macro)
+│       │   │   │   ├── bevy_macro_utils v0.20.0 (*)
+│       │   │   │   ├── proc-macro2 v1.0.107 (*)
+│       │   │   │   ├── quote v1.0.47 (*)
+│       │   │   │   └── syn v2.0.119 (*)
+│       │   │   ├── bevy_log v0.20.0
+│       │   │   │   ├── bevy_app v0.20.0 (*)
+│       │   │   │   ├── bevy_ecs v0.20.0 (*)
+│       │   │   │   ├── bevy_platform v0.20.0 (*)
+│       │   │   │   ├── bevy_utils v0.20.0 (*)
+│       │   │   │   ├── tracing v0.1.44 (*)
+│       │   │   │   ├── tracing-log v0.2.0
+│       │   │   │   │   ├── log v0.4.34
+│       │   │   │   │   ├── once_cell v1.21.4
+│       │   │   │   │   └── tracing-core v0.1.36 (*)
+│       │   │   │   └── tracing-subscriber v0.3.23
+│       │   │   │       ├── matchers v0.2.0
+│       │   │   │       │   └── regex-automata v0.4.18
+│       │   │   │       │       ├── aho-corasick v1.1.5
+│       │   │   │       │       │   └── memchr v2.8.3
+│       │   │   │       │       ├── memchr v2.8.3
+│       │   │   │       │       └── regex-syntax v0.8.11
+│       │   │   │       ├── nu-ansi-term v0.50.3
+│       │   │   │       ├── once_cell v1.21.4
+│       │   │   │       ├── regex-automata v0.4.18 (*)
+│       │   │   │       ├── sharded-slab v0.1.7
+│       │   │   │       │   └── lazy_static v1.5.0
+│       │   │   │       ├── smallvec v1.16.1
+│       │   │   │       ├── thread_local v1.1.10 (*)
+│       │   │   │       ├── tracing v0.1.44 (*)
+│       │   │   │       ├── tracing-core v0.1.36 (*)
+│       │   │   │       └── tracing-log v0.2.0 (*)
+│       │   │   ├── bevy_platform v0.20.0 (*)
+│       │   │   ├── bevy_reflect v0.20.0 (*)
+│       │   │   ├── bevy_time v0.20.0 (*)
+│       │   │   └── bevy_utils v0.20.0 (*)
+│       │   ├── bevy_image v0.20.0 (*)
+│       │   ├── bevy_light v0.20.0
+│       │   │   ├── bevy_app v0.20.0 (*)
+│       │   │   ├── bevy_asset v0.20.0 (*)
+│       │   │   ├── bevy_camera v0.20.0 (*)
+│       │   │   ├── bevy_color v0.20.0 (*)
+│       │   │   ├── bevy_curve v0.20.0 (*)
+│       │   │   ├── bevy_ecs v0.20.0 (*)
+│       │   │   ├── bevy_gizmos v0.20.0
+│       │   │   │   ├── bevy_app v0.20.0 (*)
+│       │   │   │   ├── bevy_asset v0.20.0 (*)
+│       │   │   │   ├── bevy_camera v0.20.0 (*)
+│       │   │   │   ├── bevy_color v0.20.0 (*)
+│       │   │   │   ├── bevy_curve v0.20.0 (*)
+│       │   │   │   ├── bevy_ecs v0.20.0 (*)
+│       │   │   │   ├── bevy_gizmos_macros v0.20.0 (proc-macro)
+│       │   │   │   │   ├── bevy_macro_utils v0.20.0 (*)
+│       │   │   │   │   ├── quote v1.0.47 (*)
+│       │   │   │   │   └── syn v2.0.119 (*)
+│       │   │   │   ├── bevy_input v0.20.0 (*)
+│       │   │   │   ├── bevy_log v0.20.0 (*)
+│       │   │   │   ├── bevy_math v0.20.0 (*)
+│       │   │   │   ├── bevy_mesh v0.20.0 (*)
+│       │   │   │   ├── bevy_reflect v0.20.0 (*)
+│       │   │   │   ├── bevy_shape v0.20.0 (*)
+│       │   │   │   ├── bevy_time v0.20.0 (*)
+│       │   │   │   ├── bevy_transform v0.20.0 (*)
+│       │   │   │   ├── bevy_utils v0.20.0 (*)
+│       │   │   │   └── bevy_window v0.20.0 (*)
+│       │   │   ├── bevy_image v0.20.0 (*)
+│       │   │   ├── bevy_log v0.20.0 (*)
+│       │   │   ├── bevy_math v0.20.0 (*)
+│       │   │   ├── bevy_mesh v0.20.0 (*)
+│       │   │   ├── bevy_platform v0.20.0 (*)
+│       │   │   ├── bevy_reflect v0.20.0 (*)
+│       │   │   ├── bevy_shape v0.20.0 (*)
+│       │   │   ├── bevy_transform v0.20.0 (*)
+│       │   │   ├── bevy_utils v0.20.0 (*)
+│       │   │   ├── half v2.7.1 (*)
+│       │   │   ├── smallvec v1.16.1
+│       │   │   ├── tracing v0.1.44 (*)
+│       │   │   └── wgpu-types v30.0.1 (*)
+│       │   ├── bevy_log v0.20.0 (*)
+│       │   ├── bevy_math v0.20.0 (*)
+│       │   ├── bevy_platform v0.20.0 (*)
+│       │   ├── bevy_reflect v0.20.0 (*)
+│       │   ├── bevy_render v0.20.0
+│       │   │   ├── async-channel v2.5.0 (*)
+│       │   │   ├── bevy_app v0.20.0 (*)
+│       │   │   ├── bevy_asset v0.20.0 (*)
+│       │   │   ├── bevy_camera v0.20.0 (*)
+│       │   │   ├── bevy_color v0.20.0 (*)
+│       │   │   ├── bevy_derive v0.20.0 (proc-macro) (*)
+│       │   │   ├── bevy_diagnostic v0.20.0 (*)
+│       │   │   ├── bevy_ecs v0.20.0 (*)
+│       │   │   ├── bevy_encase_derive v0.20.0 (proc-macro) (*)
+│       │   │   ├── bevy_extract v0.20.0 (*)
+│       │   │   ├── bevy_extract_macros v0.20.0 (proc-macro) (*)
+│       │   │   ├── bevy_image v0.20.0 (*)
+│       │   │   ├── bevy_log v0.20.0 (*)
+│       │   │   ├── bevy_material v0.20.0
+│       │   │   │   ├── bevy_asset v0.20.0 (*)
+│       │   │   │   ├── bevy_derive v0.20.0 (proc-macro) (*)
+│       │   │   │   ├── bevy_ecs v0.20.0 (*)
+│       │   │   │   ├── bevy_material_macros v0.20.0 (proc-macro)
+│       │   │   │   │   ├── bevy_macro_utils v0.20.0 (*)
+│       │   │   │   │   ├── quote v1.0.47 (*)
+│       │   │   │   │   └── syn v2.0.119 (*)
+│       │   │   │   ├── bevy_mesh v0.20.0 (*)
+│       │   │   │   ├── bevy_platform v0.20.0 (*)
+│       │   │   │   ├── bevy_reflect v0.20.0 (*)
+│       │   │   │   ├── bevy_shader v0.20.0
+│       │   │   │   │   ├── bevy_asset v0.20.0 (*)
+│       │   │   │   │   ├── bevy_platform v0.20.0 (*)
+│       │   │   │   │   ├── bevy_reflect v0.20.0 (*)
+│       │   │   │   │   ├── bevy_utils v0.20.0 (*)
+│       │   │   │   │   ├── serde v1.0.229 (*)
+│       │   │   │   │   ├── thiserror v2.0.20 (*)
+│       │   │   │   │   ├── tracing v0.1.44 (*)
+│       │   │   │   │   ├── wesl v0.6.0
+│       │   │   │   │   │   ├── annotate-snippets v0.12.16
+│       │   │   │   │   │   │   ├── anstyle v1.0.14
+│       │   │   │   │   │   │   └── unicode-width v0.2.2
+│       │   │   │   │   │   ├── anstream v1.0.0
+│       │   │   │   │   │   │   ├── anstyle v1.0.14
+│       │   │   │   │   │   │   ├── anstyle-parse v1.0.0
+│       │   │   │   │   │   │   │   └── utf8parse v0.2.2
+│       │   │   │   │   │   │   ├── anstyle-query v1.1.5
+│       │   │   │   │   │   │   ├── colorchoice v1.0.5
+│       │   │   │   │   │   │   ├── is_terminal_polyfill v1.70.2
+│       │   │   │   │   │   │   └── utf8parse v0.2.2
+│       │   │   │   │   │   ├── derive_more v2.1.1 (*)
+│       │   │   │   │   │   ├── glob v0.3.4
+│       │   │   │   │   │   ├── half v2.7.1 (*)
+│       │   │   │   │   │   ├── itertools v0.15.0
+│       │   │   │   │   │   │   └── either v1.18.0
+│       │   │   │   │   │   ├── num-traits v0.2.19 (*)
+│       │   │   │   │   │   ├── serde v1.0.229 (*)
+│       │   │   │   │   │   ├── thiserror v2.0.20 (*)
+│       │   │   │   │   │   ├── toml v1.1.8+spec-1.1.0
+│       │   │   │   │   │   │   ├── serde_core v1.0.229
+│       │   │   │   │   │   │   ├── serde_spanned v1.1.2
+│       │   │   │   │   │   │   │   └── serde_core v1.0.229
+│       │   │   │   │   │   │   ├── toml_datetime v1.1.2+spec-1.1.0
+│       │   │   │   │   │   │   │   └── serde_core v1.0.229
+│       │   │   │   │   │   │   ├── toml_parser v1.1.5+spec-1.1.0
+│       │   │   │   │   │   │   │   └── winnow v1.0.4
+│       │   │   │   │   │   │   ├── toml_writer v1.1.3+spec-1.1.0
+│       │   │   │   │   │   │   └── winnow v1.0.4
+│       │   │   │   │   │   ├── wesl-core v0.1.0
+│       │   │   │   │   │   ├── wesl-macros v0.6.0 (proc-macro)
+│       │   │   │   │   │   │   ├── itertools v0.15.0 (*)
+│       │   │   │   │   │   │   ├── proc-macro2 v1.0.107 (*)
+│       │   │   │   │   │   │   ├── quote v1.0.47 (*)
+│       │   │   │   │   │   │   └── syn v3.0.5 (*)
+│       │   │   │   │   │   ├── wgsl-parse v0.6.0
+│       │   │   │   │   │   │   ├── annotate-snippets v0.12.16 (*)
+│       │   │   │   │   │   │   ├── derive_more v2.1.1 (*)
+│       │   │   │   │   │   │   ├── itertools v0.15.0 (*)
+│       │   │   │   │   │   │   ├── lalrpop-util v0.23.1
+│       │   │   │   │   │   │   │   └── regex-automata v0.4.18 (*)
+│       │   │   │   │   │   │   ├── lexical v7.0.5
+│       │   │   │   │   │   │   │   └── lexical-core v1.0.6
+│       │   │   │   │   │   │   │       ├── lexical-parse-float v1.0.6
+│       │   │   │   │   │   │   │       │   ├── lexical-parse-integer v1.0.6
+│       │   │   │   │   │   │   │       │   │   └── lexical-util v1.0.7
+│       │   │   │   │   │   │   │       │   └── lexical-util v1.0.7
+│       │   │   │   │   │   │   │       ├── lexical-parse-integer v1.0.6 (*)
+│       │   │   │   │   │   │   │       ├── lexical-util v1.0.7
+│       │   │   │   │   │   │   │       ├── lexical-write-float v1.0.6
+│       │   │   │   │   │   │   │       │   ├── lexical-util v1.0.7
+│       │   │   │   │   │   │   │       │   └── lexical-write-integer v1.0.6
+│       │   │   │   │   │   │   │       │       └── lexical-util v1.0.7
+│       │   │   │   │   │   │   │       └── lexical-write-integer v1.0.6 (*)
+│       │   │   │   │   │   │   ├── logos v0.16.1
+│       │   │   │   │   │   │   │   └── logos-derive v0.16.1 (proc-macro)
+│       │   │   │   │   │   │   │       └── logos-codegen v0.16.1
+│       │   │   │   │   │   │   │           ├── fnv v1.0.7
+│       │   │   │   │   │   │   │           ├── proc-macro2 v1.0.107 (*)
+│       │   │   │   │   │   │   │           ├── quote v1.0.47 (*)
+│       │   │   │   │   │   │   │           ├── regex-automata v0.4.18
+│       │   │   │   │   │   │   │           │   ├── aho-corasick v1.1.5 (*)
+│       │   │   │   │   │   │   │           │   ├── memchr v2.8.3
+│       │   │   │   │   │   │   │           │   └── regex-syntax v0.8.11
+│       │   │   │   │   │   │   │           ├── regex-syntax v0.8.11
+│       │   │   │   │   │   │   │           └── syn v2.0.119 (*)
+│       │   │   │   │   │   │   ├── thiserror v2.0.20 (*)
+│       │   │   │   │   │   │   └── wgsl-types v0.6.0
+│       │   │   │   │   │   │       ├── half v2.7.1 (*)
+│       │   │   │   │   │   │       ├── itertools v0.15.0 (*)
+│       │   │   │   │   │   │       └── num-traits v0.2.19 (*)
+│       │   │   │   │   │   └── wgsl-types v0.6.0 (*)
+│       │   │   │   │   └── wgpu-types v30.0.1 (*)
+│       │   │   │   ├── bevy_utils v0.20.0 (*)
+│       │   │   │   ├── encase v0.12.1 (*)
+│       │   │   │   ├── smallvec v1.16.1
+│       │   │   │   ├── thiserror v2.0.20 (*)
+│       │   │   │   ├── tracing v0.1.44 (*)
+│       │   │   │   ├── variadics_please v2.0.0 (proc-macro) (*)
+│       │   │   │   └── wgpu-types v30.0.1 (*)
+│       │   │   ├── bevy_material_macros v0.20.0 (proc-macro) (*)
+│       │   │   ├── bevy_math v0.20.0 (*)
+│       │   │   ├── bevy_mesh v0.20.0 (*)
+│       │   │   ├── bevy_platform v0.20.0 (*)
+│       │   │   ├── bevy_reflect v0.20.0 (*)
+│       │   │   ├── bevy_render_macros v0.20.0 (proc-macro)
+│       │   │   │   ├── bevy_extract_macros v0.20.0 (proc-macro) (*)
+│       │   │   │   ├── bevy_macro_utils v0.20.0 (*)
+│       │   │   │   ├── proc-macro2 v1.0.107 (*)
+│       │   │   │   ├── quote v1.0.47 (*)
+│       │   │   │   └── syn v2.0.119 (*)
+│       │   │   ├── bevy_shader v0.20.0 (*)
+│       │   │   ├── bevy_shape v0.20.0 (*)
+│       │   │   ├── bevy_tasks v0.20.0 (*)
+│       │   │   ├── bevy_time v0.20.0 (*)
+│       │   │   ├── bevy_transform v0.20.0 (*)
+│       │   │   ├── bevy_utils v0.20.0 (*)
+│       │   │   ├── bevy_window v0.20.0 (*)
+│       │   │   ├── bitflags v2.13.2 (*)
+│       │   │   ├── bytemuck v1.25.2 (*)
+│       │   │   ├── derive_more v2.1.1 (*)
+│       │   │   ├── downcast-rs v2.0.2
+│       │   │   ├── encase v0.12.1 (*)
+│       │   │   ├── glam v0.33.12 (*)
+│       │   │   ├── image v0.25.10 (*)
+│       │   │   ├── indexmap v2.14.2 (*)
+│       │   │   ├── itertools v0.14.0 (*)
+│       │   │   ├── nonmax v0.5.5
+│       │   │   ├── offset-allocator v0.2.0
+│       │   │   │   ├── log v0.4.34
+│       │   │   │   └── nonmax v0.5.5
+│       │   │   ├── smallvec v1.16.1
+│       │   │   ├── static_assertions v1.1.0
+│       │   │   ├── thiserror v2.0.20 (*)
+│       │   │   ├── tracing v0.1.44 (*)
+│       │   │   ├── variadics_please v2.0.0 (proc-macro) (*)
+│       │   │   ├── weak-table v0.4.0
+│       │   │   │   ├── cfg-if v1.0.4
+│       │   │   │   └── hashbrown v0.16.1 (*)
+│       │   │   ├── wgpu v30.0.1
+│       │   │   │   ├── arrayvec v0.7.8
+│       │   │   │   ├── bitflags v2.13.2 (*)
+│       │   │   │   ├── bytemuck v1.25.2 (*)
+│       │   │   │   ├── cfg-if v1.0.4
+│       │   │   │   ├── document-features v0.2.12 (proc-macro)
+│       │   │   │   │   └── litrs v1.0.0
+│       │   │   │   ├── hashbrown v0.17.1 (*)
+│       │   │   │   ├── log v0.4.34
+│       │   │   │   ├── profiling v1.0.18
+│       │   │   │   ├── raw-window-handle v0.6.2
+│       │   │   │   ├── smallvec v1.16.1
+│       │   │   │   ├── static_assertions v1.1.0
+│       │   │   │   ├── wgpu-core v30.0.1
+│       │   │   │   │   ├── arrayvec v0.7.8
+│       │   │   │   │   ├── bit-set v0.10.0
+│       │   │   │   │   │   └── bit-vec v0.9.1
+│       │   │   │   │   ├── bit-vec v0.9.1
+│       │   │   │   │   ├── bitflags v2.13.2 (*)
+│       │   │   │   │   ├── bytemuck v1.25.2 (*)
+│       │   │   │   │   ├── document-features v0.2.12 (proc-macro) (*)
+│       │   │   │   │   ├── hashbrown v0.17.1 (*)
+│       │   │   │   │   ├── indexmap v2.14.2 (*)
+│       │   │   │   │   ├── log v0.4.34
+│       │   │   │   │   ├── naga v30.0.1
+│       │   │   │   │   │   ├── arrayvec v0.7.8
+│       │   │   │   │   │   ├── bit-set v0.10.0 (*)
+│       │   │   │   │   │   ├── bitflags v2.13.2 (*)
+│       │   │   │   │   │   ├── cfg-if v1.0.4
+│       │   │   │   │   │   ├── codespan-reporting v0.13.1
+│       │   │   │   │   │   │   └── unicode-width v0.2.2
+│       │   │   │   │   │   ├── half v2.7.1 (*)
+│       │   │   │   │   │   ├── hashbrown v0.17.1 (*)
+│       │   │   │   │   │   ├── indexmap v2.14.2 (*)
+│       │   │   │   │   │   ├── libm v0.2.16
+│       │   │   │   │   │   ├── log v0.4.34
+│       │   │   │   │   │   ├── naga-types v30.0.1 (*)
+│       │   │   │   │   │   ├── num-traits v0.2.19 (*)
+│       │   │   │   │   │   ├── once_cell v1.21.4
+│       │   │   │   │   │   ├── rustc-hash v1.1.0
+│       │   │   │   │   │   ├── thiserror v2.0.20 (*)
+│       │   │   │   │   │   └── unicode-ident v1.0.24
+│       │   │   │   │   │   [build-dependencies]
+│       │   │   │   │   │   └── cfg_aliases v0.2.2
+│       │   │   │   │   ├── naga-types v30.0.1 (*)
+│       │   │   │   │   ├── once_cell v1.21.4
+│       │   │   │   │   ├── parking_lot v0.12.5
+│       │   │   │   │   │   ├── lock_api v0.4.14
+│       │   │   │   │   │   │   └── scopeguard v1.2.0
+│       │   │   │   │   │   └── parking_lot_core v0.9.12
+│       │   │   │   │   │       ├── cfg-if v1.0.4
+│       │   │   │   │   │       ├── libc v0.2.189
+│       │   │   │   │   │       └── smallvec v1.16.1
+│       │   │   │   │   ├── profiling v1.0.18
+│       │   │   │   │   ├── raw-window-handle v0.6.2
+│       │   │   │   │   ├── rustc-hash v1.1.0
+│       │   │   │   │   ├── smallvec v1.16.1
+│       │   │   │   │   ├── thiserror v2.0.20 (*)
+│       │   │   │   │   ├── wgpu-core-deps-apple v30.0.1
+│       │   │   │   │   │   └── wgpu-hal v30.0.1
+│       │   │   │   │   │       ├── arrayvec v0.7.8
+│       │   │   │   │   │       ├── bitflags v2.13.2 (*)
+│       │   │   │   │   │       ├── block2 v0.6.2 (*)
+│       │   │   │   │   │       ├── bytemuck v1.25.2 (*)
+│       │   │   │   │   │       ├── cfg-if v1.0.4
+│       │   │   │   │   │       ├── hashbrown v0.17.1 (*)
+│       │   │   │   │   │       ├── libloading v0.8.9
+│       │   │   │   │   │       │   └── cfg-if v1.0.4
+│       │   │   │   │   │       ├── log v0.4.34
+│       │   │   │   │   │       ├── naga v30.0.1 (*)
+│       │   │   │   │   │       ├── naga-types v30.0.1 (*)
+│       │   │   │   │   │       ├── objc2 v0.6.4 (*)
+│       │   │   │   │   │       ├── objc2-core-foundation v0.3.2
+│       │   │   │   │   │       │   ├── bitflags v2.13.2 (*)
+│       │   │   │   │   │       │   └── objc2 v0.6.4 (*)
+│       │   │   │   │   │       ├── objc2-core-graphics v0.3.2
+│       │   │   │   │   │       │   ├── objc2 v0.6.4 (*)
+│       │   │   │   │   │       │   └── objc2-core-foundation v0.3.2 (*)
+│       │   │   │   │   │       ├── objc2-foundation v0.3.2
+│       │   │   │   │   │       │   ├── bitflags v2.13.2 (*)
+│       │   │   │   │   │       │   ├── objc2 v0.6.4 (*)
+│       │   │   │   │   │       │   └── objc2-core-foundation v0.3.2 (*)
+│       │   │   │   │   │       ├── objc2-metal v0.3.2
+│       │   │   │   │   │       │   ├── bitflags v2.13.2 (*)
+│       │   │   │   │   │       │   ├── block2 v0.6.2 (*)
+│       │   │   │   │   │       │   ├── objc2 v0.6.4 (*)
+│       │   │   │   │   │       │   └── objc2-foundation v0.3.2 (*)
+│       │   │   │   │   │       ├── objc2-quartz-core v0.3.2
+│       │   │   │   │   │       │   ├── bitflags v2.13.2 (*)
+│       │   │   │   │   │       │   ├── objc2 v0.6.4 (*)
+│       │   │   │   │   │       │   ├── objc2-core-foundation v0.3.2 (*)
+│       │   │   │   │   │       │   ├── objc2-core-graphics v0.3.2 (*)
+│       │   │   │   │   │       │   ├── objc2-foundation v0.3.2 (*)
+│       │   │   │   │   │       │   └── objc2-metal v0.3.2 (*)
+│       │   │   │   │   │       ├── parking_lot v0.12.5 (*)
+│       │   │   │   │   │       ├── profiling v1.0.18
+│       │   │   │   │   │       ├── raw-window-handle v0.6.2
+│       │   │   │   │   │       ├── raw-window-metal v1.1.0
+│       │   │   │   │   │       │   ├── objc2 v0.6.4 (*)
+│       │   │   │   │   │       │   ├── objc2-core-foundation v0.3.2 (*)
+│       │   │   │   │   │       │   ├── objc2-foundation v0.3.2 (*)
+│       │   │   │   │   │       │   └── objc2-quartz-core v0.3.2 (*)
+│       │   │   │   │   │       ├── smallvec v1.16.1
+│       │   │   │   │   │       ├── static_assertions v1.1.0
+│       │   │   │   │   │       ├── thiserror v2.0.20 (*)
+│       │   │   │   │   │       ├── wgpu-naga-bridge v30.0.1
+│       │   │   │   │   │       │   ├── naga v30.0.1 (*)
+│       │   │   │   │   │       │   └── wgpu-types v30.0.1 (*)
+│       │   │   │   │   │       └── wgpu-types v30.0.1 (*)
+│       │   │   │   │   │       [build-dependencies]
+│       │   │   │   │   │       └── cfg_aliases v0.2.2
+│       │   │   │   │   ├── wgpu-hal v30.0.1 (*)
+│       │   │   │   │   ├── wgpu-naga-bridge v30.0.1 (*)
+│       │   │   │   │   └── wgpu-types v30.0.1 (*)
+│       │   │   │   │   [build-dependencies]
+│       │   │   │   │   └── cfg_aliases v0.2.2
+│       │   │   │   ├── wgpu-hal v30.0.1 (*)
+│       │   │   │   └── wgpu-types v30.0.1 (*)
+│       │   │   │   [build-dependencies]
+│       │   │   │   └── cfg_aliases v0.2.2
+│       │   │   └── wgpu-types v30.0.1 (*)
+│       │   ├── bevy_shader v0.20.0 (*)
+│       │   ├── bevy_transform v0.20.0 (*)
+│       │   ├── bevy_utils v0.20.0 (*)
+│       │   ├── bevy_window v0.20.0 (*)
+│       │   ├── bitflags v2.13.2 (*)
+│       │   ├── indexmap v2.14.2 (*)
+│       │   └── nonmax v0.5.5
+│       ├── bevy_derive v0.20.0 (proc-macro) (*)
+│       ├── bevy_diagnostic v0.20.0 (*)
+│       ├── bevy_ecs v0.20.0 (*)
+│       ├── bevy_extract v0.20.0 (*)
+│       ├── bevy_gizmos v0.20.0 (*)
+│       ├── bevy_gizmos_render v0.20.0
+│       │   ├── bevy_app v0.20.0 (*)
+│       │   ├── bevy_asset v0.20.0 (*)
+│       │   ├── bevy_camera v0.20.0 (*)
+│       │   ├── bevy_color v0.20.0 (*)
+│       │   ├── bevy_core_pipeline v0.20.0 (*)
+│       │   ├── bevy_ecs v0.20.0 (*)
+│       │   ├── bevy_extract v0.20.0 (*)
+│       │   ├── bevy_gizmos v0.20.0 (*)
+│       │   ├── bevy_image v0.20.0 (*)
+│       │   ├── bevy_log v0.20.0 (*)
+│       │   ├── bevy_material v0.20.0 (*)
+│       │   ├── bevy_math v0.20.0 (*)
+│       │   ├── bevy_mesh v0.20.0 (*)
+│       │   ├── bevy_pbr v0.20.0
+│       │   │   ├── arrayvec v0.7.8
+│       │   │   ├── bevy_app v0.20.0 (*)
+│       │   │   ├── bevy_asset v0.20.0 (*)
+│       │   │   ├── bevy_camera v0.20.0 (*)
+│       │   │   ├── bevy_color v0.20.0 (*)
+│       │   │   ├── bevy_core_pipeline v0.20.0 (*)
+│       │   │   ├── bevy_derive v0.20.0 (proc-macro) (*)
+│       │   │   ├── bevy_diagnostic v0.20.0 (*)
+│       │   │   ├── bevy_ecs v0.20.0 (*)
+│       │   │   ├── bevy_extract v0.20.0 (*)
+│       │   │   ├── bevy_gltf v0.20.0
+│       │   │   │   ├── async-lock v3.4.2 (*)
+│       │   │   │   ├── base64 v0.23.1
+│       │   │   │   ├── bevy_app v0.20.0 (*)
+│       │   │   │   ├── bevy_asset v0.20.0 (*)
+│       │   │   │   ├── bevy_camera v0.20.0 (*)
+│       │   │   │   ├── bevy_color v0.20.0 (*)
+│       │   │   │   ├── bevy_curve v0.20.0 (*)
+│       │   │   │   ├── bevy_ecs v0.20.0 (*)
+│       │   │   │   ├── bevy_image v0.20.0 (*)
+│       │   │   │   ├── bevy_light v0.20.0 (*)
+│       │   │   │   ├── bevy_material v0.20.0 (*)
+│       │   │   │   ├── bevy_math v0.20.0 (*)
+│       │   │   │   ├── bevy_mesh v0.20.0 (*)
+│       │   │   │   ├── bevy_platform v0.20.0 (*)
+│       │   │   │   ├── bevy_reflect v0.20.0 (*)
+│       │   │   │   ├── bevy_tasks v0.20.0 (*)
+│       │   │   │   ├── bevy_transform v0.20.0 (*)
+│       │   │   │   ├── bevy_world_serialization v0.20.0
+│       │   │   │   │   ├── bevy_app v0.20.0 (*)
+│       │   │   │   │   ├── bevy_asset v0.20.0 (*)
+│       │   │   │   │   ├── bevy_camera v0.20.0 (*)
+│       │   │   │   │   ├── bevy_derive v0.20.0 (proc-macro) (*)
+│       │   │   │   │   ├── bevy_ecs v0.20.0 (*)
+│       │   │   │   │   ├── bevy_platform v0.20.0 (*)
+│       │   │   │   │   ├── bevy_reflect v0.20.0 (*)
+│       │   │   │   │   ├── bevy_transform v0.20.0 (*)
+│       │   │   │   │   ├── bevy_utils v0.20.0 (*)
+│       │   │   │   │   ├── derive_more v2.1.1 (*)
+│       │   │   │   │   ├── ron v0.12.2 (*)
+│       │   │   │   │   ├── serde v1.0.229 (*)
+│       │   │   │   │   ├── thiserror v2.0.20 (*)
+│       │   │   │   │   └── uuid v1.26.1 (*)
+│       │   │   │   ├── fixedbitset v0.5.7
+│       │   │   │   ├── gltf v1.4.1
+│       │   │   │   │   ├── byteorder v1.5.0
+│       │   │   │   │   ├── gltf-json v1.4.1
+│       │   │   │   │   │   ├── gltf-derive v1.4.1 (proc-macro)
+│       │   │   │   │   │   │   ├── inflections v1.1.1
+│       │   │   │   │   │   │   ├── proc-macro2 v1.0.107 (*)
+│       │   │   │   │   │   │   ├── quote v1.0.47 (*)
+│       │   │   │   │   │   │   └── syn v2.0.119 (*)
+│       │   │   │   │   │   ├── serde v1.0.229 (*)
+│       │   │   │   │   │   ├── serde_derive v1.0.229 (proc-macro) (*)
+│       │   │   │   │   │   └── serde_json v1.0.151
+│       │   │   │   │   │       ├── itoa v1.0.18
+│       │   │   │   │   │       ├── memchr v2.8.3
+│       │   │   │   │   │       ├── serde_core v1.0.229
+│       │   │   │   │   │       └── zmij v1.0.23
+│       │   │   │   │   ├── lazy_static v1.5.0
+│       │   │   │   │   └── serde_json v1.0.151 (*)
+│       │   │   │   ├── itertools v0.14.0 (*)
+│       │   │   │   ├── percent-encoding v2.3.2
+│       │   │   │   ├── serde v1.0.229 (*)
+│       │   │   │   ├── serde_json v1.0.151 (*)
+│       │   │   │   ├── smallvec v1.16.1
+│       │   │   │   ├── thiserror v2.0.20 (*)
+│       │   │   │   ├── tracing v0.1.44 (*)
+│       │   │   │   └── wgpu-types v30.0.1 (*)
+│       │   │   ├── bevy_image v0.20.0 (*)
+│       │   │   ├── bevy_light v0.20.0 (*)
+│       │   │   ├── bevy_log v0.20.0 (*)
+│       │   │   ├── bevy_material v0.20.0 (*)
+│       │   │   ├── bevy_math v0.20.0 (*)
+│       │   │   ├── bevy_mesh v0.20.0 (*)
+│       │   │   ├── bevy_platform v0.20.0 (*)
+│       │   │   ├── bevy_reflect v0.20.0 (*)
+│       │   │   ├── bevy_render v0.20.0 (*)
+│       │   │   ├── bevy_shader v0.20.0 (*)
+│       │   │   ├── bevy_shape v0.20.0 (*)
+│       │   │   ├── bevy_tasks v0.20.0 (*)
+│       │   │   ├── bevy_transform v0.20.0 (*)
+│       │   │   ├── bevy_utils v0.20.0 (*)
+│       │   │   ├── bitflags v2.13.2 (*)
+│       │   │   ├── bytemuck v1.25.2 (*)
+│       │   │   ├── derive_more v2.1.1 (*)
+│       │   │   ├── fixedbitset v0.5.7
+│       │   │   ├── indexmap v2.14.2 (*)
+│       │   │   ├── nonmax v0.5.5
+│       │   │   ├── offset-allocator v0.2.0 (*)
+│       │   │   ├── smallvec v1.16.1
+│       │   │   ├── static_assertions v1.1.0
+│       │   │   ├── thiserror v2.0.20 (*)
+│       │   │   ├── tracing v0.1.44 (*)
+│       │   │   └── wgpu-types v30.0.1 (*)
+│       │   ├── bevy_reflect v0.20.0 (*)
+│       │   ├── bevy_render v0.20.0 (*)
+│       │   ├── bevy_shader v0.20.0 (*)
+│       │   ├── bevy_shape v0.20.0 (*)
+│       │   ├── bevy_sprite_render v0.20.0
+│       │   │   ├── bevy_app v0.20.0 (*)
+│       │   │   ├── bevy_asset v0.20.0 (*)
+│       │   │   ├── bevy_camera v0.20.0 (*)
+│       │   │   ├── bevy_color v0.20.0 (*)
+│       │   │   ├── bevy_core_pipeline v0.20.0 (*)
+│       │   │   ├── bevy_derive v0.20.0 (proc-macro) (*)
+│       │   │   ├── bevy_ecs v0.20.0 (*)
+│       │   │   ├── bevy_extract v0.20.0 (*)
+│       │   │   ├── bevy_image v0.20.0 (*)
+│       │   │   ├── bevy_material v0.20.0 (*)
+│       │   │   ├── bevy_math v0.20.0 (*)
+│       │   │   ├── bevy_mesh v0.20.0 (*)
+│       │   │   ├── bevy_platform v0.20.0 (*)
+│       │   │   ├── bevy_reflect v0.20.0 (*)
+│       │   │   ├── bevy_render v0.20.0 (*)
+│       │   │   ├── bevy_shader v0.20.0 (*)
+│       │   │   ├── bevy_shape v0.20.0 (*)
+│       │   │   ├── bevy_sprite v0.20.0
+│       │   │   │   ├── bevy_app v0.20.0 (*)
+│       │   │   │   ├── bevy_asset v0.20.0 (*)
+│       │   │   │   ├── bevy_camera v0.20.0 (*)
+│       │   │   │   ├── bevy_color v0.20.0 (*)
+│       │   │   │   ├── bevy_derive v0.20.0 (proc-macro) (*)
+│       │   │   │   ├── bevy_ecs v0.20.0 (*)
+│       │   │   │   ├── bevy_image v0.20.0 (*)
+│       │   │   │   ├── bevy_log v0.20.0 (*)
+│       │   │   │   ├── bevy_math v0.20.0 (*)
+│       │   │   │   ├── bevy_mesh v0.20.0 (*)
+│       │   │   │   ├── bevy_reflect v0.20.0 (*)
+│       │   │   │   ├── bevy_text v0.20.0
+│       │   │   │   │   ├── bevy_app v0.20.0 (*)
+│       │   │   │   │   ├── bevy_asset v0.20.0 (*)
+│       │   │   │   │   ├── bevy_clipboard v0.20.0
+│       │   │   │   │   │   ├── bevy_app v0.20.0 (*)
+│       │   │   │   │   │   ├── bevy_ecs v0.20.0 (*)
+│       │   │   │   │   │   ├── bevy_log v0.20.0 (*)
+│       │   │   │   │   │   └── bevy_platform v0.20.0 (*)
+│       │   │   │   │   ├── bevy_color v0.20.0 (*)
+│       │   │   │   │   ├── bevy_derive v0.20.0 (proc-macro) (*)
+│       │   │   │   │   ├── bevy_ecs v0.20.0 (*)
+│       │   │   │   │   ├── bevy_image v0.20.0 (*)
+│       │   │   │   │   ├── bevy_log v0.20.0 (*)
+│       │   │   │   │   ├── bevy_math v0.20.0 (*)
+│       │   │   │   │   ├── bevy_platform v0.20.0 (*)
+│       │   │   │   │   ├── bevy_reflect v0.20.0 (*)
+│       │   │   │   │   ├── bevy_utils v0.20.0 (*)
+│       │   │   │   │   ├── parley v0.11.1
+│       │   │   │   │   │   ├── fontique v0.11.1
+│       │   │   │   │   │   │   ├── hashbrown v0.17.1 (*)
+│       │   │   │   │   │   │   ├── linebender_resource_handle v0.1.1
+│       │   │   │   │   │   │   ├── memmap2 v0.9.11
+│       │   │   │   │   │   │   │   └── libc v0.2.189
+│       │   │   │   │   │   │   ├── parlance v0.1.0
+│       │   │   │   │   │   │   ├── read-fonts v0.41.0
+│       │   │   │   │   │   │   │   ├── bytemuck v1.25.2 (*)
+│       │   │   │   │   │   │   │   ├── font-types v0.12.5
+│       │   │   │   │   │   │   │   │   └── bytemuck v1.25.2 (*)
+│       │   │   │   │   │   │   │   └── once_cell v1.21.4
+│       │   │   │   │   │   │   └── smallvec v1.16.1
+│       │   │   │   │   │   ├── harfrust v0.12.0
+│       │   │   │   │   │   │   ├── bitflags v2.13.2 (*)
+│       │   │   │   │   │   │   ├── bytemuck v1.25.2 (*)
+│       │   │   │   │   │   │   ├── read-fonts v0.41.0 (*)
+│       │   │   │   │   │   │   └── smallvec v1.16.1
+│       │   │   │   │   │   ├── hashbrown v0.17.1 (*)
+│       │   │   │   │   │   ├── icu_normalizer v2.3.0
+│       │   │   │   │   │   │   ├── icu_collections v2.3.0
+│       │   │   │   │   │   │   │   ├── displaydoc v0.2.7 (proc-macro)
+│       │   │   │   │   │   │   │   │   ├── proc-macro2 v1.0.107 (*)
+│       │   │   │   │   │   │   │   │   ├── quote v1.0.47 (*)
+│       │   │   │   │   │   │   │   │   └── syn v3.0.5 (*)
+│       │   │   │   │   │   │   │   ├── potential_utf v0.1.6
+│       │   │   │   │   │   │   │   │   ├── writeable v0.6.4
+│       │   │   │   │   │   │   │   │   └── zerovec v0.11.8
+│       │   │   │   │   │   │   │   │       ├── yoke v0.8.3
+│       │   │   │   │   │   │   │   │       │   ├── stable_deref_trait v1.2.1
+│       │   │   │   │   │   │   │   │       │   ├── yoke-derive v0.8.2 (proc-macro)
+│       │   │   │   │   │   │   │   │       │   │   ├── proc-macro2 v1.0.107 (*)
+│       │   │   │   │   │   │   │   │       │   │   ├── quote v1.0.47 (*)
+│       │   │   │   │   │   │   │   │       │   │   ├── syn v2.0.119 (*)
+│       │   │   │   │   │   │   │   │       │   │   └── synstructure v0.13.2
+│       │   │   │   │   │   │   │   │       │   │       ├── proc-macro2 v1.0.107 (*)
+│       │   │   │   │   │   │   │   │       │   │       ├── quote v1.0.47 (*)
+│       │   │   │   │   │   │   │   │       │   │       └── syn v2.0.119 (*)
+│       │   │   │   │   │   │   │   │       │   └── zerofrom v0.1.8
+│       │   │   │   │   │   │   │   │       │       └── zerofrom-derive v0.1.7 (proc-macro)
+│       │   │   │   │   │   │   │   │       │           ├── proc-macro2 v1.0.107 (*)
+│       │   │   │   │   │   │   │   │       │           ├── quote v1.0.47 (*)
+│       │   │   │   │   │   │   │   │       │           ├── syn v2.0.119 (*)
+│       │   │   │   │   │   │   │   │       │           └── synstructure v0.13.2 (*)
+│       │   │   │   │   │   │   │   │       ├── zerofrom v0.1.8 (*)
+│       │   │   │   │   │   │   │   │       └── zerovec-derive v0.11.6 (proc-macro)
+│       │   │   │   │   │   │   │   │           ├── proc-macro2 v1.0.107 (*)
+│       │   │   │   │   │   │   │   │           ├── quote v1.0.47 (*)
+│       │   │   │   │   │   │   │   │           └── syn v3.0.5 (*)
+│       │   │   │   │   │   │   │   ├── utf8_iter v1.0.4
+│       │   │   │   │   │   │   │   ├── yoke v0.8.3 (*)
+│       │   │   │   │   │   │   │   ├── zerofrom v0.1.8 (*)
+│       │   │   │   │   │   │   │   └── zerovec v0.11.8 (*)
+│       │   │   │   │   │   │   ├── icu_normalizer_data v2.3.0
+│       │   │   │   │   │   │   ├── icu_provider v2.3.1
+│       │   │   │   │   │   │   │   ├── displaydoc v0.2.7 (proc-macro) (*)
+│       │   │   │   │   │   │   │   ├── icu_locale_core v2.3.0
+│       │   │   │   │   │   │   │   │   ├── displaydoc v0.2.7 (proc-macro) (*)
+│       │   │   │   │   │   │   │   │   ├── litemap v0.8.3
+│       │   │   │   │   │   │   │   │   ├── tinystr v0.8.4
+│       │   │   │   │   │   │   │   │   │   ├── displaydoc v0.2.7 (proc-macro) (*)
+│       │   │   │   │   │   │   │   │   │   └── zerovec v0.11.8 (*)
+│       │   │   │   │   │   │   │   │   ├── writeable v0.6.4
+│       │   │   │   │   │   │   │   │   └── zerovec v0.11.8 (*)
+│       │   │   │   │   │   │   │   ├── stable_deref_trait v1.2.1
+│       │   │   │   │   │   │   │   ├── writeable v0.6.4
+│       │   │   │   │   │   │   │   ├── yoke v0.8.3 (*)
+│       │   │   │   │   │   │   │   ├── zerofrom v0.1.8 (*)
+│       │   │   │   │   │   │   │   ├── zerotrie v0.2.5
+│       │   │   │   │   │   │   │   │   ├── displaydoc v0.2.7 (proc-macro) (*)
+│       │   │   │   │   │   │   │   │   ├── yoke v0.8.3 (*)
+│       │   │   │   │   │   │   │   │   └── zerofrom v0.1.8 (*)
+│       │   │   │   │   │   │   │   └── zerovec v0.11.8 (*)
+│       │   │   │   │   │   │   ├── smallvec v1.16.1
+│       │   │   │   │   │   │   └── zerovec v0.11.8 (*)
+│       │   │   │   │   │   ├── icu_properties v2.3.0
+│       │   │   │   │   │   │   ├── displaydoc v0.2.7 (proc-macro) (*)
+│       │   │   │   │   │   │   ├── icu_collections v2.3.0 (*)
+│       │   │   │   │   │   │   ├── icu_locale_core v2.3.0 (*)
+│       │   │   │   │   │   │   ├── icu_properties_data v2.3.0
+│       │   │   │   │   │   │   ├── icu_provider v2.3.1 (*)
+│       │   │   │   │   │   │   ├── zerotrie v0.2.5 (*)
+│       │   │   │   │   │   │   └── zerovec v0.11.8 (*)
+│       │   │   │   │   │   ├── icu_segmenter v2.3.0
+│       │   │   │   │   │   │   ├── icu_collections v2.3.0 (*)
+│       │   │   │   │   │   │   ├── icu_locale_fallback v2.3.0
+│       │   │   │   │   │   │   │   ├── icu_locale_core v2.3.0 (*)
+│       │   │   │   │   │   │   │   ├── icu_locale_fallback_data v2.3.0
+│       │   │   │   │   │   │   │   ├── icu_provider v2.3.1 (*)
+│       │   │   │   │   │   │   │   ├── potential_utf v0.1.6 (*)
+│       │   │   │   │   │   │   │   ├── tinystr v0.8.4 (*)
+│       │   │   │   │   │   │   │   └── zerovec v0.11.8 (*)
+│       │   │   │   │   │   │   ├── icu_provider v2.3.1 (*)
+│       │   │   │   │   │   │   ├── icu_segmenter_data v2.3.0
+│       │   │   │   │   │   │   ├── potential_utf v0.1.6 (*)
+│       │   │   │   │   │   │   ├── smallvec v1.16.1
+│       │   │   │   │   │   │   ├── utf8_iter v1.0.4
+│       │   │   │   │   │   │   └── zerovec v0.11.8 (*)
+│       │   │   │   │   │   ├── linebender_resource_handle v0.1.1
+│       │   │   │   │   │   ├── parlance v0.1.0
+│       │   │   │   │   │   ├── parley_data v0.11.1
+│       │   │   │   │   │   │   └── icu_properties v2.3.0 (*)
+│       │   │   │   │   │   └── skrifa v0.44.0
+│       │   │   │   │   │       ├── bytemuck v1.25.2 (*)
+│       │   │   │   │   │       └── read-fonts v0.41.0 (*)
+│       │   │   │   │   ├── serde v1.0.229 (*)
+│       │   │   │   │   ├── smallvec v1.16.1
+│       │   │   │   │   ├── smol_str v0.2.2 (*)
+│       │   │   │   │   ├── swash v0.2.10
+│       │   │   │   │   │   ├── skrifa v0.44.0 (*)
+│       │   │   │   │   │   ├── yazi v0.2.1
+│       │   │   │   │   │   └── zeno v0.3.3
+│       │   │   │   │   ├── sys-locale v0.3.2
+│       │   │   │   │   ├── thiserror v2.0.20 (*)
+│       │   │   │   │   ├── tracing v0.1.44 (*)
+│       │   │   │   │   └── wgpu-types v30.0.1 (*)
+│       │   │   │   ├── bevy_transform v0.20.0 (*)
+│       │   │   │   ├── bevy_window v0.20.0 (*)
+│       │   │   │   ├── radsort v0.1.1
+│       │   │   │   ├── tracing v0.1.44 (*)
+│       │   │   │   └── wgpu-types v30.0.1 (*)
+│       │   │   ├── bevy_text v0.20.0 (*)
+│       │   │   ├── bevy_transform v0.20.0 (*)
+│       │   │   ├── bevy_utils v0.20.0 (*)
+│       │   │   ├── bitflags v2.13.2 (*)
+│       │   │   ├── bytemuck v1.25.2 (*)
+│       │   │   ├── derive_more v2.1.1 (*)
+│       │   │   ├── fixedbitset v0.5.7
+│       │   │   ├── nonmax v0.5.5
+│       │   │   ├── smallvec v1.16.1
+│       │   │   ├── static_assertions v1.1.0
+│       │   │   └── tracing v0.1.44 (*)
+│       │   ├── bevy_transform v0.20.0 (*)
+│       │   ├── bevy_utils v0.20.0 (*)
+│       │   ├── bytemuck v1.25.2 (*)
+│       │   └── tracing v0.1.44 (*)
+│       ├── bevy_gltf v0.20.0 (*)
+│       ├── bevy_image v0.20.0 (*)
+│       ├── bevy_input v0.20.0 (*)
+│       ├── bevy_input_focus v0.20.0
+│       │   ├── bevy_app v0.20.0 (*)
+│       │   ├── bevy_camera v0.20.0 (*)
+│       │   ├── bevy_ecs v0.20.0 (*)
+│       │   ├── bevy_input v0.20.0 (*)
+│       │   ├── bevy_math v0.20.0 (*)
+│       │   ├── bevy_picking v0.20.0
+│       │   │   ├── bevy_app v0.20.0 (*)
+│       │   │   ├── bevy_asset v0.20.0 (*)
+│       │   │   ├── bevy_camera v0.20.0 (*)
+│       │   │   ├── bevy_derive v0.20.0 (proc-macro) (*)
+│       │   │   ├── bevy_ecs v0.20.0 (*)
+│       │   │   ├── bevy_input v0.20.0 (*)
+│       │   │   ├── bevy_math v0.20.0 (*)
+│       │   │   ├── bevy_mesh v0.20.0 (*)
+│       │   │   ├── bevy_platform v0.20.0 (*)
+│       │   │   ├── bevy_reflect v0.20.0 (*)
+│       │   │   ├── bevy_shape v0.20.0 (*)
+│       │   │   ├── bevy_time v0.20.0 (*)
+│       │   │   ├── bevy_transform v0.20.0 (*)
+│       │   │   ├── bevy_window v0.20.0 (*)
+│       │   │   ├── crossbeam-channel v0.5.17 (*)
+│       │   │   ├── tracing v0.1.44 (*)
+│       │   │   └── uuid v1.26.1 (*)
+│       │   ├── bevy_reflect v0.20.0 (*)
+│       │   ├── bevy_window v0.20.0 (*)
+│       │   ├── log v0.4.34
+│       │   └── thiserror v2.0.20 (*)
+│       ├── bevy_light v0.20.0 (*)
+│       ├── bevy_log v0.20.0 (*)
+│       ├── bevy_material v0.20.0 (*)
+│       ├── bevy_math v0.20.0 (*)
+│       ├── bevy_mesh v0.20.0 (*)
+│       ├── bevy_pbr v0.20.0 (*)
+│       ├── bevy_picking v0.20.0 (*)
+│       ├── bevy_platform v0.20.0 (*)
+│       ├── bevy_ptr v0.20.0
+│       ├── bevy_reflect v0.20.0 (*)
+│       ├── bevy_render v0.20.0 (*)
+│       ├── bevy_scene v0.20.0
+│       │   ├── bevy_app v0.20.0 (*)
+│       │   ├── bevy_asset v0.20.0 (*)
+│       │   ├── bevy_derive v0.20.0 (proc-macro) (*)
+│       │   ├── bevy_ecs v0.20.0 (*)
+│       │   ├── bevy_log v0.20.0 (*)
+│       │   ├── bevy_platform v0.20.0 (*)
+│       │   ├── bevy_reflect v0.20.0 (*)
+│       │   ├── bevy_scene_macros v0.20.0 (proc-macro)
+│       │   │   ├── bevy_ecs_macro_logic v0.20.0 (*)
+│       │   │   ├── bevy_macro_utils v0.20.0 (*)
+│       │   │   ├── proc-macro2 v1.0.107 (*)
+│       │   │   ├── quote v1.0.47 (*)
+│       │   │   └── syn v2.0.119 (*)
+│       │   ├── bevy_utils v0.20.0 (*)
+│       │   ├── smallvec v1.16.1
+│       │   ├── thiserror v2.0.20 (*)
+│       │   ├── tracing v0.1.44 (*)
+│       │   └── variadics_please v2.0.0 (proc-macro) (*)
+│       ├── bevy_shader v0.20.0 (*)
+│       ├── bevy_shape v0.20.0 (*)
+│       ├── bevy_sprite v0.20.0 (*)
+│       ├── bevy_sprite_render v0.20.0 (*)
+│       ├── bevy_tasks v0.20.0 (*)
+│       ├── bevy_text v0.20.0 (*)
+│       ├── bevy_time v0.20.0 (*)
+│       ├── bevy_transform v0.20.0 (*)
+│       ├── bevy_ui v0.20.0
+│       │   ├── accesskit v0.24.1 (*)
+│       │   ├── bevy_a11y v0.20.0 (*)
+│       │   ├── bevy_app v0.20.0 (*)
+│       │   ├── bevy_asset v0.20.0 (*)
+│       │   ├── bevy_camera v0.20.0 (*)
+│       │   ├── bevy_color v0.20.0 (*)
+│       │   ├── bevy_derive v0.20.0 (proc-macro) (*)
+│       │   ├── bevy_ecs v0.20.0 (*)
+│       │   ├── bevy_image v0.20.0 (*)
+│       │   ├── bevy_input v0.20.0 (*)
+│       │   ├── bevy_input_focus v0.20.0 (*)
+│       │   ├── bevy_log v0.20.0 (*)
+│       │   ├── bevy_math v0.20.0 (*)
+│       │   ├── bevy_picking v0.20.0 (*)
+│       │   ├── bevy_platform v0.20.0 (*)
+│       │   ├── bevy_reflect v0.20.0 (*)
+│       │   ├── bevy_sprite v0.20.0 (*)
+│       │   ├── bevy_text v0.20.0 (*)
+│       │   ├── bevy_time v0.20.0 (*)
+│       │   ├── bevy_transform v0.20.0 (*)
+│       │   ├── bevy_utils v0.20.0 (*)
+│       │   ├── bevy_window v0.20.0 (*)
+│       │   ├── derive_more v2.1.1 (*)
+│       │   ├── parley v0.11.1 (*)
+│       │   ├── smallvec v1.16.1
+│       │   ├── swash v0.2.10 (*)
+│       │   ├── taffy v0.14.0
+│       │   │   ├── arrayvec v0.7.8
+│       │   │   ├── slotmap v1.1.1 (*)
+│       │   │   └── smallvec v1.16.1
+│       │   ├── thiserror v2.0.20 (*)
+│       │   ├── tracing v0.1.44 (*)
+│       │   └── uuid v1.26.1 (*)
+│       ├── bevy_ui_render v0.20.0
+│       │   ├── bevy_a11y v0.20.0 (*)
+│       │   ├── bevy_app v0.20.0 (*)
+│       │   ├── bevy_asset v0.20.0 (*)
+│       │   ├── bevy_camera v0.20.0 (*)
+│       │   ├── bevy_color v0.20.0 (*)
+│       │   ├── bevy_core_pipeline v0.20.0 (*)
+│       │   ├── bevy_derive v0.20.0 (proc-macro) (*)
+│       │   ├── bevy_ecs v0.20.0 (*)
+│       │   ├── bevy_extract v0.20.0 (*)
+│       │   ├── bevy_image v0.20.0 (*)
+│       │   ├── bevy_input_focus v0.20.0 (*)
+│       │   ├── bevy_math v0.20.0 (*)
+│       │   ├── bevy_mesh v0.20.0 (*)
+│       │   ├── bevy_platform v0.20.0 (*)
+│       │   ├── bevy_reflect v0.20.0 (*)
+│       │   ├── bevy_render v0.20.0 (*)
+│       │   ├── bevy_shader v0.20.0 (*)
+│       │   ├── bevy_sprite v0.20.0 (*)
+│       │   ├── bevy_sprite_render v0.20.0 (*)
+│       │   ├── bevy_text v0.20.0 (*)
+│       │   ├── bevy_transform v0.20.0 (*)
+│       │   ├── bevy_ui v0.20.0 (*)
+│       │   ├── bevy_utils v0.20.0 (*)
+│       │   ├── bytemuck v1.25.2 (*)
+│       │   ├── derive_more v2.1.1 (*)
+│       │   ├── indexmap v2.14.2 (*)
+│       │   ├── smallvec v1.16.1
+│       │   └── tracing v0.1.44 (*)
+│       ├── bevy_ui_widgets v0.20.0
+│       │   ├── accesskit v0.24.1 (*)
+│       │   ├── bevy_a11y v0.20.0 (*)
+│       │   ├── bevy_app v0.20.0 (*)
+│       │   ├── bevy_camera v0.20.0 (*)
+│       │   ├── bevy_ecs v0.20.0 (*)
+│       │   ├── bevy_input v0.20.0 (*)
+│       │   ├── bevy_input_focus v0.20.0 (*)
+│       │   ├── bevy_log v0.20.0 (*)
+│       │   ├── bevy_math v0.20.0 (*)
+│       │   ├── bevy_picking v0.20.0 (*)
+│       │   ├── bevy_platform v0.20.0 (*)
+│       │   ├── bevy_reflect v0.20.0 (*)
+│       │   ├── bevy_text v0.20.0 (*)
+│       │   ├── bevy_time v0.20.0 (*)
+│       │   ├── bevy_ui v0.20.0 (*)
+│       │   ├── bevy_window v0.20.0 (*)
+│       │   ├── parley v0.11.1 (*)
+│       │   └── smol_str v0.2.2 (*)
+│       ├── bevy_utils v0.20.0 (*)
+│       ├── bevy_window v0.20.0 (*)
+│       └── bevy_world_serialization v0.20.0 (*)
+├── serde v1.0.229 (*)
+├── serde_json v1.0.151 (*)
+└── woodpecker v0.1.0 (${REPO})
+    ├── base64 v0.22.1
+    ├── bevy v0.20.0 (*)
+    ├── bevy_ecs v0.20.0 (*)
+    ├── cap-fs-ext v3.4.6
+    │   ├── cap-primitives v3.4.6
+    │   │   ├── ambient-authority v0.0.2
+    │   │   ├── fs-set-times v0.20.3
+    │   │   │   ├── io-lifetimes v2.0.4
+    │   │   │   └── rustix v1.1.4 (*)
+    │   │   ├── io-extras v0.18.4
+    │   │   │   └── io-lifetimes v2.0.4
+    │   │   ├── io-lifetimes v2.0.4
+    │   │   ├── ipnet v2.12.2
+    │   │   ├── maybe-owned v0.3.4
+    │   │   └── rustix v1.1.4 (*)
+    │   ├── cap-std v3.4.6
+    │   │   ├── cap-primitives v3.4.6 (*)
+    │   │   ├── io-extras v0.18.4 (*)
+    │   │   ├── io-lifetimes v2.0.4
+    │   │   └── rustix v1.1.4 (*)
+    │   └── io-lifetimes v2.0.4
+    ├── cap-std v3.4.6 (*)
+    ├── image v0.25.10 (*)
+    ├── libc v0.2.189
+    ├── serde v1.0.229 (*)
+    ├── serde_json v1.0.151 (*)
+    ├── sha2 v0.10.9
+    │   ├── cfg-if v1.0.4
+    │   ├── cpufeatures v0.2.17
+    │   │   └── libc v0.2.189
+    │   └── digest v0.10.7
+    │       ├── block-buffer v0.10.4
+    │       │   └── generic-array v0.14.7
+    │       │       └── typenum v1.20.1
+    │       │       [build-dependencies]
+    │       │       └── version_check v0.9.5
+    │       └── crypto-common v0.1.7
+    │           ├── generic-array v0.14.7 (*)
+    │           └── typenum v1.20.1
+    ├── tracing v0.1.44 (*)
+    ├── tracing-subscriber v0.3.23 (*)
+    └── wgpu v30.0.1 (*)

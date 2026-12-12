@@ -3,10 +3,10 @@ import copy
 import json
 import os
 from pathlib import Path
-import time
 import unittest
 
-from tests._support import app_binary, base_config, ROOT, start_server
+from tests._shared import app_session, finish_app
+from tests._support import app_binary
 from tests.recording import write_jsonl
 
 
@@ -27,18 +27,8 @@ class InvalidRecordingTest(unittest.TestCase):
                          "Two empty valid plans and final g press/release without ticks; no OS input. "
                          "Permission required: WOODPECKER_TEST_RENDERED=1")
         self.assertTrue(app_binary().is_file(), "Build the automation app first")
-        server = start_server(self, "replay-invalid-recording")
-        session_id = server.cli("session", "create", "--config", str(base_config(server)))["id"]
-        deadline = time.monotonic() + 30
-        while True:
-            detail = server.cli("session", "inspect", session_id)
-            self.assertIsNone(detail["error"], detail)
-            if detail["state"] == "SessionReady":
-                break
-            self.assertEqual(detail["state"], "Starting", detail)
-            if time.monotonic() >= deadline:
-                self.fail("SessionReady deadline exceeded")
-            time.sleep(0.05)
+        server, session_id = app_session(self, "invalid_recording", profile="validation")
+        detail = server.l2_group.detail
         root = Path(detail["artifact_dir"])
         before = self._state(server, session_id)
         self.assertEqual(before["ticks"], {"ticks": 0})
@@ -141,14 +131,18 @@ class InvalidRecordingTest(unittest.TestCase):
             self.assertEqual(server.call(session_id, {
                 "command": "replay.start", "arguments": {"path": "recordings/empty.jsonl"},
             }), {"outcome": {"kind": "completed"}})
-        # Even a queued, not-yet-applied leaked prefix must not poison accepted key state.
-        self.assertIsNone(server.call(session_id, {
-            "command": "input.keyboard.press", "arguments": {"key": "g"},
-        }))
-        self.assertIsNone(server.call(session_id, {
-            "command": "input.keyboard.release", "arguments": {"key": "g"},
-        }))
-        self.assertEqual(self._state(server, session_id), before)
-        server.record(["observation", "invalid-recording"], variants=observations, application_ticks=0)
-        server.cli("server", "stop")
-        self.assertEqual(server.process.wait(timeout=5), 0)
+        def before_join():
+            # Keep the original zero-tick recovery at lifetime end: these queued
+            # edges must not enter another owner's live phase.
+            # Even a queued, not-yet-applied leaked prefix must not poison accepted key state.
+            self.assertIsNone(server.call(session_id, {
+                "command": "input.keyboard.press", "arguments": {"key": "g"},
+            }))
+            self.assertIsNone(server.call(session_id, {
+                "command": "input.keyboard.release", "arguments": {"key": "g"},
+            }))
+            self.assertEqual(self._state(server, session_id), before)
+            server.record(["observation", "invalid-recording"], variants=observations, application_ticks=0)
+        def after_join():
+            self.assertEqual(server.process.wait(timeout=5), 0)
+        finish_app(self, server, after_join, before_join=before_join)

@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "tests/headless/capture_lifetime.py", line 78, in <module>
+    run(parser.parse_args())
+  File "tests/headless/capture_lifetime.py", line 21, in run
+    app=_artifacts.load(args.products); sdk=_artifacts.load(args.sdk_products)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tests/_artifacts.py", line 145, in load
+    raise ValueError(f"Missing or changed prepared artifact: {role}")
+ValueError: Missing or changed prepared artifact: bin:woodpecker

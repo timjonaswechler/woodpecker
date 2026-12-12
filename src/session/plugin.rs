@@ -42,6 +42,25 @@ pub struct WarpProgress {
 }
 
 impl Plugin {
+    /// Install an application-owned diagnostic observer on image capture.
+    /// Called synchronously on Control (queued readback/termination) or the owned encoder
+    /// (encoding/staged), with original correlation, never as a success/join.
+    /// Observers must not panic or block except for explicitly bounded diagnostic
+    /// faults; they do not extend the capture/publication or host cleanup budgets.
+    #[cfg(feature = "offscreen")]
+    pub fn observe_captures(
+        app: &mut App,
+        observer: impl Fn(super::CaptureObservation) + Send + Sync + 'static,
+    ) {
+        super::screenshot::observe(app, observer);
+    }
+
+    /// Read-only observation of accepted capture work, including file writing.
+    /// Does not wait, execute schedules, advance clocks or submit a capture.
+    pub fn capture_pending(world: &World) -> bool {
+        super::screenshot::pending_any(world)
+    }
+
     /// Observe an active Warp without executing schedules, consuming input or advancing time.
     /// Call between application ticks (for example, during render extraction): the
     /// bridge is temporarily scoped out of the World while a tick is executing.
@@ -84,6 +103,9 @@ struct Active {
     pace: warp::Pace,
     last_tick: Option<Instant>,
 }
+
+#[cfg(feature = "offscreen")]
+mod pump;
 
 #[derive(ScheduleLabel, Clone, Debug, PartialEq, Eq, Hash)]
 struct Control;
@@ -143,6 +165,8 @@ impl bevy::app::Plugin for Plugin {
     fn finish(&self, app: &mut App) {
         let root = std::env::var_os("WOODPECKER_ARTIFACT_DIR")
             .expect("session requires WOODPECKER_ARTIFACT_DIR");
+        #[cfg(feature = "offscreen")]
+        super::offscreen::install(app);
         super::screenshot::install(app, std::path::Path::new(&root));
         crate::report::capture::layer_status();
         // Startup schedules precede the first control iteration, so Ready is sent there.
@@ -177,6 +201,8 @@ pub(super) fn install(
     })
     .add_systems(Control, run);
     render::install(app);
+    #[cfg(feature = "offscreen")]
+    pump::install(app);
 }
 
 #[cfg(feature = "screenshot")]
@@ -191,6 +217,38 @@ fn ready(world: &World) {
             version: protocol::VERSION,
             capabilities: protocol::Capabilities {
                 screenshot: super::screenshot::available(world),
+                offscreen: {
+                    #[cfg(feature = "offscreen")]
+                    {
+                        world.contains_resource::<super::offscreen::OffscreenTarget>()
+                    }
+                    #[cfg(not(feature = "offscreen"))]
+                    {
+                        false
+                    }
+                },
+                headless: {
+                    #[cfg(feature = "offscreen")]
+                    {
+                        world
+                            .get_resource::<super::headless::Viewport>()
+                            .map(|viewport| viewport.configuration())
+                    }
+                    #[cfg(not(feature = "offscreen"))]
+                    {
+                        None
+                    }
+                },
+                render_profile: {
+                    #[cfg(feature = "offscreen")]
+                    {
+                        super::headless::profile(world).map(Box::new)
+                    }
+                    #[cfg(not(feature = "offscreen"))]
+                    {
+                        None
+                    }
+                },
                 fixed_clock: bridge.clock.duration().is_some(),
                 engine_startup: super::startup::enabled(world),
             },
@@ -200,9 +258,33 @@ fn ready(world: &World) {
 }
 
 fn run(world: &mut World) {
+    #[cfg(feature = "offscreen")]
+    pump::with_trackers(world, run_control);
+    #[cfg(not(feature = "offscreen"))]
+    run_control(world);
+}
+
+fn run_control(world: &mut World) {
     world.resource_scope(|world, mut bridge: Mut<Bridge>| {
         let frame_budget = Instant::now();
         loop {
+            #[cfg(feature = "offscreen")]
+            if let Some(error) = world
+                .get_resource::<super::offscreen::Status>()
+                .and_then(|s| s.error())
+            {
+                world.resource::<super::offscreen::Status>().stop();
+                for response in super::screenshot::finish(world) {
+                    let _ = bridge.output.send((response, None));
+                }
+                let (tx, rx) = mpsc::channel();
+                let _ = bridge
+                    .output
+                    .send((Message::RenderFailed { error }, Some(tx)));
+                let _ = rx.recv();
+                world.write_message(AppExit::error());
+                return;
+            }
             bridge.input_gate.capture(world);
             // Bound both command intake and tick execution so neither can starve the other.
             for _ in 0..64 {
@@ -229,6 +311,10 @@ fn run(world: &mut World) {
                     }
                     Err(mpsc::TryRecvError::Empty) => break,
                     Err(mpsc::TryRecvError::Disconnected) => {
+                        #[cfg(feature = "offscreen")]
+                        if let Some(status) = world.get_resource::<super::offscreen::Status>() {
+                            status.stop();
+                        }
                         world.write_message(AppExit::Success);
                         return;
                     }
@@ -292,6 +378,8 @@ fn run(world: &mut World) {
 }
 
 fn run_tick(world: &mut World, bridge: &mut Bridge) {
+    #[cfg(feature = "offscreen")]
+    pump::before_tick(world);
     super::throughput::capture(world);
     bridge.input_gate.capture(world);
     bridge.input_gate.swap_window_events(world);
@@ -454,6 +542,10 @@ fn dispatch(world: &mut World, bridge: &mut Bridge, id: u64, command: Command) -
             }
         },
         Command::Shutdown(_) => {
+            #[cfg(feature = "offscreen")]
+            if let Some(status) = world.get_resource::<super::offscreen::Status>() {
+                status.stop();
+            }
             // All output uses one writer; shutdown waits for its flush acknowledgement.
             let response = protocol::completed(id, name, ());
             let (tx, rx) = mpsc::channel();

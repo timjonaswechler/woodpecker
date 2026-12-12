@@ -1,0 +1,23 @@
+FF
+======================================================================
+FAIL: test_late_report_or_dangling_symlink_at_owner_cleanup_cannot_validate_pre_ready_abort (tests.runner_checks.headless_l3.StartLifetimeJoinTest.test_late_report_or_dangling_symlink_at_owner_cleanup_cannot_validate_pre_ready_abort) (kind='report')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/runner_checks/headless_l3.py", line 635, in test_late_report_or_dangling_symlink_at_owner_cleanup_cannot_validate_pre_ready_abort
+    self.assertRaisesRegex(AssertionError, "report"):
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: AssertionError not raised
+
+======================================================================
+FAIL: test_late_report_or_dangling_symlink_at_owner_cleanup_cannot_validate_pre_ready_abort (tests.runner_checks.headless_l3.StartLifetimeJoinTest.test_late_report_or_dangling_symlink_at_owner_cleanup_cannot_validate_pre_ready_abort) (kind='dangling-symlink')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/runner_checks/headless_l3.py", line 635, in test_late_report_or_dangling_symlink_at_owner_cleanup_cannot_validate_pre_ready_abort
+    self.assertRaisesRegex(AssertionError, "report"):
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: AssertionError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.010s
+
+FAILED (failures=2)

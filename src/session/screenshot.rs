@@ -5,6 +5,18 @@ use bevy::prelude::*;
 mod capture;
 #[cfg(feature = "screenshot")]
 mod destination;
+#[cfg(feature = "offscreen")]
+mod observation;
+#[cfg(feature = "offscreen")]
+pub use observation::{CaptureObservation, CapturePhase};
+
+#[cfg(feature = "offscreen")]
+pub(super) fn observe(
+    app: &mut App,
+    observer: impl Fn(CaptureObservation) + Send + Sync + 'static,
+) {
+    observation::install(app, observer);
+}
 
 pub(super) fn install(app: &mut App, root: &std::path::Path) {
     #[cfg(feature = "screenshot")]
@@ -13,9 +25,33 @@ pub(super) fn install(app: &mut App, root: &std::path::Path) {
     let _ = (app, root);
 }
 
+#[cfg(feature = "offscreen")]
+pub(super) fn finish(world: &mut World) -> Vec<Message> {
+    capture::finish(world)
+}
+
 pub(super) fn available(world: &World) -> bool {
+    #[cfg(feature = "offscreen")]
+    if world
+        .get_resource::<super::offscreen::Status>()
+        .is_some_and(|s| s.error().is_some())
+    {
+        return false;
+    }
     #[cfg(feature = "screenshot")]
     return world.contains_resource::<capture::Service>();
+    #[cfg(not(feature = "screenshot"))]
+    {
+        let _ = world;
+        false
+    }
+}
+
+pub(super) fn pending_any(world: &World) -> bool {
+    #[cfg(feature = "screenshot")]
+    return world
+        .get_resource::<capture::Service>()
+        .is_some_and(|s| s.pending_any());
     #[cfg(not(feature = "screenshot"))]
     {
         let _ = world;
@@ -40,6 +76,13 @@ pub(super) fn start(world: &mut World, id: u64, path: String) -> Result<(), Diag
     #[cfg(feature = "screenshot")]
     {
         if available(world) && super::plugin::render_waiting(world) {
+            #[cfg(feature = "offscreen")]
+            if world.contains_resource::<super::offscreen::OffscreenTarget>() {
+                return Err(Diagnostic::new(
+                    "render_initial_tick_required",
+                    "offscreen capture requires one explicit initialization tick",
+                ));
+            }
             return Err(Diagnostic::new(
                 "screenshot_window_unavailable",
                 "primary window has no rendered surface before the first explicit tick",

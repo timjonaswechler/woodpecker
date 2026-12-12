@@ -1,0 +1,27 @@
+{
+  "scope": "Independent local committed-source snapshot checks; NOT clean-commit app/GPU qualification",
+  "primary_worktree_modified_by_checks": false,
+  "new_gpu_or_native_execution": false,
+  "commits": [
+    {
+      "sha": "cb600b24927483af596698fc506def81b570f7c9",
+      "snapshot": "target/headless-l3-proof/atomic-checks/01-core/tree",
+      "source": "git archive of exactly the committed HEAD, no future dirty files",
+      "library_tests": {"passed": 14, "failed": 0, "log": "target/headless-l3-proof/atomic-checks/01-core/library.log"},
+      "default_library_check": {"exit": 0, "log": "target/headless-l3-proof/atomic-checks/01-core/default-check.log"}
+    },
+    {
+      "sha": "cadd45c1afabb6644a5eda3517cf021d2bb474e1",
+      "snapshot": "target/headless-l3-proof/atomic-checks/02-integration/tree",
+      "source": "git archive of exactly committed HEAD, excludes later auditor/evidence/docs",
+      "app_library_tests": {"passed": 21, "failed": 0, "log": "target/headless-l3-proof/atomic-checks/02-integration/app-library.log"},
+      "headless_bin_check": {"exit": 0, "log": "target/headless-l3-proof/atomic-checks/02-integration/headless-check.log"},
+      "renderer_free_sdk_example_check": {"exit": 0, "log": "target/headless-l3-proof/atomic-checks/02-integration/sdk-check.log"},
+      "initial_harness": {"passed": 154, "errors": 1, "log": "target/headless-l3-proof/atomic-checks/02-integration/harness.log", "cause": "Archive had no own Git metadata; the real source-archive contract legitimately calls git archive HEAD with root-relative paths, but Git found enclosing repo with a subdirectory prefix. Verification context error, not product failure; original assertions unchanged."},
+      "git_context": "Added separate OWN refs/index with read-only object ancestry via alternates, HEAD exactly cadd45c; no primary refs/source changes, no child checkout. Source tree git diff HEAD remains empty.",
+      "final_harness": {"passed": 155, "failed": 0, "log": "target/headless-l3-proof/atomic-checks/02-integration/harness-with-git-context.log"}
+    }
+  ],
+  "preserved_runtime": "Actual app/GPU/native runs remain ca579d4 dirty with exact runtime inputs; these CPU/archive checks do not relabel them as clean-commit GPU execution",
+  "publication": "Local only; [skip ci] headers, no push/merge/CI/provider/L4/L5"
+}

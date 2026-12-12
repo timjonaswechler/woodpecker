@@ -4,7 +4,9 @@ Eigenständige Bevy-App zum Prüfen der 13 Objektmodelle aus [Signalstation](../
 
 ## Starten
 
-Vom Repository-Root:
+Vom Repository-Root. Native Fensterläufe benötigen einen entsperrten Mac und
+wenigstens teilweise sichtbare eigene Fenster; diese Voraussetzung ist für einen
+späteren Prüflauf frisch zuzusichern. L4.2 hat keine nativen Fensterläufe ausgeführt.
 
 ```sh
 cargo run -p test_zoo
@@ -34,22 +36,139 @@ Gezeigt werden Auftragstafel, Montagepresse, Lagerhebel, Ventil, Archivscanner, 
 
 Der gemeinsame Modellaufbau liegt in `test_app/src/level/objects/`, aufgeteilt nach Bedienobjekten. Der Zoo wählt über `ModelKind` ein Modell, baut es mit `spawn_model` auf und setzt dessen Vorschau über `VisualState`. Er benötigt keinen `Mission`-Zustand. Geometrie und Zustandsdarstellung bleiben dieselben wie im Spiel.
 
-## Bildexport
+## Bildexport und aktueller Prüfstand
+
+**L4.4 ist angehalten/unvollständig:** Der neue native Referenzvorflug endete
+nach30s ohne bestätigte Surface-/Fenstersichtbarkeitsquittung. Ein echtes Window
+wurde erstellt, tatsächliche Teilsichtbarkeit blieb ungeklärt. Keine Referenz-PNGs,
+Masken, numerischen Grenzen oder ORACLE_LOCK; keine Kandidatenbewertung. Der
+provisorische `zoo_native_reference`-Einstieg ist kein fertiger Referenzowner.
+Nicht ohne neue Klärung/Zuteilung wiederholen; kein Fokus-/Unlockversuch.
+Caffeinate wurde für den einzelnen begrenzten Vorflug nicht benötigt/verwendet.
+Details und fehlende L4.4-Pflichten stehen in [L4 §14.1](../docs/headless-plan/L4.md#141-l44-angehalten--nativevorflug-ohne-sichtbarkeitsquittung).
+
+
+**L4.3-C2:** Der Zoo-eigene Shot-/Readback-/PNGowner ist angeschlossen. Die
+unabhängige C1-Prüfung schloss F01/F03, ließ F02/F04 teilweise offen. C2 bindet
+jetzt alle benötigten View-/Phase-/Batch-/GPUgrafikpipelineversionen und prüft
+reales zweites PBR-Pending, CompileError und die ursprüngliche Frist.
+Die neue unabhängige C2-Prüfung steht aus. Keine L4-Paketabnahme, 67er-Ausführung,
+numerische Bildqualifikation oder ORACLE_LOCK-Freigabe daraus ableiten.
+
+| Auswahl vor Plugins | Pfad |
+| --- | --- |
+| Ohne Selektor oder `--zoo-native-viewer` | Originaler nativer Viewer, Defaultfeature `native` |
+| `--zoo-capture ROOT` | Nativer Imageexport mit verborgenem Window; derselbe Shot-/Dateiowner, kein Headlessbeweis |
+| `--zoo-headless-export ROOT` | Echte fensterlose Ausführung, separat ohne Defaultfeatures gebaut |
+
+Die normale Export-CLI wählt ausschließlich den kanonischen67-Plan:
+13 Modelle × front/back/side/used/locked plus zwei Übersichten. Die Detailshots
+bleiben Orbit3+UI4; die vier nativen Detailviewports werden nicht in diese Bilder
+eingefügt. Barlowfont, Caption, Previewzustände, PBR, MSAA4, AcesFitted und
+transparenter Schattenfänger bleiben erhalten. Die originalen LDR-Kameras führen
+AcesFitted im PBRshader aus; kein zusätzliches HDRprofil wurde eingeführt.
+
+**Frischer Root:** Expliziter absoluter normalisierter Pfad unter vorhandenem
+Elternordner, Blatt darf nicht existieren. Auch vorhandene leere Verzeichnisse,
+relative Pfade, Symlinks/dangling Links und widersprüchliche Selektoren sind Fehler.
+Die ältere relative/existing-root-Semantik ist seit L4.2 bewusst nicht kompatibel.
+Root und `tmp/` sind capability-/identitätsgebunden; keine Spielsettings oder
+globale TMP/TEMP/TMPDIR-Mutation. PNGs und `export.json` werden über eigene
+create-new-Stages atomar ohne Überschreiben publiziert und gesynct.
+
+Ein serialer Owner erlaubt höchstens einen ausstehenden Capture-/Encoderjob.
+Assets/Barlowglyphen, konkrete Grafik-/Computepipelines, tatsächliche GPUasset-/
+Meshuniformversionen und Kameras werden gebunden. Vollständige sichtbare
+Spezialisierungen/Queues, Batchsets und alle Originaldrawversuche müssen
+vorbereitet/erfolgreich sein; ein anderer PBR-/Shadowtail ersetzt keinen Batch.
+Zwei aufeinanderfolgende
+beobachtete vorbereitete Renderiterationen und der finale Write/Submit/GPUabschluss
+nach3D und UI4 gehen dem eigenen Copy/Map/Unmap voraus. Erst rechtzeitige korrelierte
+Fileack zählt, nicht ein Screenshot-Event oder eine feste80/12-Framewartezahl.
+
+### Kleiner lokaler Produktionsplan
+
+Vom Repository-Root; vorhandene lokale Toolchain/Dependencies, kein Netzbezug.
+Der folgende Diagnoseeinstieg benutzt dieselben produktiven Interfaces, ist auf
+höchstens drei kanonische Shots beschränkt und endet auch bei Erfolg **Exit2/partial**.
+Er liefert keine Referenz-/Goldbilder oder numerische Bildabnahme.
 
 ```sh
-cargo run -p test_zoo -- \
-  --zoo-capture test_zoo/artifacts/after -NSAppSleepDisabled YES
-python3 test_zoo/contact_sheet.py test_zoo/artifacts/after
+CARGO_NET_OFFLINE=true cargo build --offline --locked -p test_zoo \
+  --no-default-features --bins --target-dir target/headless-l4-shots-c2/build
+
+# Dieser Root darf vorher nicht existieren.
+target/headless-l4-shots-c2/build/debug/zoo_shots_probe \
+  --zoo-headless-export "$PWD/target/headless-l4-shots-c2/demo-fresh" \
+  --shots 20,23
+# Erwartet: Exit2/partial, zwei Scanner-PNGs + export.json + leeres tmp/.
 ```
 
-Der Export verwendet Einzelansichten, läuft ohne sichtbares Fenster und erzeugt 67 Bilder: je Modell Vorderseite, Rückseite, Seite, benutzt und gesperrt, dazu zwei Übersichten. `-NSAppSleepDisabled YES` verhindert unter macOS die Drosselung des Hintergrundprozesses; auf anderen Plattformen ist es nicht nötig.
+Der normale Einstieg `test_zoo --zoo-headless-export ROOT` würde dagegen alle67
+Shots ausführen. **Dieser volle Lauf war auch in C2 nicht beauftragt und wurde nicht
+ausgeführt.** Native Export-/Viewer-/Referenzstarts benötigen weiterhin eine neue
+konkrete Entsperrungs-/Teilsichtbarkeitszusicherung; C2 hat native Binaries nur
+gebaut und den Headlessselektor darin vor Plugins abgelehnt.
 
-`contact_sheet.py` benötigt Pillow und erzeugt `all-models.jpg` sowie eine Vergleichstafel pro Modell. `test_zoo/artifacts/` ist von der Versionsverwaltung ausgeschlossen. Frühere Aufnahmen unter `test_app/artifacts/zoo/` bleiben unverändert und können ebenfalls als Eingabeverzeichnis verwendet werden.
+Der qualifizierte Headless-P19-Pfad verlangt exakt Metal / integrated_gpu / `Apple M1 Pro`, optional explizite
+`--zoo-adapter NAME` und `--zoo-device-type integrated_gpu|discrete_gpu`.
+Unbekannte/mehrdeutige oder widersprüchliche Auswahl scheitert ohne Namens- oder
+Softwarefallback. Matching `WGPU_BACKEND=metal`, exakter `WGPU_ADAPTER_NAME` und
+`WGPU_FORCE_FALLBACK_ADAPTER=0|false` sind zulässig; weitere nichtleere
+WGPU-Overrides werden abgelehnt. Im Headlessprofil keine Window-/RawHandleowner.
 
-## Prüfen
+### Ergebnisse und tatsächlicher Abschluss
+
+Die Export-CLI besitzt einen einzigen kurzlebigen Worker, dessen beide Pipes und
+eigene Prozessgruppe; der Viewer bleibt unverändert. JSONprogresszeilen tragen
+`zoo_control`, das endgültige äußere Resultat `zoo_result=true`. Die App attestiert
+eigene Writer-/Readbackenden, nicht ihren zukünftigen Prozessjoin. Erst der
+äußere Owner ergänzt tatsächlichen Wait/Pipe-EOF/Gruppenabschluss und danach
+Dateiset, Bytehashes, dekodiertes RGB8-PNG1440×900 und leeres TMP.
+
+30s je Shot einschließlich erster Präparation; kein Phasenreset. Global bleiben
+<10000 Updates. Der erste Terminal startet ein einziges gemeinsames10s-Ende für
+Map-/Writer-/TLS-/App-/Prozess-/Pipeabschluss. Blockierter TLS-/Stagingtail wird
+vom realen Prozessowner begrenzt und bleibt forced/Fehler. Nach Kill nur zuvor
+gebundene eigene Stage-Namen/Dev/Inode im unveränderten eigenen TMP bereinigen.
+Fremde/substituierte Einträge werden nicht gelöscht; entsprechende Negativläufe
+melden getrennte Cleanupfehler und können ehrliche eigene Reste behalten.
+
+- Exit0 nur nach allen67 gültigen Publikationen, Writerabschluss und äußerem Befund.
+- Exit2 für gültige interne Teilauswahl sowie frühe CLI-/Root-/Build-/Overrideablehnung.
+- Exit1 für technische Fehler oder fehlgeschlagenen/forcierten Cleanup.
+- Kooperatives SIGINT/TERM ergibt130/143; erste Ursache und Cleanupstatus bleiben getrennt.
+- Früher gequittete Dateien werden bei späterem Fatal nicht rückwirkend gelöscht.
+
+`contact_sheet.py` erzeugt14 abgeleitete JPGs, keine weiteren Exportshots.
+Nicht auf einen eingefrorenen Prüfroot schreiben; getrennte Arbeits-/Derivedkopie
+verwenden. Historische Aufnahmen bleiben unverändert.
+
+## Direkte Prüfungen
 
 ```sh
-cargo check -p test_app -p test_zoo --all-targets --all-features
+CARGO_NET_OFFLINE=true cargo test --offline --locked -p test_zoo \
+  --no-default-features --tests --target-dir target/headless-l4-shots-c2/build
 ```
 
-Die bisherigen Rust-Tests wurden für den [Neustart der Testsuite](../docs/testing-plan.md) entfernt. Der Build-Check ist kein automatisierter Verhaltensnachweis. Modellansichten und Bildexport bleiben normale Funktionen des Zoos.
+Die13 direkten CPUtests prüfen Bootstrap/Rezepte/Korrelation sowie echte
+Datei-/RGB8encoder-/TLSseams; sie starten automatisch keine GPU. Explizite
+Produktionsprüfer: `tests/production_runtime.py` für kleine reale Pläne,
+`tests/pipeline_runtime.py` für reale PBR-Pending-/Fehler-/Fristläufe mit expliziten
+vollständigen Phasensetassertions, `tests/export_early.py` für ausschließlich frühe Negativ-/P19-Aufrufe und
+`zoo_p19_probe` für echte Same-class-Adapterablehnung. Die Pythonprüfer verlangen
+eine vor Ausführung erstellte aktuelle Source-/Binarybindung.
+
+`tests/bootstrap_runtime.py` ist der **historische L4.2-Bootstrapprüfer**.
+Seine Assertions wurden nicht umgedeutet. Nicht gegen die neue normale
+Export-CLI starten: deren positiver Aufruf würde jetzt den vollen67-Plan wählen.
+
+Aktuelle lokale Rohbelege stehen unter `target/headless-l4-shots-c2/`, insbesondere
+`CURRENT.json`, `inputs/10-final-headless`, `inputs/11-final-native`,
+`16-final-pipelines`, `17-final-regression`, `18-final-overviews` und
+`19-final-reversed`. Der echte frühzeitige Fortschritt des alten Gates bleibt
+unter `02-second-variant-red/` erhalten; C1-/Reviewbelege bleiben unverändert.
+Der vollständige [L4-Vertrag und C2-Befund](../docs/headless-plan/L4.md) trennt diese
+Workerbelege von unabhängiger Prüfung und den weiterhin offenen ORACLE_LOCK-,
+Native-/67er-/Inhalts-/L1–L3-/SDK-/Symbol-/Paketpflichten. Keine Commits oder
+Veröffentlichung in C2.
