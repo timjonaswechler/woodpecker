@@ -1,7 +1,3 @@
-mod app;
-mod camera;
-mod ground;
-
-fn main() {
-    app::run();
+fn main() -> std::process::ExitCode {
+    test_zoo::run()
 }

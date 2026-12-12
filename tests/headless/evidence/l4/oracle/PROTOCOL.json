@@ -1,0 +1,1507 @@
+{
+  "schema": 1,
+  "assignment": "woodpecker-headless-L4-oracles-07c1a042-v1",
+  "status": "declared_before_native_measurements",
+  "scope": "native reference/calibration preparation only; no candidate images or qualification",
+  "profile": {
+    "adapter": "Apple M1 Pro",
+    "device_type": "integrated_gpu",
+    "backend": "Metal",
+    "bevy": "0.20.0",
+    "wgpu": "30.0.1",
+    "physical_size": [
+      1440,
+      900
+    ],
+    "scale": 1,
+    "msaa": 4,
+    "tonemapping": "AcesFitted in original LDR PBR shader",
+    "ground": "original transparent ShadowCatcher,alpha0.55",
+    "font": "test_app/asset/fonts/Barlow-Regular.ttf",
+    "nonpipelined": true
+  },
+  "native_path": {
+    "scene": "original Zoo setup/update_visuals/update_view/update_labels",
+    "target": "visible primary native Window, real Metal Surface; no Capture image resource",
+    "readback": "Bevy Screenshot::window own screenshot entity; native Window target route and standard engine screenshot-to-surface blit/readback, NOT Zoo image-target read()",
+    "shared": "original models/shaders/assets, read-only complete graphics readiness observers and existing serial RGB8 writer/file owner",
+    "independence": "native window/swapchain/target selection and engine screenshot readback differ from candidate Image/COPY_SRC and Zoo read(); native feature alone is insufficient"
+  },
+  "visibility": {
+    "assurance": "fresh user L4.4 unlocked/partly-visible permission",
+    "required": "own NSWindow isVisible && !isMiniaturized && occlusionState includes Visible, read only; actual window/rawhandle/surface observations",
+    "on_unclear": "STOP/BLOCKED, no focus/desktop/unlock or retry",
+    "caffeinate": "optional /usr/bin/caffeinate -d -i -w OWN_NATIVE_OWNER_PID; log PID/argv and actual wait/exit; no global preferences"
+  },
+  "series": [
+    {
+      "id": "A",
+      "shots": 67,
+      "role": "primary native reference"
+    },
+    {
+      "id": "B",
+      "shots": 67,
+      "role": "fresh-process native scatter sample"
+    },
+    {
+      "id": "C",
+      "shots": 67,
+      "role": "fresh-process native scatter sample"
+    },
+    {
+      "id": "D",
+      "shots": 67,
+      "role": "fresh-process held-out native comparator selfcheck; not used to widen limits"
+    }
+  ],
+  "controls": [
+    {
+      "id": "wrong-state",
+      "expected_shot": 20,
+      "actual_shot": 23,
+      "reason": "Scanner Used has no page; exact state/caption and real local image must reject"
+    },
+    {
+      "id": "wrong-caption",
+      "expected_shot": 20,
+      "actual_shot": 20,
+      "mutation": "own native caption text FALSCHES MODELL",
+      "reason": "exact caption and glyph-region image reject"
+    },
+    {
+      "id": "stale",
+      "expected_shot": 23,
+      "actual_shot": 20,
+      "reason": "separately rerendered old Scanner Ready recipe, tagged as native wrong-reference/control, never positive"
+    },
+    {
+      "id": "wrong-viewport",
+      "expected_shot": 20,
+      "actual_shot": 20,
+      "mutation": "original native Four layout instead of full Orbit export",
+      "reason": "exact camera/viewports and geometry image reject"
+    },
+    {
+      "id": "wrong-overview-label",
+      "expected_shot": 65,
+      "actual_shot": 65,
+      "mutation": "own label10 text FALSCH",
+      "reason": "one of13 independent overviewlabel regions must reject actual bad glyph image"
+    }
+  ],
+  "regions": {
+    "caption": "fixed enclosing [24,20,1416,105], with native measured glyph bounding box coverage",
+    "footer": "native actual Barlow TextLayout bounding box",
+    "silhouette": "selected original Exhibit descendant mesh projected bounds/hulls, original detail domains [240,115,1200,805] and[260,120,1180,815], no candidate-derived mask",
+    "station_texture": "projected bounds of original textured mesh(es), source texture path/hash",
+    "mechanism": "original model/part projected geometry, separate source state/pickup witness; model-specific state exceptions preserved",
+    "pickup": "original SamplePickup subtree projected bounds, Ready versus absent Used/Locked; use same-source geometry envelope across declared states",
+    "ground_shadow": "original selected geometry projected onto ground along actual directional light plus fixed source-space margin, transparent catcher unchanged",
+    "overview": "13 separately projected raster/object regions AND13 separately measured source-label glyph/layout regions, never whole-image average"
+  },
+  "metric": {
+    "pixel": "d(p)=max(abs(R-Rref),abs(G-Gref),abs(B-Bref))",
+    "calibration": "native A/B/C pairwise residuals only within each declared mask",
+    "tau": "empirical99.5th percentile of masked pixel residuals across A-B,A-C,B-C",
+    "allowed_over_tau": "maximum count(d>tau) observed across those native pairs, no candidate-based extra allowance",
+    "maximum_residual": "maximum masked residual observed across those native pairs",
+    "holdout": "D must pass frozen-derived parameters without adjustment; failure blocks lock",
+    "controls": "predeclared native controls must reject via exact witness and/or image; at least one real incorrect render MUST reject at image comparator; no adjustment from any candidate"
+  },
+  "budgets": {
+    "shot_seconds": 30,
+    "initial_preparation_in_first_shot": true,
+    "updates_strictly_below": 10000,
+    "cleanup_shared_seconds": 10,
+    "retries": false,
+    "warmups_outside_budget": false
+  },
+  "files": "complete decoded RGB8 PNG1440x900, exact filename/hash/bytes matching durable fileack; post-process/pipe/group join validate files/TMP/sentinels; portable references/ROIs/masks/lock under this new subtree",
+  "lock": {
+    "status": "awaiting independent approval",
+    "signoff": "new supervisor-assigned independent reviewer binds exact final lock SHA256; worker never signs",
+    "qualification": "missing approval, wrong expected lock hash, missing/changed reference or mask/profile binding => visible BLOCKED before candidate reads",
+    "no_candidate_scoring_here": true
+  },
+  "model_state_exceptions": [
+    "Board model remains Ready but phase caption differs",
+    "Chest Ready/Used open, Blueprint Ready only, Locked closed",
+    "Part/Cell tables Pickup Ready only, Used/Locked empty with distinct label/bitmap/phase",
+    "Scanner Used no page",
+    "Workbench/lever/valve/transmitter actual transforms",
+    "Generator Used filled cells",
+    "Checkpoint Used completion mark",
+    "symmetric front/back may have same silhouette/hash"
+  ],
+  "shots": [
+    {
+      "index": 0,
+      "filename": "01-board-front.png",
+      "model": 0,
+      "caption": "Auftragstafel",
+      "state": "Ready",
+      "yaw": 0.55,
+      "pitch": 0.3,
+      "height": 3.2,
+      "orders": [
+        3,
+        4
+      ],
+      "viewport": [
+        0,
+        0,
+        1440,
+        900
+      ]
+    },
+    {
+      "index": 1,
+      "filename": "01-board-back.png",
+      "model": 0,
+      "caption": "Auftragstafel",
+      "state": "Ready",
+      "yaw": 3.69,
+      "pitch": 0.3,
+      "height": 3.2,
+      "orders": [
+        3,
+        4
+      ],
+      "viewport": [
+        0,
+        0,
+        1440,
+        900
+      ]
+    },
+    {
+      "index": 2,
+      "filename": "01-board-side.png",
+      "model": 0,
+      "caption": "Auftragstafel",
+      "state": "Ready",
+      "yaw": 1.57,
+      "pitch": 0.3,
+      "height": 3.2,
+      "orders": [
+        3,
+        4
+      ],
+      "viewport": [
+        0,
+        0,
+        1440,
+        900
+      ]
+    },
+    {
+      "index": 3,
+      "filename": "01-board-used.png",
+      "model": 0,
+      "caption": "Auftragstafel",
+      "state": "Used",
+      "yaw": 0.55,
+      "pitch": 0.3,
+      "height": 3.2,
+      "orders": [
+        3,
+        4
+      ],
+      "viewport": [
+        0,
+        0,
+        1440,
+        900
+      ]
+    },
+    {
+      "index": 4,
+      "filename": "01-board-locked.png",
+      "model": 0,
+      "caption": "Auftragstafel",
+      "state": "Locked",
+      "yaw": 0.55,
+      "pitch": 0.3,
+      "height": 3.2,
+      "orders": [
+        3,
+        4
+      ],
+      "viewport": [
+        0,
+        0,
+        1440,
+        900
+      ]
+    },
+    {
+      "index": 5,
+      "filename": "02-assembly-front.png",
+      "model": 1,
+      "caption": "Montage",
+      "state": "Ready",
+      "yaw": 0.55,
+      "pitch": 0.3,
+      "height": 3.2,
+      "orders": [
+        3,
+        4
+      ],
+      "viewport": [
+        0,
+        0,
+        1440,
+        900
+      ]
+    },
+    {
+      "index": 6,
+      "filename": "02-assembly-back.png",
+      "model": 1,
+      "caption": "Montage",
+      "state": "Ready",
+      "yaw": 3.69,
+      "pitch": 0.3,
+      "height": 3.2,
+      "orders": [
+        3,
+        4
+      ],
+      "viewport": [
+        0,
+        0,
+        1440,
+        900
+      ]
+    },
+    {
+      "index": 7,
+      "filename": "02-assembly-side.png",
+      "model": 1,
+      "caption": "Montage",
+      "state": "Ready",
+      "yaw": 1.57,
+      "pitch": 0.3,
+      "height": 3.2,
+      "orders": [
+        3,
+        4
+      ],
+      "viewport": [
+        0,
+        0,
+        1440,
+        900
+      ]
+    },
+    {
+      "index": 8,
+      "filename": "02-assembly-used.png",
+      "model": 1,
+      "caption": "Montage",
+      "state": "Used",
+      "yaw": 0.55,
+      "pitch": 0.3,
+      "height": 3.2,
+      "orders": [
+        3,
+        4
+      ],
+      "viewport": [
+        0,
+        0,
+        1440,
+        900
+      ]
+    },
+    {
+      "index": 9,
+      "filename": "02-assembly-locked.png",
+      "model": 1,
+      "caption": "Montage",
+      "state": "Locked",
+      "yaw": 0.55,
+      "pitch": 0.3,
+      "height": 3.2,
+      "orders": [
+        3,
+        4
+      ],
+      "viewport": [
+        0,
+        0,
+        1440,
+        900
+      ]
+    },
+    {
+      "index": 10,
+      "filename": "03-lever-front.png",
+      "model": 2,
+      "caption": "Lagerhebel",
+      "state": "Ready",
+      "yaw": 0.55,
+      "pitch": 0.3,
+      "height": 3.2,
+      "orders": [
+        3,
+        4
+      ],
+      "viewport": [
+        0,
+        0,
+        1440,
+        900
+      ]
+    },
+    {
+      "index": 11,
+      "filename": "03-lever-back.png",
+      "model": 2,
+      "caption": "Lagerhebel",
+      "state": "Ready",
+      "yaw": 3.69,
+      "pitch": 0.3,
+      "height": 3.2,
+      "orders": [
+        3,
+        4
+      ],
+      "viewport": [
+        0,
+        0,
+        1440,
+        900
+      ]
+    },
+    {
+      "index": 12,
+      "filename": "03-lever-side.png",
+      "model": 2,
+      "caption": "Lagerhebel",
+      "state": "Ready",
+      "yaw": 1.57,
+      "pitch": 0.3,
+      "height": 3.2,
+      "orders": [
+        3,
+        4
+      ],
+      "viewport": [
+        0,
+        0,
+        1440,
+        900
+      ]
+    },
+    {
+      "index": 13,
+      "filename": "03-lever-used.png",
+      "model": 2,
+      "caption": "Lagerhebel",
+      "state": "Used",
+      "yaw": 0.55,
+      "pitch": 0.3,
+      "height": 3.2,
+      "orders": [
+        3,
+        4
+      ],
+      "viewport": [
+        0,
+        0,
+        1440,
+        900
+      ]
+    },
+    {
+      "index": 14,
+      "filename": "03-lever-locked.png",
+      "model": 2,
+      "caption": "Lagerhebel",
+      "state": "Locked",
+      "yaw": 0.55,
+      "pitch": 0.3,
+      "height": 3.2,
+      "orders": [
+        3,
+        4
+      ],
+      "viewport": [
+        0,
+        0,
+        1440,
+        900
+      ]
+    },
+    {
+      "index": 15,
+      "filename": "04-valve-front.png",
+      "model": 3,
+      "caption": "Wasserventil",
+      "state": "Ready",
+      "yaw": 0.55,
+      "pitch": 0.3,
+      "height": 3.2,
+      "orders": [
+        3,
+        4
+      ],
+      "viewport": [
+        0,
+        0,
+        1440,
+        900
+      ]
+    },
+    {
+      "index": 16,
+      "filename": "04-valve-back.png",
+      "model": 3,
+      "caption": "Wasserventil",
+      "state": "Ready",
+      "yaw": 3.69,
+      "pitch": 0.3,
+      "height": 3.2,
+      "orders": [
+        3,
+        4
+      ],
+      "viewport": [
+        0,
+        0,
+        1440,
+        900
+      ]
+    },
+    {
+      "index": 17,
+      "filename": "04-valve-side.png",
+      "model": 3,
+      "caption": "Wasserventil",
+      "state": "Ready",
+      "yaw": 1.57,
+      "pitch": 0.3,
+      "height": 3.2,
+      "orders": [
+        3,
+        4
+      ],
+      "viewport": [
+        0,
+        0,
+        1440,
+        900
+      ]
+    },
+    {
+      "index": 18,
+      "filename": "04-valve-used.png",
+      "model": 3,
+      "caption": "Wasserventil",
+      "state": "Used",
+      "yaw": 0.55,
+      "pitch": 0.3,
+      "height": 3.2,
+      "orders": [
+        3,
+        4
+      ],
+      "viewport": [
+        0,
+        0,
+        1440,
+        900
+      ]
+    },
+    {
+      "index": 19,
+      "filename": "04-valve-locked.png",
+      "model": 3,
+      "caption": "Wasserventil",
+      "state": "Locked",
+      "yaw": 0.55,
+      "pitch": 0.3,
+      "height": 3.2,
+      "orders": [
+        3,
+        4
+      ],
+      "viewport": [
+        0,
+        0,
+        1440,
+        900
+      ]
+    },
+    {
+      "index": 20,
+      "filename": "05-scanner-front.png",
+      "model": 4,
+      "caption": "Archivscanner",
+      "state": "Ready",
+      "yaw": 0.55,
+      "pitch": 0.3,
+      "height": 3.2,
+      "orders": [
+        3,
+        4
+      ],
+      "viewport": [
+        0,
+        0,
+        1440,
+        900
+      ]
+    },
+    {
+      "index": 21,
+      "filename": "05-scanner-back.png",
+      "model": 4,
+      "caption": "Archivscanner",
+      "state": "Ready",
+      "yaw": 3.69,
+      "pitch": 0.3,
+      "height": 3.2,
+      "orders": [
+        3,
+        4
+      ],
+      "viewport": [
+        0,
+        0,
+        1440,
+        900
+      ]
+    },
+    {
+      "index": 22,
+      "filename": "05-scanner-side.png",
+      "model": 4,
+      "caption": "Archivscanner",
+      "state": "Ready",
+      "yaw": 1.57,
+      "pitch": 0.3,
+      "height": 3.2,
+      "orders": [
+        3,
+        4
+      ],
+      "viewport": [
+        0,
+        0,
+        1440,
+        900
+      ]
+    },
+    {
+      "index": 23,
+      "filename": "05-scanner-used.png",
+      "model": 4,
+      "caption": "Archivscanner",
+      "state": "Used",
+      "yaw": 0.55,
+      "pitch": 0.3,
+      "height": 3.2,
+      "orders": [
+        3,
+        4
+      ],
+      "viewport": [
+        0,
+        0,
+        1440,
+        900
+      ]
+    },
+    {
+      "index": 24,
+      "filename": "05-scanner-locked.png",
+      "model": 4,
+      "caption": "Archivscanner",
+      "state": "Locked",
+      "yaw": 0.55,
+      "pitch": 0.3,
+      "height": 3.2,
+      "orders": [
+        3,
+        4
+      ],
+      "viewport": [
+        0,
+        0,
+        1440,
+        900
+      ]
+    },
+    {
+      "index": 25,
+      "filename": "06-generator-front.png",
+      "model": 5,
+      "caption": "Generatorbedienung",
+      "state": "Ready",
+      "yaw": 0.55,
+      "pitch": 0.3,
+      "height": 3.2,
+      "orders": [
+        3,
+        4
+      ],
+      "viewport": [
+        0,
+        0,
+        1440,
+        900
+      ]
+    },
+    {
+      "index": 26,
+      "filename": "06-generator-back.png",
+      "model": 5,
+      "caption": "Generatorbedienung",
+      "state": "Ready",
+      "yaw": 3.69,
+      "pitch": 0.3,
+      "height": 3.2,
+      "orders": [
+        3,
+        4
+      ],
+      "viewport": [
+        0,
+        0,
+        1440,
+        900
+      ]
+    },
+    {
+      "index": 27,
+      "filename": "06-generator-side.png",
+      "model": 5,
+      "caption": "Generatorbedienung",
+      "state": "Ready",
+      "yaw": 1.57,
+      "pitch": 0.3,
+      "height": 3.2,
+      "orders": [
+        3,
+        4
+      ],
+      "viewport": [
+        0,
+        0,
+        1440,
+        900
+      ]
+    },
+    {
+      "index": 28,
+      "filename": "06-generator-used.png",
+      "model": 5,
+      "caption": "Generatorbedienung",
+      "state": "Used",
+      "yaw": 0.55,
+      "pitch": 0.3,
+      "height": 3.2,
+      "orders": [
+        3,
+        4
+      ],
+      "viewport": [
+        0,
+        0,
+        1440,
+        900
+      ]
+    },
+    {
+      "index": 29,
+      "filename": "06-generator-locked.png",
+      "model": 5,
+      "caption": "Generatorbedienung",
+      "state": "Locked",
+      "yaw": 0.55,
+      "pitch": 0.3,
+      "height": 3.2,
+      "orders": [
+        3,
+        4
+      ],
+      "viewport": [
+        0,
+        0,
+        1440,
+        900
+      ]
+    },
+    {
+      "index": 30,
+      "filename": "07-sender-front.png",
+      "model": 6,
+      "caption": "Sendeschalter",
+      "state": "Ready",
+      "yaw": 0.55,
+      "pitch": 0.3,
+      "height": 3.2,
+      "orders": [
+        3,
+        4
+      ],
+      "viewport": [
+        0,
+        0,
+        1440,
+        900
+      ]
+    },
+    {
+      "index": 31,
+      "filename": "07-sender-back.png",
+      "model": 6,
+      "caption": "Sendeschalter",
+      "state": "Ready",
+      "yaw": 3.69,
+      "pitch": 0.3,
+      "height": 3.2,
+      "orders": [
+        3,
+        4
+      ],
+      "viewport": [
+        0,
+        0,
+        1440,
+        900
+      ]
+    },
+    {
+      "index": 32,
+      "filename": "07-sender-side.png",
+      "model": 6,
+      "caption": "Sendeschalter",
+      "state": "Ready",
+      "yaw": 1.57,
+      "pitch": 0.3,
+      "height": 3.2,
+      "orders": [
+        3,
+        4
+      ],
+      "viewport": [
+        0,
+        0,
+        1440,
+        900
+      ]
+    },
+    {
+      "index": 33,
+      "filename": "07-sender-used.png",
+      "model": 6,
+      "caption": "Sendeschalter",
+      "state": "Used",
+      "yaw": 0.55,
+      "pitch": 0.3,
+      "height": 3.2,
+      "orders": [
+        3,
+        4
+      ],
+      "viewport": [
+        0,
+        0,
+        1440,
+        900
+      ]
+    },
+    {
+      "index": 34,
+      "filename": "07-sender-locked.png",
+      "model": 6,
+      "caption": "Sendeschalter",
+      "state": "Locked",
+      "yaw": 0.55,
+      "pitch": 0.3,
+      "height": 3.2,
+      "orders": [
+        3,
+        4
+      ],
+      "viewport": [
+        0,
+        0,
+        1440,
+        900
+      ]
+    },
+    {
+      "index": 35,
+      "filename": "08-checkpoint-front.png",
+      "model": 7,
+      "caption": "Rückkehrpunkt",
+      "state": "Ready",
+      "yaw": 0.55,
+      "pitch": 0.3,
+      "height": 3.2,
+      "orders": [
+        3,
+        4
+      ],
+      "viewport": [
+        0,
+        0,
+        1440,
+        900
+      ]
+    },
+    {
+      "index": 36,
+      "filename": "08-checkpoint-back.png",
+      "model": 7,
+      "caption": "Rückkehrpunkt",
+      "state": "Ready",
+      "yaw": 3.69,
+      "pitch": 0.3,
+      "height": 3.2,
+      "orders": [
+        3,
+        4
+      ],
+      "viewport": [
+        0,
+        0,
+        1440,
+        900
+      ]
+    },
+    {
+      "index": 37,
+      "filename": "08-checkpoint-side.png",
+      "model": 7,
+      "caption": "Rückkehrpunkt",
+      "state": "Ready",
+      "yaw": 1.57,
+      "pitch": 0.3,
+      "height": 3.2,
+      "orders": [
+        3,
+        4
+      ],
+      "viewport": [
+        0,
+        0,
+        1440,
+        900
+      ]
+    },
+    {
+      "index": 38,
+      "filename": "08-checkpoint-used.png",
+      "model": 7,
+      "caption": "Rückkehrpunkt",
+      "state": "Used",
+      "yaw": 0.55,
+      "pitch": 0.3,
+      "height": 3.2,
+      "orders": [
+        3,
+        4
+      ],
+      "viewport": [
+        0,
+        0,
+        1440,
+        900
+      ]
+    },
+    {
+      "index": 39,
+      "filename": "08-checkpoint-locked.png",
+      "model": 7,
+      "caption": "Rückkehrpunkt",
+      "state": "Locked",
+      "yaw": 0.55,
+      "pitch": 0.3,
+      "height": 3.2,
+      "orders": [
+        3,
+        4
+      ],
+      "viewport": [
+        0,
+        0,
+        1440,
+        900
+      ]
+    },
+    {
+      "index": 40,
+      "filename": "09-chest-front.png",
+      "model": 8,
+      "caption": "Belohnungstruhe",
+      "state": "Ready",
+      "yaw": 0.55,
+      "pitch": 0.3,
+      "height": 3.2,
+      "orders": [
+        3,
+        4
+      ],
+      "viewport": [
+        0,
+        0,
+        1440,
+        900
+      ]
+    },
+    {
+      "index": 41,
+      "filename": "09-chest-back.png",
+      "model": 8,
+      "caption": "Belohnungstruhe",
+      "state": "Ready",
+      "yaw": 3.69,
+      "pitch": 0.3,
+      "height": 3.2,
+      "orders": [
+        3,
+        4
+      ],
+      "viewport": [
+        0,
+        0,
+        1440,
+        900
+      ]
+    },
+    {
+      "index": 42,
+      "filename": "09-chest-side.png",
+      "model": 8,
+      "caption": "Belohnungstruhe",
+      "state": "Ready",
+      "yaw": 1.57,
+      "pitch": 0.3,
+      "height": 3.2,
+      "orders": [
+        3,
+        4
+      ],
+      "viewport": [
+        0,
+        0,
+        1440,
+        900
+      ]
+    },
+    {
+      "index": 43,
+      "filename": "09-chest-used.png",
+      "model": 8,
+      "caption": "Belohnungstruhe",
+      "state": "Used",
+      "yaw": 0.55,
+      "pitch": 0.3,
+      "height": 3.2,
+      "orders": [
+        3,
+        4
+      ],
+      "viewport": [
+        0,
+        0,
+        1440,
+        900
+      ]
+    },
+    {
+      "index": 44,
+      "filename": "09-chest-locked.png",
+      "model": 8,
+      "caption": "Belohnungstruhe",
+      "state": "Locked",
+      "yaw": 0.55,
+      "pitch": 0.3,
+      "height": 3.2,
+      "orders": [
+        3,
+        4
+      ],
+      "viewport": [
+        0,
+        0,
+        1440,
+        900
+      ]
+    },
+    {
+      "index": 45,
+      "filename": "10-part-front.png",
+      "model": 9,
+      "caption": "Bauteilablage",
+      "state": "Ready",
+      "yaw": 0.55,
+      "pitch": 0.3,
+      "height": 3.2,
+      "orders": [
+        3,
+        4
+      ],
+      "viewport": [
+        0,
+        0,
+        1440,
+        900
+      ]
+    },
+    {
+      "index": 46,
+      "filename": "10-part-back.png",
+      "model": 9,
+      "caption": "Bauteilablage",
+      "state": "Ready",
+      "yaw": 3.69,
+      "pitch": 0.3,
+      "height": 3.2,
+      "orders": [
+        3,
+        4
+      ],
+      "viewport": [
+        0,
+        0,
+        1440,
+        900
+      ]
+    },
+    {
+      "index": 47,
+      "filename": "10-part-side.png",
+      "model": 9,
+      "caption": "Bauteilablage",
+      "state": "Ready",
+      "yaw": 1.57,
+      "pitch": 0.3,
+      "height": 3.2,
+      "orders": [
+        3,
+        4
+      ],
+      "viewport": [
+        0,
+        0,
+        1440,
+        900
+      ]
+    },
+    {
+      "index": 48,
+      "filename": "10-part-used.png",
+      "model": 9,
+      "caption": "Bauteilablage",
+      "state": "Used",
+      "yaw": 0.55,
+      "pitch": 0.3,
+      "height": 3.2,
+      "orders": [
+        3,
+        4
+      ],
+      "viewport": [
+        0,
+        0,
+        1440,
+        900
+      ]
+    },
+    {
+      "index": 49,
+      "filename": "10-part-locked.png",
+      "model": 9,
+      "caption": "Bauteilablage",
+      "state": "Locked",
+      "yaw": 0.55,
+      "pitch": 0.3,
+      "height": 3.2,
+      "orders": [
+        3,
+        4
+      ],
+      "viewport": [
+        0,
+        0,
+        1440,
+        900
+      ]
+    },
+    {
+      "index": 50,
+      "filename": "11-cell-assembly-front.png",
+      "model": 10,
+      "caption": "Montageausgabe",
+      "state": "Ready",
+      "yaw": 0.55,
+      "pitch": 0.3,
+      "height": 3.7,
+      "orders": [
+        3,
+        4
+      ],
+      "viewport": [
+        0,
+        0,
+        1440,
+        900
+      ]
+    },
+    {
+      "index": 51,
+      "filename": "11-cell-assembly-back.png",
+      "model": 10,
+      "caption": "Montageausgabe",
+      "state": "Ready",
+      "yaw": 3.69,
+      "pitch": 0.3,
+      "height": 3.7,
+      "orders": [
+        3,
+        4
+      ],
+      "viewport": [
+        0,
+        0,
+        1440,
+        900
+      ]
+    },
+    {
+      "index": 52,
+      "filename": "11-cell-assembly-side.png",
+      "model": 10,
+      "caption": "Montageausgabe",
+      "state": "Ready",
+      "yaw": 1.57,
+      "pitch": 0.3,
+      "height": 3.7,
+      "orders": [
+        3,
+        4
+      ],
+      "viewport": [
+        0,
+        0,
+        1440,
+        900
+      ]
+    },
+    {
+      "index": 53,
+      "filename": "11-cell-assembly-used.png",
+      "model": 10,
+      "caption": "Montageausgabe",
+      "state": "Used",
+      "yaw": 0.55,
+      "pitch": 0.3,
+      "height": 3.7,
+      "orders": [
+        3,
+        4
+      ],
+      "viewport": [
+        0,
+        0,
+        1440,
+        900
+      ]
+    },
+    {
+      "index": 54,
+      "filename": "11-cell-assembly-locked.png",
+      "model": 10,
+      "caption": "Montageausgabe",
+      "state": "Locked",
+      "yaw": 0.55,
+      "pitch": 0.3,
+      "height": 3.7,
+      "orders": [
+        3,
+        4
+      ],
+      "viewport": [
+        0,
+        0,
+        1440,
+        900
+      ]
+    },
+    {
+      "index": 55,
+      "filename": "12-cell-water-front.png",
+      "model": 11,
+      "caption": "Gartenausgabe",
+      "state": "Ready",
+      "yaw": 0.55,
+      "pitch": 0.3,
+      "height": 3.2,
+      "orders": [
+        3,
+        4
+      ],
+      "viewport": [
+        0,
+        0,
+        1440,
+        900
+      ]
+    },
+    {
+      "index": 56,
+      "filename": "12-cell-water-back.png",
+      "model": 11,
+      "caption": "Gartenausgabe",
+      "state": "Ready",
+      "yaw": 3.69,
+      "pitch": 0.3,
+      "height": 3.2,
+      "orders": [
+        3,
+        4
+      ],
+      "viewport": [
+        0,
+        0,
+        1440,
+        900
+      ]
+    },
+    {
+      "index": 57,
+      "filename": "12-cell-water-side.png",
+      "model": 11,
+      "caption": "Gartenausgabe",
+      "state": "Ready",
+      "yaw": 1.57,
+      "pitch": 0.3,
+      "height": 3.2,
+      "orders": [
+        3,
+        4
+      ],
+      "viewport": [
+        0,
+        0,
+        1440,
+        900
+      ]
+    },
+    {
+      "index": 58,
+      "filename": "12-cell-water-used.png",
+      "model": 11,
+      "caption": "Gartenausgabe",
+      "state": "Used",
+      "yaw": 0.55,
+      "pitch": 0.3,
+      "height": 3.2,
+      "orders": [
+        3,
+        4
+      ],
+      "viewport": [
+        0,
+        0,
+        1440,
+        900
+      ]
+    },
+    {
+      "index": 59,
+      "filename": "12-cell-water-locked.png",
+      "model": 11,
+      "caption": "Gartenausgabe",
+      "state": "Locked",
+      "yaw": 0.55,
+      "pitch": 0.3,
+      "height": 3.2,
+      "orders": [
+        3,
+        4
+      ],
+      "viewport": [
+        0,
+        0,
+        1440,
+        900
+      ]
+    },
+    {
+      "index": 60,
+      "filename": "13-cell-archive-front.png",
+      "model": 12,
+      "caption": "Archivausgabe",
+      "state": "Ready",
+      "yaw": 0.55,
+      "pitch": 0.3,
+      "height": 3.2,
+      "orders": [
+        3,
+        4
+      ],
+      "viewport": [
+        0,
+        0,
+        1440,
+        900
+      ]
+    },
+    {
+      "index": 61,
+      "filename": "13-cell-archive-back.png",
+      "model": 12,
+      "caption": "Archivausgabe",
+      "state": "Ready",
+      "yaw": 3.69,
+      "pitch": 0.3,
+      "height": 3.2,
+      "orders": [
+        3,
+        4
+      ],
+      "viewport": [
+        0,
+        0,
+        1440,
+        900
+      ]
+    },
+    {
+      "index": 62,
+      "filename": "13-cell-archive-side.png",
+      "model": 12,
+      "caption": "Archivausgabe",
+      "state": "Ready",
+      "yaw": 1.57,
+      "pitch": 0.3,
+      "height": 3.2,
+      "orders": [
+        3,
+        4
+      ],
+      "viewport": [
+        0,
+        0,
+        1440,
+        900
+      ]
+    },
+    {
+      "index": 63,
+      "filename": "13-cell-archive-used.png",
+      "model": 12,
+      "caption": "Archivausgabe",
+      "state": "Used",
+      "yaw": 0.55,
+      "pitch": 0.3,
+      "height": 3.2,
+      "orders": [
+        3,
+        4
+      ],
+      "viewport": [
+        0,
+        0,
+        1440,
+        900
+      ]
+    },
+    {
+      "index": 64,
+      "filename": "13-cell-archive-locked.png",
+      "model": 12,
+      "caption": "Archivausgabe",
+      "state": "Locked",
+      "yaw": 0.55,
+      "pitch": 0.3,
+      "height": 3.2,
+      "orders": [
+        3,
+        4
+      ],
+      "viewport": [
+        0,
+        0,
+        1440,
+        900
+      ]
+    },
+    {
+      "index": 65,
+      "filename": "overview-ready.png",
+      "model": null,
+      "state": "Ready",
+      "yaw": 0.2,
+      "pitch": 0.82,
+      "height": 16.0,
+      "orders": [
+        3,
+        4
+      ],
+      "viewport": [
+        0,
+        0,
+        1440,
+        900
+      ],
+      "labels": [
+        "01  Auftragstafel",
+        "02  Montage",
+        "03  Lagerhebel",
+        "04  Wasserventil",
+        "05  Archivscanner",
+        "06  Generatorbedienung",
+        "07  Sendeschalter",
+        "08  Rückkehrpunkt",
+        "09  Belohnungstruhe",
+        "10  Bauteilablage",
+        "11  Montageausgabe",
+        "12  Gartenausgabe",
+        "13  Archivausgabe"
+      ]
+    },
+    {
+      "index": 66,
+      "filename": "overview-used.png",
+      "model": null,
+      "state": "Used",
+      "yaw": 0.2,
+      "pitch": 0.82,
+      "height": 16.0,
+      "orders": [
+        3,
+        4
+      ],
+      "viewport": [
+        0,
+        0,
+        1440,
+        900
+      ],
+      "labels": [
+        "01  Auftragstafel",
+        "02  Montage",
+        "03  Lagerhebel",
+        "04  Wasserventil",
+        "05  Archivscanner",
+        "06  Generatorbedienung",
+        "07  Sendeschalter",
+        "08  Rückkehrpunkt",
+        "09  Belohnungstruhe",
+        "10  Bauteilablage",
+        "11  Montageausgabe",
+        "12  Gartenausgabe",
+        "13  Archivausgabe"
+      ]
+    }
+  ]
+}

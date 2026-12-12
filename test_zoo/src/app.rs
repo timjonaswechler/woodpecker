@@ -22,7 +22,7 @@ use test_app::{
     level::scene::Scenery,
 };
 
-const MODELS: [(ModelKind, &str, &str); 13] = [
+pub(crate) const MODELS: [(ModelKind, &str, &str); 13] = [
     (ModelKind::Board, "Auftragstafel", "board"),
     (ModelKind::Workbench, "Montage", "assembly"),
     (ModelKind::StorageLever, "Lagerhebel", "lever"),
@@ -37,6 +37,15 @@ const MODELS: [(ModelKind, &str, &str); 13] = [
     (ModelKind::WaterTable, "Gartenausgabe", "cell-water"),
     (ModelKind::ArchiveTable, "Archivausgabe", "cell-archive"),
 ];
+#[derive(Resource)]
+struct ReferenceLayout;
+fn reference_input_allowed(mode: Option<Res<ReferenceLayout>>) -> bool {
+    mode.is_none()
+}
+#[cfg(feature = "native")]
+#[path = "reference.rs"]
+pub(crate) mod reference;
+
 const BG: Color = Color::srgb(0.76, 0.79, 0.76);
 const INK: Color = Color::srgb(0.10, 0.18, 0.21);
 
@@ -67,16 +76,170 @@ struct Capture {
     loading_frames: usize,
 }
 
-pub fn run() {
-    let args: Vec<_> = std::env::args().collect();
-    let output = args.iter().position(|arg| arg == "--zoo-capture").map(|i| {
-        PathBuf::from(
-            args.get(i + 1)
-                .expect("--zoo-capture needs an output directory"),
-        )
-    });
-    let offscreen = output.is_some();
+pub fn run() -> std::process::ExitCode {
+    let started_ns = crate::export::clock::now();
+    let parsed = (|| {
+        let args = std::env::args_os()
+            .skip(1)
+            .map(|s| {
+                s.into_string().map_err(|_| {
+                    crate::bootstrap::Failure::new("zoo_invalid_arguments", "nonUTF8 argument")
+                })
+            })
+            .collect::<Result<Vec<_>, _>>()?;
+        Ok((
+            crate::bootstrap::Options::parse(&args)?,
+            crate::export::probe::Plan::canonical(),
+        ))
+    })();
+    entry(parsed, started_ns)
+}
+
+pub(crate) fn entry(
+    parsed: Result<
+        (crate::bootstrap::Options, crate::export::probe::Plan),
+        crate::bootstrap::Failure,
+    >,
+    started_ns: u64,
+) -> std::process::ExitCode {
+    use crate::bootstrap::{Failure, Mode};
+    let result = (|| {
+        let (options, plan) = parsed?;
+        if options.mode == Mode::HeadlessExport && cfg!(feature = "native") {
+            return Err(Failure::new(
+                "zoo_invalid_build",
+                "headless export requires a separate --no-default-features build",
+            ));
+        }
+        if options.mode != Mode::HeadlessExport && !cfg!(feature = "native") {
+            return Err(Failure::new(
+                "zoo_invalid_build",
+                "native selection requires native feature",
+            ));
+        }
+        if options.mode == Mode::NativeViewer {
+            if plan.partial {
+                return Err(Failure::new(
+                    "zoo_invalid_arguments",
+                    "probe requires an export selector",
+                ));
+            }
+            let mut app = application(None, None);
+            let status = app.run();
+            return Ok((
+                if status.is_success() { 0 } else { 1 },
+                serde_json::json!({"phase":"viewer_ended","export_status":"not_requested"}),
+            ));
+        }
+        if !crate::export::process::is_worker() {
+            return crate::export::process::supervise(&options, &plan, started_ns);
+        }
+        let started_ns = crate::export::process::worker_start(&plan)?;
+        let root = crate::bootstrap::root::ClaimedRoot::claim(
+            options.root.as_deref().expect("validated export root"),
+        )?;
+        root.probe_tmp()?;
+        crate::export::clock::trace(
+            "root_claimed",
+            serde_json::json!({"root_identity":root.identity,"tmp_identity":root.tmp_identity}),
+        );
+        export_driver::run(&options, root, started_ns, plan)
+    })();
+    let (code, mut report) = match result {
+        Ok(pair) => pair,
+        Err(error) => {
+            let rejected = matches!(
+                error.code,
+                "zoo_invalid_arguments"
+                    | "zoo_invalid_root"
+                    | "zoo_invalid_build"
+                    | "zoo_invalid_selector"
+                    | "zoo_render_override"
+                    | "zoo_invalid_target"
+                    | "zoo_invalid_plan"
+            );
+            (
+                if rejected { 2 } else { 1 },
+                serde_json::json!({"phase":if rejected{"rejected"}else{"failed"},"export_status":"incomplete","expected_outputs":67,"published_outputs":0,"error":error,"cleanup":{"writer_created":false}}),
+            )
+        }
+    };
+    report["zoo_result"] = serde_json::json!(true);
+    report["exit_code"] = serde_json::json!(code);
+    println!("{}", report);
+    std::process::ExitCode::from(code)
+}
+
+#[path = "export/driver.rs"]
+mod export_driver;
+
+// The legacy event-counting capture below remains unscheduled. Both export modes
+// use the physical serial owner; the ordinary CLI selects all67 canonical shots.
+fn application(
+    output: Option<PathBuf>,
+    renderer: Option<bevy::render::settings::RenderResources>,
+) -> App {
+    application_for(output, renderer, None)
+}
+fn application_for(
+    output: Option<PathBuf>,
+    renderer: Option<bevy::render::settings::RenderResources>,
+    source: Option<bevy::asset::io::AssetSourceBuilder>,
+) -> App {
+    application_config(output, renderer, source, false)
+}
+fn application_config(
+    output: Option<PathBuf>,
+    renderer: Option<bevy::render::settings::RenderResources>,
+    source: Option<bevy::asset::io::AssetSourceBuilder>,
+    reference: bool,
+) -> App {
+    use bevy::render::{
+        RenderPlugin, pipelined_rendering::PipelinedRenderingPlugin, settings::RenderCreation,
+    };
+    let headless = renderer.is_some();
+    let export = output.is_some();
+    let mut plugins = DefaultPlugins
+        .build()
+        .set(AssetPlugin {
+            file_path: test_app::ASSET_DIR.into(),
+            ..default()
+        })
+        .set(WindowPlugin {
+            primary_window: if headless {
+                None
+            } else {
+                Some(Window {
+                    title: "Signalstation | Modell-Zoo".into(),
+                    visible: !export,
+                    focused: !reference,
+                    resolution: WindowResolution::new(1440, 900).with_scale_factor_override(1.),
+                    ..default()
+                })
+            },
+            exit_condition: if headless {
+                bevy::window::ExitCondition::DontExit
+            } else {
+                bevy::window::ExitCondition::OnAllClosed
+            },
+            ..default()
+        });
+    if let Some(resources) = renderer {
+        plugins = plugins
+            .set(RenderPlugin {
+                render_creation: RenderCreation::Manual(Box::new(resources)),
+                synchronous_pipeline_compilation: false,
+                ..default()
+            })
+            .disable::<PipelinedRenderingPlugin>();
+    }
+    if export || reference {
+        plugins = plugins.disable::<PipelinedRenderingPlugin>();
+    }
     let mut app = App::new();
+    if let Some(source) = source {
+        app.register_asset_source(bevy::asset::io::AssetSourceId::Default, source);
+    }
     app.insert_resource(ClearColor(BG))
         .init_resource::<Zoo>()
         .init_resource::<Views>()
@@ -86,49 +249,209 @@ pub fn run() {
             brightness: 450.,
             ..default()
         })
-        .add_plugins(
-            DefaultPlugins
-                .set(AssetPlugin {
-                    file_path: test_app::ASSET_DIR.into(),
-                    ..default()
-                })
-                .set(WindowPlugin {
-                    primary_window: Some(Window {
-                        title: "Signalstation | Modell-Zoo".into(),
-                        visible: !offscreen,
-                        resolution: WindowResolution::new(1440, 900).with_scale_factor_override(1.),
-                        ..default()
-                    }),
-                    ..default()
-                }),
-        )
+        .add_plugins(plugins)
         .add_plugins(GroundPlugin)
         .add_systems(Startup, setup)
         .add_systems(
             Update,
-            (input, objects::update_visuals, update_view).chain(),
+            (
+                input.run_if(reference_input_allowed),
+                objects::update_visuals,
+                update_view,
+            )
+                .chain()
+                .run_if(export_driver::running),
         )
         .add_systems(
             PostUpdate,
             update_labels.after(bevy::transform::TransformSystems::Propagate),
         );
+    if reference {
+        app.insert_resource(ReferenceLayout);
+    }
     if let Some(directory) = output {
-        std::fs::create_dir_all(&directory).expect("create zoo capture directory");
         let mut image = Image::new_target_texture(1440, 900, TextureFormat::Rgba8UnormSrgb, None);
         image.texture_descriptor.usage |= TextureUsages::COPY_SRC;
-        let handle = app.world_mut().resource_mut::<Assets<Image>>().add(image);
+        let image = app.world_mut().resource_mut::<Assets<Image>>().add(image);
         app.insert_resource(Capture {
             directory,
-            image: handle,
+            image,
             shot: 0,
             frames: 0,
             pending: false,
             loading_frames: 0,
-        })
-        .insert_resource(bevy::winit::WinitSettings::continuous())
-        .add_systems(Update, capture.after(update_view));
+        });
     }
-    app.run();
+    app
+}
+
+#[expect(
+    dead_code,
+    reason = "Historical bootstrap retained; production owner uses the same admission and scene."
+)]
+fn export_bootstrap(
+    options: &crate::bootstrap::Options,
+    root: &crate::bootstrap::root::ClaimedRoot,
+    started: std::time::Instant,
+) -> Result<(u8, serde_json::Value), crate::bootstrap::Failure> {
+    use crate::bootstrap::renderer::{Selection, TargetSpec};
+    use crate::bootstrap::{Budget, CLEANUP_SECONDS, Failure, Mode, SHOT_SECONDS};
+    use bevy::render::{RenderApp, render_asset::RenderAssets, texture::GpuImage};
+    let mut budget = Budget::started_at(started);
+    budget.check()?;
+    let environment = std::env::vars_os()
+        .filter(|(key, _)| key.to_string_lossy().starts_with("WGPU_"))
+        .map(|(key, value)| {
+            Ok((
+                key.into_string()
+                    .map_err(|_| Failure::new("zoo_render_override", "non-UTF8 WGPU key"))?,
+                value
+                    .into_string()
+                    .map_err(|_| Failure::new("zoo_render_override", "non-UTF8 WGPU value"))?,
+            ))
+        })
+        .collect::<Result<std::collections::BTreeMap<_, _>, Failure>>()?;
+    let (resources, admission) = if options.mode == Mode::HeadlessExport {
+        let renderer = crate::bootstrap::renderer::admit(
+            &Selection {
+                name: options.adapter.clone(),
+                device_type: options.device_type.clone(),
+            },
+            &TargetSpec::default(),
+            &environment,
+        )?;
+        (Some(renderer.resources), Some(renderer.admission))
+    } else {
+        (None, None)
+    };
+    budget.check()?;
+    let mut app = application(Some(root.path().to_owned()), resources);
+    if app.plugins_state() != bevy::app::PluginsState::Ready {
+        return Err(Failure::new(
+            "zoo_lifecycle_failed",
+            "plugins not ready; no unbounded readiness loop",
+        ));
+    }
+    app.finish();
+    app.cleanup();
+    budget.check()?;
+    // Exactly one explicit bootstrap update. No shot/asset/pipeline/frame ready
+    // assertion is inferred from this count, and no extra repair update is run.
+    budget.before_update()?;
+    app.update();
+    budget.check()?;
+    let updates = budget.updates();
+    let image = app.world().resource::<Capture>().image.clone();
+    let camera_report = {
+        let world = app.world_mut();
+        let mut query = world.query::<(&Camera, &RenderTarget, &Msaa)>();
+        let mut cameras = Vec::new();
+        for (camera, target, msaa) in query.iter(world) {
+            if !matches!(target,RenderTarget::Image(target) if target.handle==image && target.scale_factor==1.)
+                || msaa.samples() != 4
+            {
+                return Err(Failure::new(
+                    "zoo_target_mismatch",
+                    "camera not bound to app-owned image",
+                ));
+            }
+            cameras.push(serde_json::json!({"order":camera.order,"active":camera.is_active,"msaa":msaa.samples(),"viewport":camera.viewport.as_ref().map(|v|[v.physical_position.x,v.physical_position.y,v.physical_size.x,v.physical_size.y])}));
+        }
+        cameras.sort_by_key(|c| c["order"].as_i64());
+        if cameras.len() != 5
+            || cameras
+                .iter()
+                .enumerate()
+                .any(|(i, c)| c["order"] != i as i64)
+        {
+            return Err(Failure::new(
+                "zoo_target_mismatch",
+                "five ordered cameras required",
+            ));
+        }
+        cameras
+    };
+    let windows = {
+        let world = app.world_mut();
+        let mut query = world.query::<&Window>();
+        query.iter(world).count()
+    };
+    let raw_handles = {
+        let world = app.world_mut();
+        let mut query = world.query::<&bevy::window::RawHandleWrapper>();
+        query.iter(world).count()
+    };
+    let scene = {
+        let world = app.world_mut();
+        let exhibits = world.query::<&Exhibit>().iter(world).count();
+        let labels = world.query::<&ExhibitLabel>().iter(world).count();
+        let pickups = world.query::<&SamplePickup>().iter(world).count();
+        let ground = world
+            .query::<&crate::ground::ShadowGround>()
+            .iter(world)
+            .count();
+        let shadow_lights = world
+            .query::<&DirectionalLight>()
+            .iter(world)
+            .filter(|l| l.shadow_maps_enabled && l.illuminance == 10000.)
+            .count();
+        let tracked = world.resource::<LevelAssets>().handles().len();
+        if (exhibits, labels, pickups, ground, shadow_lights, tracked) != (13, 13, 5, 1, 1, 79) {
+            return Err(Failure::new(
+                "zoo_scene_mismatch",
+                "actual original scene inventory differs",
+            ));
+        }
+        serde_json::json!({"exhibits":exhibits,"labels":labels,"pickups":pickups,"ground":ground,"shadow_lights":shadow_lights,"tracked_handles":tracked,"asset_pipeline_frame_readiness_claimed":false})
+    };
+    if options.mode == Mode::HeadlessExport && (windows != 0 || raw_handles != 0) {
+        return Err(Failure::new(
+            "zoo_target_mismatch",
+            "headless bootstrap acquired a Window owner",
+        ));
+    }
+    let gpu_image = app
+        .sub_app(RenderApp)
+        .world()
+        .resource::<RenderAssets<GpuImage>>()
+        .get(image.id())
+        .ok_or_else(|| {
+            Failure::new(
+                "zoo_target_unavailable",
+                "actual app GPU image unavailable after bootstrap",
+            )
+        })?;
+    if gpu_image.texture.width() != 1440
+        || gpu_image.texture.height() != 900
+        || gpu_image.texture.format() != TextureFormat::Rgba8UnormSrgb
+        || gpu_image.texture.sample_count() != 1
+        || !gpu_image
+            .texture
+            .usage()
+            .contains(TextureUsages::COPY_SRC | TextureUsages::RENDER_ATTACHMENT)
+    {
+        return Err(Failure::new(
+            "zoo_target_mismatch",
+            "actual app GPU image descriptor mismatch",
+        ));
+    }
+    let target_id = format!("{:?}", image.id());
+    let closing = std::time::Instant::now();
+    drop(app);
+    root.verify()?;
+    if closing.elapsed() >= std::time::Duration::from_secs(CLEANUP_SECONDS) {
+        return Err(Failure::new(
+            "zoo_cleanup_failed",
+            "application drop exceeded shared cleanup budget",
+        ));
+    }
+    Ok((
+        2,
+        serde_json::json!({"phase":"bootstrap_ready","export_status":"incomplete","expected_outputs":67,"published_outputs":0,
+        "admission":admission,"target":{"id":target_id,"width":1440,"height":900,"format":"rgba8_unorm_srgb","sample_count":1,"scale":1.0,"actual_app_gpu_image":true},
+        "cameras":camera_report,"scene":scene,"window_owners":windows,"raw_handle_owners":raw_handles,"root_identity":root.identity,"tmp_identity":root.tmp_identity,
+        "updates":updates,"shot_seconds":SHOT_SECONDS,"cleanup_seconds":CLEANUP_SECONDS,"cleanup_status":"app_dropped_tmp_empty; process_join_external"}),
+    ))
 }
 
 fn position(i: usize) -> Vec3 {
@@ -403,6 +726,7 @@ fn update_view(
     views: Res<Views>,
     capture: Option<Res<Capture>>,
     windows: Query<&Window>,
+    reference: Option<Res<ReferenceLayout>>,
     mut models: Query<(&Exhibit, &mut Visibility), Without<SamplePickup>>,
     mut items: Query<&mut Visibility, With<SamplePickup>>,
     mut cameras: Query<(&View, &mut Transform, &mut Projection, &mut Camera)>,
@@ -432,7 +756,7 @@ fn update_view(
     } else {
         (Vec3::ZERO, 16.)
     };
-    let detail = zoo.selected.is_some() && capture.is_none();
+    let detail = zoo.selected.is_some() && capture.is_none() && reference.is_none();
     let (size, scale) = surface(windows.single().ok(), capture.is_some());
     let frame = views.frame(size, scale, detail);
     for (view, mut transform, mut projection, mut camera) in &mut cameras {
@@ -498,6 +822,10 @@ fn update_view(
 #[expect(
     clippy::too_many_arguments,
     reason = "Capture coordinates assets, cameras, image output and application exit."
+)]
+#[expect(
+    dead_code,
+    reason = "Canonical legacy recipes retained; L4.2 does not schedule unacknowledged captures."
 )]
 fn capture(
     mut commands: Commands,
